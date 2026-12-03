@@ -581,12 +581,12 @@ def main():
                 elif stage == 'publish-kit':
                     stage_publish_kit(run, slug, deadline)
             except StageError as e:
-                run.stages.append({'stage': stage, 'started': run.stage_started, 'ended': now(),
+                run.stages.append({'name': stage, 'start': run.stage_started, 'end': now(),
                                    'seconds': round(time.monotonic() - t0, 1), 'exit': 1, 'error': str(e)})
                 run.status(state='failed', error=str(e))
                 run.log(f'FAILED {stage}: {e}')
                 return 1
-            run.stages.append({'stage': stage, 'started': run.stage_started, 'ended': now(),
+            run.stages.append({'name': stage, 'start': run.stage_started, 'end': now(),
                                'seconds': round(time.monotonic() - t0, 1), 'exit': 0, 'error': None})
             run.status()
         run.status(state='ok', error=None)
