@@ -1,0 +1,64 @@
+﻿{
+  "_note": "The channel brief the skill reads at the start of every run. Keep it current: add each finished Short to topics_made and each upload to uploads. Copy assets/channel.template.json for a fresh channel.",
+  "channel_name": "Whystle Animations",
+  "language": "English",
+  "route": "code",
+  "default_niche": "What-if & paradox explainers; survival choice Shorts",
+  "default_preset": "snap",
+  "presets": {
+    "snap": { "max_seconds": 35, "words": "62-90", "shots": "8-14" },
+    "twist": { "max_seconds": 78, "words": "115-148", "shots": "16-26", "note": "widened 2026-11: channel allows Shorts over 1 min" },
+    "choice": { "max_seconds": 59, "words": "115-155", "shots": "18-28" },
+    "choice-long": { "max_seconds": 150, "words": "190-260", "shots": "20-36", "note": "Mara POV; ends on a timeline.vote 4-up card" }
+  },
+  "character": {
+    "lock": "assets/character/mara-lock.png",
+    "hero": "Mara",
+    "support": ["Wren"],
+    "hero_since": "2026-11-14",
+    "wardrobe_rule": "Wardrobe, hair styling and props change with the topic; the head, face, proportions, line weight and colour logic never change. See references/character.md."
+  },
+  "voice": {
+    "code_route": "KokoroTTS at localhost:7860 for the voice (free); Freesound CC0/CC-BY and optional local AudioCraft for SFX/music",
+    "one_narrator": true
+  },
+  "topics_made": [
+    "Colors make sounds (synesthesia) - twist",
+    "Mars colony life support failure - choice-long (Wren POV, C surface walk)",
+    "Earth's 1,600 km/h spin and why you feel nothing - snap",
+    "Stopping time for exactly 10 seconds freezes light and air - twist",
+    "The Moon is leaving at fingernail speed - snap"
+  ],
+  "never_reuse_from_competitors": [
+    "teleportation",
+    "uploading a brain",
+    "a steel-ball sleep trick",
+    "picking random numbers"
+  ],
+  "winning_phrases": [],
+  "uploads": [
+    {
+      "slug": "stop-time",
+      "date_prepared": "2026-11-17",
+      "title": "What If You Could Stop Time for Exactly 10 Seconds?",
+      "preset": "twist",
+      "seconds": 54.9,
+      "status": "kit ready, upload pending (user uploads)",
+      "views_24h": null,
+      "views_7d": null,
+      "published": null
+    },
+    {
+      "slug": "moon-fingernails",
+      "date_prepared": "2026-11-18",
+      "title": "The Moon Is Leaving at Fingernail Speed",
+      "preset": "snap",
+      "seconds": 26.8,
+      "status": "kit ready, upload pending (user uploads)",
+      "views_24h": null,
+      "views_7d": null,
+      "published": null,
+      "next_action": "Upload with the recommended title; if retention dips before the 3.8 cm beat, tighten the setup between the hook and the number."
+    }
+  ]
+}

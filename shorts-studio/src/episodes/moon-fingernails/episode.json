@@ -1,0 +1,142 @@
+{
+  "id": "MoonFingernails",
+  "slug": "moon-fingernails",
+  "topic": "The Moon is leaving at fingernail speed",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.8
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "The Moon is leaving at fingernail speed",
+    "search_phrase": "moon leaving fingernail speed",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "the Moon is leaving at about the speed your fingernails grow, stated in the first three seconds",
+    "loop": "the last image is the first image again: Mara in front of the orb, smiling, as she was in the opening frame"
+  },
+  "title": [
+    "THE MOON IS",
+    "LEAVING"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "moon",
+      "fingernails",
+      "eight",
+      "spin"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK (0-3 s): the promise, stated as fact",
+      "text": "The Moon is leaving you at about the speed your fingernails grow."
+    },
+    {
+      "beat": "2 SETUP: the mechanism, then the number",
+      "text": "Every year, it drifts three point eight centimeters farther out. Earth's spin drags its ocean bulge ahead of the Moon."
+    },
+    {
+      "beat": "3 TURN: the transfer of momentum",
+      "text": "That bulge tugs the Moon forward, lifting its orbit and slowing our day."
+    },
+    {
+      "beat": "4 CATCH + LOOP: the real mechanism, then the opening image again",
+      "text": "It isn't escaping. It's stealing Earth's spin. Our day is getting longer too. So every time you trim your nails, the Moon is a little farther away."
+    }
+  ],
+  "science": [
+    {
+      "claim": "The Moon recedes from Earth by about 3.8 cm per year.",
+      "working": "Lunar laser ranging measures the Moon's recession at about 3.8 cm per year. The lasers reflect off retroreflector arrays left by Apollo and Lunokhod.",
+      "source": "NASA lunar laser ranging",
+      "status": "verified"
+    },
+    {
+      "claim": "Tidal friction transfers Earth's spin angular momentum to the Moon's orbit, raising the orbit and slowing our day.",
+      "working": "Earth's rotation drags the tidal bulge slightly ahead of the Moon. That bulge's gravity tugs the Moon forward, adding energy to its orbit, while the drag slows Earth's spin.",
+      "source": "NASA tidal mechanics and lunar laser ranging",
+      "status": "verified"
+    },
+    {
+      "claim": "Human fingernails grow at roughly the same rate, about 3.5 cm per year.",
+      "working": "Fingernails average about 3.5 mm per month, or roughly 4.2 cm per year; the comparison is an order-of-magnitude rate, not a measured ratio.",
+      "source": "dermatology reference for nail growth rate",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "The length of Earth's day is increasing as the Moon recedes.",
+      "working": "The day lengthens by roughly 1.8 milliseconds per century on average, as the same tidal torque that lifts the Moon's orbit steals Earth's spin.",
+      "source": "NASA tidal mechanics and lunar laser ranging",
+      "status": "verified"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    { "id": "S1", "size": "wide",        "set": "void", "key": 30, "note": "Mara in front of the yellow orb; the opening frame of the loop" },
+    { "id": "S2", "size": "close",        "set": "void", "key": 15, "note": "closer; she states the leaving" },
+    { "id": "S3", "size": "close",        "set": "void", "key": 30, "note": "her eyeline drops to her own fingernails" },
+    { "id": "S4", "size": "wide",        "set": "void", "key": 30, "note": "push back out; the orb dominant; the 3.8 cm beat" },
+    { "id": "S5", "size": "medium",      "set": "void", "key": 45, "note": "the tangent that pulls the Moon; a spyglass glint" },
+    { "id": "S10", "size": "wide",        "set": "void", "key": 30, "note": "the orbit lifts; an expanding ring around the yellow orb" },
+    { "id": "S6", "size": "close",        "set": "void", "key": 15, "note": "the realisation lands" },
+    { "id": "S7", "size": "medium",      "set": "void", "key": 30, "note": "stealing Earth's spin; a wry flatness" },
+    { "id": "S8", "size": "medium",      "set": "void", "key": 40, "note": "looks down at her nails; the smile lands" },
+    { "id": "S9", "size": "same as S1",   "set": "void", "key": 30, "note": "loop; the opening frame again" }
+  ],
+  "edit": [
+    { "shot": "S1", "at": "f:0" },
+    { "shot": "S2", "at": "speed" },
+    { "shot": "S3", "at": "Every" },
+    { "shot": "S4", "at": "Earth's" },
+    { "shot": "S5", "at": "bulge" },
+    { "shot": "S10", "at": "That" },
+    { "shot": "S6", "at": "orbit" },
+    { "shot": "S7", "at": "stealing" },
+    { "shot": "S8", "at": "longer" },
+    { "shot": "S9", "at": "trim" }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "night": { "engine": "freesound", "id": 877973, "search": "low wind ambience empty quiet", "seconds": 30 },
+      "whoosh": { "engine": "freesound", "id": 60007, "search": "single soft whoosh air", "seconds": 1.0 },
+      "glint": { "engine": "freesound", "id": 879786, "search": "glass ping notification", "seconds": 1.5 },
+      "drone": { "engine": "freesound", "id": 541029, "search": "very low frequency impact", "seconds": 2.5 },
+      "music": { "engine": "freesound", "id": 834036, "search": "synth ambient pad", "seconds": 30 }
+    },
+    "events": [
+      [ "f:0", "night", 0.3 ],
+      [ "speed", "whoosh", 0.45 ],
+      [ "Every", "whoosh", 0.55 ],
+      [ "Earth's", "whoosh", 0.5 ],
+      [ "bulge", "glint", 0.6 ],
+      [ "That", "whoosh", 0.5 ],
+      [ "orbit", "whoosh", 0.55 ],
+      [ "stealing", "drone", 0.7 ],
+      [ "longer", "whoosh", 0.45 ],
+      [ "trim", "whoosh", 0.4 ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music",
+      "until": "trim#1"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

@@ -1,0 +1,392 @@
+{
+ "slug": "moon-fingernails",
+ "title": "THE MOON IS LEAVING",
+ "format": "shorts",
+ "fps": 30,
+ "total": 790,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 54,
+   "t0": 0,
+   "t1": 54,
+   "line": "The Moon is leaving you at about"
+  },
+  {
+   "shot": "S2",
+   "a": 54,
+   "b": 115,
+   "t0": 0,
+   "t1": 61,
+   "line": "the speed your fingernails grow."
+  },
+  {
+   "shot": "S3",
+   "a": 115,
+   "b": 224,
+   "t0": 0,
+   "t1": 109,
+   "line": "Every year, it drifts three point eight centimeters farther out."
+  },
+  {
+   "shot": "S4",
+   "a": 224,
+   "b": 278,
+   "t0": 0,
+   "t1": 54,
+   "line": "Earth's spin drags its ocean"
+  },
+  {
+   "shot": "S5",
+   "a": 278,
+   "b": 328,
+   "t0": 0,
+   "t1": 50,
+   "line": "bulge ahead of the Moon."
+  },
+  {
+   "shot": "S10",
+   "a": 328,
+   "b": 407,
+   "t0": 0,
+   "t1": 79,
+   "line": "That bulge tugs the Moon forward, lifting its"
+  },
+  {
+   "shot": "S6",
+   "a": 407,
+   "b": 514,
+   "t0": 0,
+   "t1": 107,
+   "line": "orbit and slowing our day. It isn't escaping. It's"
+  },
+  {
+   "shot": "S7",
+   "a": 514,
+   "b": 596,
+   "t0": 0,
+   "t1": 82,
+   "line": "stealing Earth's spin. Our day is getting"
+  },
+  {
+   "shot": "S8",
+   "a": 596,
+   "b": 673,
+   "t0": 0,
+   "t1": 77,
+   "line": "longer too. So every time you"
+  },
+  {
+   "shot": "S9",
+   "a": 673,
+   "b": 790,
+   "t0": 0,
+   "t1": 117,
+   "line": "trim your nails, the Moon is a little farther away."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 30,
+   "len": 54,
+   "first": 0,
+   "line": "The Moon is leaving you at about",
+   "note": "Mara in front of the yellow orb; the opening frame of the loop"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 15,
+   "len": 61,
+   "first": 54,
+   "line": "the speed your fingernails grow.",
+   "note": "closer; she states the leaving"
+  },
+  {
+   "id": "S3",
+   "size": "close",
+   "key": 30,
+   "len": 109,
+   "first": 115,
+   "line": "Every year, it drifts three point eight centimeters farther out.",
+   "note": "her eyeline drops to her own fingernails"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 30,
+   "len": 54,
+   "first": 224,
+   "line": "Earth's spin drags its ocean",
+   "note": "push back out; the orb dominant; the 3.8 cm beat"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "key": 45,
+   "len": 50,
+   "first": 278,
+   "line": "bulge ahead of the Moon.",
+   "note": "the tangent that pulls the Moon; a spyglass glint"
+  },
+  {
+   "id": "S10",
+   "size": "wide",
+   "key": 30,
+   "len": 79,
+   "first": 328,
+   "line": "That bulge tugs the Moon forward, lifting its",
+   "note": "the orbit lifts; an expanding ring around the yellow orb"
+  },
+  {
+   "id": "S6",
+   "size": "close",
+   "key": 15,
+   "len": 107,
+   "first": 407,
+   "line": "orbit and slowing our day. It isn't escaping. It's",
+   "note": "the realisation lands"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 30,
+   "len": 82,
+   "first": 514,
+   "line": "stealing Earth's spin. Our day is getting",
+   "note": "stealing Earth's spin; a wry flatness"
+  },
+  {
+   "id": "S8",
+   "size": "medium",
+   "key": 40,
+   "len": 77,
+   "first": 596,
+   "line": "longer too. So every time you",
+   "note": "looks down at her nails; the smile lands"
+  },
+  {
+   "id": "S9",
+   "size": "same as S1",
+   "key": 30,
+   "len": 117,
+   "first": 673,
+   "line": "trim your nails, the Moon is a little farther away.",
+   "note": "loop; the opening frame again"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "moon-fingernails/voice.wav",
+  "sfx": "moon-fingernails/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.268,
+  "music": "moon-fingernails/music.wav",
+  "musicVol": 0.0455
+ },
+ "captions": [
+  {
+   "a": 7,
+   "b": 19,
+   "text": "The Moon"
+  },
+  {
+   "a": 19,
+   "b": 34,
+   "text": "is leaving"
+  },
+  {
+   "a": 34,
+   "b": 45,
+   "text": "you at"
+  },
+  {
+   "a": 45,
+   "b": 56,
+   "text": "about the"
+  },
+  {
+   "a": 56,
+   "b": 72,
+   "text": "speed your"
+  },
+  {
+   "a": 72,
+   "b": 117,
+   "text": "fingernails grow"
+  },
+  {
+   "a": 117,
+   "b": 135,
+   "text": "Every year"
+  },
+  {
+   "a": 135,
+   "b": 151,
+   "text": "it drifts"
+  },
+  {
+   "a": 151,
+   "b": 168,
+   "text": "three point"
+  },
+  {
+   "a": 168,
+   "b": 192,
+   "text": "eight centimeters"
+  },
+  {
+   "a": 192,
+   "b": 226,
+   "text": "farther out"
+  },
+  {
+   "a": 226,
+   "b": 249,
+   "text": "Earth's spin"
+  },
+  {
+   "a": 249,
+   "b": 266,
+   "text": "drags its"
+  },
+  {
+   "a": 266,
+   "b": 291,
+   "text": "ocean bulge"
+  },
+  {
+   "a": 291,
+   "b": 301,
+   "text": "ahead of"
+  },
+  {
+   "a": 301,
+   "b": 330,
+   "text": "the Moon"
+  },
+  {
+   "a": 330,
+   "b": 351,
+   "text": "That bulge"
+  },
+  {
+   "a": 351,
+   "b": 366,
+   "text": "tugs the"
+  },
+  {
+   "a": 366,
+   "b": 392,
+   "text": "Moon forward"
+  },
+  {
+   "a": 392,
+   "b": 409,
+   "text": "lifting its"
+  },
+  {
+   "a": 409,
+   "b": 426,
+   "text": "orbit and"
+  },
+  {
+   "a": 426,
+   "b": 443,
+   "text": "slowing our"
+  },
+  {
+   "a": 443,
+   "b": 466,
+   "text": "day"
+  },
+  {
+   "a": 466,
+   "b": 477,
+   "text": "It isn't"
+  },
+  {
+   "a": 477,
+   "b": 509,
+   "text": "escaping"
+  },
+  {
+   "a": 509,
+   "b": 532,
+   "text": "It's stealing"
+  },
+  {
+   "a": 532,
+   "b": 568,
+   "text": "Earth's spin"
+  },
+  {
+   "a": 568,
+   "b": 582,
+   "text": "Our day"
+  },
+  {
+   "a": 582,
+   "b": 598,
+   "text": "is getting"
+  },
+  {
+   "a": 598,
+   "b": 644,
+   "text": "longer too"
+  },
+  {
+   "a": 644,
+   "b": 660,
+   "text": "So every"
+  },
+  {
+   "a": 660,
+   "b": 675,
+   "text": "time you"
+  },
+  {
+   "a": 675,
+   "b": 687,
+   "text": "trim your"
+  },
+  {
+   "a": 687,
+   "b": 706,
+   "text": "nails"
+  },
+  {
+   "a": 706,
+   "b": 722,
+   "text": "the Moon"
+  },
+  {
+   "a": 722,
+   "b": 727,
+   "text": "is a"
+  },
+  {
+   "a": 727,
+   "b": 748,
+   "text": "little farther"
+  },
+  {
+   "a": 748,
+   "b": 784,
+   "text": "away"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "moon",
+   "fingernails",
+   "eight",
+   "spin"
+  ]
+ }
+}

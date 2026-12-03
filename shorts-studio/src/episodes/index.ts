@@ -1,0 +1,58 @@
+﻿import { CastAudition, CastAuditionBoard, TOTAL as CAST_AUDITION_TOTAL } from './cast-audition';
+import { MoonFingernails, MoonFingernailsBoard, TOTAL as MOON_FINGERNAILS_TOTAL } from './moon-fingernails';
+import { StopTime, StopTimeBoard, TOTAL as STOP_TIME_TOTAL } from './stop-time';
+import { PaperMoon, PaperMoonBoard, TOTAL as PAPER_MOON_TOTAL } from './paper-moon';
+import type React from 'react';
+
+// The live catalogue. Each entry is created by scripts/new_episode.py --register.
+// 'shorts' renders 1080x1920 at 30 fps; 'landscape' renders 1920x1080.
+export type EpisodeEntry = {
+  id: string;
+  format: 'shorts' | 'landscape';
+  total: number;
+  shotCount: number;
+  Main: React.FC;
+  Board: React.FC;
+};
+
+
+export const CastAuditionEpisode = {
+  id: 'CastAudition',
+  format: 'shorts' as const,
+  total: CAST_AUDITION_TOTAL,
+  shotCount: 21,
+  Main: CastAudition,
+  Board: CastAuditionBoard,
+};
+
+
+export const MoonFingernailsEpisode = {
+  id: 'MoonFingernails',
+  format: 'shorts' as const,
+  total: MOON_FINGERNAILS_TOTAL,
+  shotCount: 10,
+  Main: MoonFingernails,
+  Board: MoonFingernailsBoard,
+};
+
+
+export const StopTimeEpisode = {
+  id: 'StopTime',
+  format: 'shorts' as const,
+  total: STOP_TIME_TOTAL,
+  shotCount: 20,
+  Main: StopTime,
+  Board: StopTimeBoard,
+};
+
+
+export const PaperMoonEpisode = {
+  id: 'PaperMoon',
+  format: 'shorts' as const,
+  total: PAPER_MOON_TOTAL,
+  shotCount: 12,
+  Main: PaperMoon,
+  Board: PaperMoonBoard,
+};
+
+export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode];

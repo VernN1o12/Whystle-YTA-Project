@@ -1,0 +1,245 @@
+{
+  "_note": "Visual data only; timeline.json (plan.py) supplies the edit. dur and camera keys are seconds on the shot clock. Studio phase: 0 = single sheet (stack hidden), 1 = 1.3 cm, 2 = 0.84 m, 3 = 4 m. Void phase 4 = paper column to the yellow orb.",
+  "shots": {
+    "S1": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.2, 1.55, 2.0], "look": [1.2, 1.15, -1.0], "fov": 35, "ease": "out" },
+        { "t": 5.0, "pos": [1.2, 1.53, 1.75], "look": [1.2, 1.16, -1.0], "fov": 34, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "smile", "facing": 0,
+          "prop": "paper", "phase": 0,
+          "keys": [
+            { "t": 0, "expr": "smile", "headTilt": 0, "look": 0 },
+            { "t": 2.4, "expr": "grin", "headTilt": -1, "look": 0.1 },
+            { "t": 5.0, "expr": "smile", "headTilt": 0, "look": 0 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 11 },
+      "phase": 0
+    },
+    "S2": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.0, 1.05, -0.05], "look": [0.9, 0.95, -1.0], "fov": 30, "ease": "out" },
+        { "t": 5.0, "pos": [0.98, 1.02, -0.18], "look": [0.9, 0.95, -1.0], "fov": 30, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "neutral", "facing": 0,
+          "prop": "paper", "phase": 1,
+          "keys": [
+            { "t": 0, "expr": "neutral", "headTilt": 2, "look": -0.4 },
+            { "t": 2.5, "expr": "smile", "headTilt": 1, "look": -0.3 },
+            { "t": 5.0, "expr": "smile", "headTilt": 0, "look": -0.2 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 9 },
+      "phase": 0
+    },
+    "S3": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [2.38, 1.08, -1.35], "look": [2.28, 0.88, -2.45], "fov": 30, "ease": "out" },
+        { "t": 5.0, "pos": [2.35, 1.05, -1.45], "look": [2.27, 0.88, -2.45], "fov": 30, "ease": "out" }
+      ],
+      "actors": [],
+      "dof": { "focus": 1.2, "cInf": 7 },
+      "phase": 1
+    },
+    "S4": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.35, 1.48, 1.15], "look": [1.95, 1.15, -2.15], "fov": 36, "ease": "out" },
+        { "t": 5.0, "pos": [1.42, 1.46, 0.95], "look": [1.98, 1.18, -2.2], "fov": 35, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "shock", "facing": 0,
+          "prop": "paper", "phase": 0,
+          "keys": [
+            { "t": 0, "expr": "shock", "headTilt": 2, "look": 0.8 },
+            { "t": 2.5, "expr": "nervous", "headTilt": -2, "look": 0.9 },
+            { "t": 5.0, "expr": "nervous", "headTilt": -1, "look": 0.8 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 10 },
+      "phase": 2
+    },
+    "S5": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.85, 0.95, -0.15], "look": [2.2, 2.15, -2.5], "fov": 45, "ease": "out" },
+        { "t": 5.0, "pos": [1.9, 0.92, -0.3], "look": [2.2, 2.35, -2.5], "fov": 46, "ease": "out" }
+      ],
+      "actors": [],
+      "dof": { "focus": 2.3, "cInf": 7 },
+      "phase": 3
+    },
+    "S6": {
+      "set": "void",
+      "light": "void",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [0.15, 0.72, 0.35], "look": [0.15, 1.55, -2.55], "fov": 44, "ease": "out" },
+        { "t": 5.0, "pos": [0.15, 0.76, 0.15], "look": [0.15, 1.62, -2.55], "fov": 43, "ease": "out" }
+      ],
+      "actors": [],
+      "dof": { "focus": 2.9, "cInf": 7 },
+      "phase": 4
+    },
+    "S7": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.2, 1.58, 0.15], "look": [1.2, 1.46, -1.0], "fov": 30, "ease": "out" },
+        { "t": 5.0, "pos": [1.2, 1.56, -0.05], "look": [1.2, 1.47, -1.0], "fov": 30, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "stern", "facing": 0,
+          "prop": "paper", "phase": 0,
+          "keys": [
+            { "t": 0, "expr": "stern", "headTilt": 0, "look": -0.2 },
+            { "t": 2.5, "expr": "pained", "headTilt": -2, "look": -0.3 },
+            { "t": 5.0, "expr": "pained", "headTilt": -1, "look": -0.2 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 9 },
+      "phase": 0
+    },
+    "S8": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.15, 1.05, -0.05], "look": [1.0, 0.93, -1.0], "fov": 30, "ease": "out" },
+        { "t": 5.0, "pos": [1.12, 1.02, -0.18], "look": [0.98, 0.93, -1.0], "fov": 30, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "neutral", "facing": 0,
+          "prop": "paper", "phase": 0,
+          "keys": [
+            { "t": 0, "expr": "neutral", "headTilt": 2, "look": -0.5 },
+            { "t": 2.5, "expr": "smile", "headTilt": 1, "look": -0.4 },
+            { "t": 5.0, "expr": "smile", "headTilt": 0, "look": -0.3 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 8 },
+      "phase": 0
+    },
+    "S9": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.1, 1.52, 1.55], "look": [1.55, 1.18, -1.7], "fov": 36, "ease": "out" },
+        { "t": 5.0, "pos": [1.18, 1.5, 1.35], "look": [1.6, 1.2, -1.75], "fov": 35, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "relief", "facing": 0,
+          "prop": "paper", "phase": 0,
+          "keys": [
+            { "t": 0, "expr": "relief", "headTilt": 2, "look": 0.7 },
+            { "t": 2.5, "expr": "smile", "headTilt": 1, "look": 0.5 },
+            { "t": 5.0, "expr": "smile", "headTilt": 0, "look": 0.3 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 10 },
+      "phase": 0
+    },
+    "S1B": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [1.2, 1.62, 1.2], "look": [1.2, 1.46, -1.0], "fov": 30, "ease": "out" },
+        { "t": 5.0, "pos": [1.2, 1.6, 1.02], "look": [1.2, 1.47, -1.0], "fov": 30, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "nervous", "facing": 0,
+          "prop": "paper", "phase": 0,
+          "keys": [
+            { "t": 0, "expr": "nervous", "headTilt": 2, "look": -0.3 },
+            { "t": 1.5, "expr": "smile", "headTilt": 1, "look": -0.2 },
+            { "t": 5.0, "expr": "smile", "headTilt": 0, "look": -0.1 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 8 },
+      "phase": 0
+    },
+    "S2B": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [0.92, 1.14, -0.35], "look": [0.9, 0.96, -1.0], "fov": 30, "ease": "out" },
+        { "t": 5.0, "pos": [0.9, 1.12, -0.48], "look": [0.9, 0.96, -1.0], "fov": 30, "ease": "out" }
+      ],
+      "actors": [
+        {
+          "name": "mara", "cast": "mara",
+          "x": 1.2, "y": 0, "z": -1.0,
+          "mode": "stand", "expr": "neutral", "facing": 0,
+          "prop": "paper", "phase": 1,
+          "keys": [
+            { "t": 0, "expr": "neutral", "headTilt": 2, "look": -0.6 },
+            { "t": 2.0, "expr": "smile", "headTilt": 1, "look": -0.5 },
+            { "t": 5.0, "expr": "smile", "headTilt": 0, "look": -0.4 }
+          ]
+        }
+      ],
+      "dof": { "track": "mara", "cInf": 7 },
+      "phase": 0
+    },
+    "S6B": {
+      "set": "void",
+      "light": "void",
+      "dur": 5.0,
+      "cam": [
+        { "t": 0, "pos": [0.15, 1.82, 0.22], "look": [0.15, 1.86, -2.55], "fov": 40, "ease": "out" },
+        { "t": 5.0, "pos": [0.15, 1.86, 0.02], "look": [0.15, 1.9, -2.55], "fov": 39, "ease": "out" }
+      ],
+      "actors": [],
+      "dof": { "focus": 2.3, "cInf": 6 },
+      "phase": 4
+    }
+  }
+}

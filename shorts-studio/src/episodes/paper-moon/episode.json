@@ -1,0 +1,368 @@
+{
+  "id": "PaperMoon",
+  "slug": "paper-moon",
+  "topic": "This Paper Is 42 Folds From the Moon",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.85
+  },
+  "gaps": {
+    "word": 0.14,
+    "comma": 0.3,
+    "sentence": 0.45,
+    "question": 0.6,
+    "pairs": {
+      "Moon|Your": 0.4,
+      "seven|Every": 0.35,
+      "brick|Seven": 0.35,
+      "space|Forty-two": 0.4,
+      "away|But": 0.45,
+      "Way|The": 0.35,
+      "folds|So": 0.4
+    }
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "This Paper Is 42 Folds From the Moon",
+    "search_phrase": "paper folded 42 times moon",
+    "wardrobe": "Mara's lock wardrobe: midnight field jacket, cream knit, olive trousers, brass hoops; no spyglass, both hands on the paper; see references/character.md",
+    "hook": "the promise with 42 folds in the first three seconds, over a single sheet held up against the studio light",
+    "loop": "the last image is the first image again: Mara at the desk with the single sheet, the Moon globe behind her, smiling"
+  },
+  "title": [
+    "THIS PAPER IS",
+    "42 FOLDS",
+    "FROM THE MOON"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "forty-two",
+      "seven",
+      "milky",
+      "twelve"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK (0-3 s): the promise, with the number",
+      "text": "Imagine this sheet of paper is forty-two folds from the Moon. Your hands will quit at seven."
+    },
+    {
+      "beat": "2 SETUP: the doubling rule",
+      "text": "Every fold doubles the thickness. A tenth of a millimeter becomes a brick."
+    },
+    {
+      "beat": "3 LADDER: the numbers climb",
+      "text": "Seven folds: a centimeter. Twenty-three: a skyscraper. Thirty: the edge of space."
+    },
+    {
+      "beat": "4 EVIDENCE: the Moon number",
+      "text": "Forty-two folds: four hundred forty thousand kilometers. The Moon is three hundred eighty-four thousand away."
+    },
+    {
+      "beat": "5 CATCH: the paper you would need",
+      "text": "But that stack needs a strip longer than the Milky Way. The record is twelve folds."
+    },
+    {
+      "beat": "6 PAYOFF + LOOP: back to the single sheet",
+      "text": "So the maths reaches the Moon. Your sheet stays right here."
+    }
+  ],
+  "science": [
+    {
+      "claim": "A 0.1 mm sheet folded 42 times would be about 439,800 km thick.",
+      "working": "0.1 mm x 2^42 = 439,804.65 km. The average Earth-Moon distance is 384,400 km, so the stack passes the Moon with about 55,000 km to spare.",
+      "source": "arithmetic from 0.1 mm and 2^42; NASA Moon fact sheet for the 384,400 km average distance",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "After 7 folds the stack is 128 layers, about 1.3 cm thick.",
+      "working": "0.1 mm x 2^7 = 12.8 mm, roughly the spine of a paperback.",
+      "source": "arithmetic from 0.1 mm and 2^7",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "After 23 folds the stack is about 840 m tall; after 30 folds it is about 107 km tall.",
+      "working": "0.1 mm x 2^23 = 838.9 m, taller than the Burj Khalifa (828 m). 0.1 mm x 2^30 = 107.4 km, past the 100 km Karman line.",
+      "source": "arithmetic from 0.1 mm and powers of two; Burj Khalifa height and Karman line for comparison",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "Folding a 0.1 mm sheet 42 times in one direction would need a strip about 107,000 light-years long.",
+      "working": "Gallivan's formula for folding a long strip in one direction: L = (pi t / 6)(2^n + 4)(2^n - 1). With t = 0.1 mm and n = 42, L is about 1.0e21 m, or about 107,000 light-years, slightly wider than the Milky Way.",
+      "source": "Britney Gallivan's paper-folding formula; Science News, 22 January 2004",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "The Guinness World Record for folding a single sheet of paper in half is 12 folds.",
+      "working": "Britney Gallivan set the record on 27 January 2002 using a 1,219 m roll of toilet paper. The record is recognised by Guinness World Records.",
+      "source": "Guinness World Records; Science News, 22 January 2004",
+      "status": "verified"
+    },
+    {
+      "claim": "An ordinary sheet of paper typically stops at 6-7 folds; the seven-fold limit is practical, not a law of mathematics.",
+      "working": "Each fold doubles the layers and the outer edge must wrap around the growing stack. A normal sheet becomes too small and too stiff around 6-7 folds; longer, thinner paper can go further, and the record is 12.",
+      "source": "Live Science, 'How many times can a piece of paper be folded?'",
+      "status": "verified"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "hook and loop: Mara at the desk holding a single sheet, the Moon globe behind her"
+    },
+    {
+      "id": "S2",
+      "size": "close",
+      "set": "studio",
+      "key": 30,
+      "note": "her hands make the first fold; the sheet doubles"
+    },
+    {
+      "id": "S3",
+      "size": "close",
+      "set": "studio",
+      "key": 45,
+      "note": "insert: the 7-fold stack beside a ruler, about 1.3 cm"
+    },
+    {
+      "id": "S4",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "the stack is 0.84 m tall beside Mara, a skyscraper in paper"
+    },
+    {
+      "id": "S5",
+      "size": "wide",
+      "set": "studio",
+      "key": 30,
+      "note": "low angle: the stack is 4 m tall and leaves the top of frame"
+    },
+    {
+      "id": "S6",
+      "size": "wide",
+      "set": "void",
+      "key": 45,
+      "note": "the paper column reaches the yellow orb: 440,000 km"
+    },
+    {
+      "id": "S7",
+      "size": "close",
+      "set": "studio",
+      "key": 30,
+      "note": "Mara's face: the catch lands; the stack needs a strip longer than the Milky Way"
+    },
+    {
+      "id": "S8",
+      "size": "close",
+      "set": "studio",
+      "key": 45,
+      "note": "insert: the single sheet and the record card, twelve folds"
+    },
+    {
+      "id": "S9",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "she looks from the sheet to the Moon globe behind her"
+    },
+    {
+      "id": "S1B",
+      "size": "close",
+      "set": "studio",
+      "key": 30,
+      "note": "the second half of the hook: her face and hands, the paper between them"
+    },
+    {
+      "id": "S2B",
+      "size": "close",
+      "set": "studio",
+      "key": 45,
+      "note": "insert: the first folded stack between her fingers, a brick in the making"
+    },
+    {
+      "id": "S6B",
+      "size": "close",
+      "set": "void",
+      "key": 45,
+      "note": "the paper column touches the yellow orb: 440,000 km"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    },
+    {
+      "shot": "S1B",
+      "at": "Your"
+    },
+    {
+      "shot": "S2",
+      "at": "Every"
+    },
+    {
+      "shot": "S2B",
+      "at": "tenth"
+    },
+    {
+      "shot": "S3",
+      "at": "Seven"
+    },
+    {
+      "shot": "S4",
+      "at": "Twenty-three"
+    },
+    {
+      "shot": "S5",
+      "at": "Thirty"
+    },
+    {
+      "shot": "S6",
+      "at": "forty-two"
+    },
+    {
+      "shot": "S6B",
+      "at": "Moon"
+    },
+    {
+      "shot": "S7",
+      "at": "But"
+    },
+    {
+      "shot": "S8",
+      "at": "record"
+    },
+    {
+      "shot": "S9",
+      "at": "So"
+    },
+    {
+      "shot": "S1",
+      "at": "stays"
+    }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "roomtone": [
+        "quiet room tone interior",
+        30
+      ],
+      "paper": [
+        "paper rustle",
+        1.5
+      ],
+      "whoosh": [
+        "soft whoosh",
+        1.0
+      ],
+      "boom": [
+        "sub bass impact",
+        2.5
+      ],
+      "chime": [
+        "singing bowl strike",
+        1.5
+      ],
+      "music": [
+        "ambient piano",
+        40
+      ]
+    },
+    "events": [
+      [
+        "f:0",
+        "roomtone",
+        0.25
+      ],
+      [
+        "Your",
+        "whoosh",
+        0.35
+      ],
+      [
+        "Every",
+        "paper",
+        0.4
+      ],
+      [
+        "tenth",
+        "paper",
+        0.45
+      ],
+      [
+        "Seven",
+        "paper",
+        0.5
+      ],
+      [
+        "Twenty-three",
+        "whoosh",
+        0.5
+      ],
+      [
+        "Thirty",
+        "whoosh",
+        0.55
+      ],
+      [
+        "forty-two",
+        "boom",
+        0.8
+      ],
+      [
+        "Moon",
+        "whoosh",
+        0.45
+      ],
+      [
+        "But",
+        "chime",
+        0.4
+      ],
+      [
+        "record",
+        "paper",
+        0.45
+      ],
+      [
+        "So",
+        "whoosh",
+        0.4
+      ],
+      [
+        "stays",
+        "paper",
+        0.35
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music",
+      "until": "But"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

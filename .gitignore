@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+
+# Node dependencies and build output
+node_modules/
+**/node_modules/
+**/dist/
+**/build/
+**/.cache/
+
+# Episode media and renders (keep the data, drop the gigabytes)
+shorts-studio/public/*/
+shorts-studio/out/
+shorts-studio/out-old*/
+shorts-studio/legacy/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Optional local AudioCraft (cloned repo, its venv and downloaded weights)
+.venv-audiocraft/
+third_party/audiocraft/
+.cache/audiocraft/
+
+# Large generated takes: keep the Freesound cache and the index (small, shareable)
+shorts-studio/library/sfx/*-ac*.wav

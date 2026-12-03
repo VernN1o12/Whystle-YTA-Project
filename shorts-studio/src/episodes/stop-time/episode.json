@@ -1,0 +1,451 @@
+{
+  "id": "StopTime",
+  "slug": "stop-time",
+  "topic": "What if you could stop time for exactly 10 seconds?",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.75
+  },
+  "gaps": {
+    "word": 0.18,
+    "comma": 0.4,
+    "sentence": 0.6,
+    "question": 0.8,
+    "pairs": {
+      "catch|Light": 0.5,
+      "superpowers|You": 0.35,
+      "problem|The": 0.3
+    }
+  },
+  "short": {
+    "preset": "twist",
+    "pattern": "twist",
+    "route": "code",
+    "title": "What If You Could Stop Time for Exactly 10 Seconds?",
+    "search_phrase": "what if you could stop time",
+    "wardrobe": "Mara at home after dark: cream knit, midnight field jacket open, olive trousers, brass hoops; no spyglass (both hands free at the desk); see references/character.md",
+    "hook": "the promise with the number in the first three seconds, over a frozen mug and a hand that cannot reach it",
+    "loop": "the last shot is the first shot again: the frozen mug, the hanging hand, the still room, cut to black on the last word"
+  },
+  "title": [
+    "WHAT IF YOU",
+    "COULD STOP TIME",
+    "FOR TEN SECONDS?"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "ten",
+      "hundred",
+      "billionth",
+      "black"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK (0-3 s): the promise, with the number",
+      "text": "What if you could stop time, for exactly ten seconds?"
+    },
+    {
+      "beat": "2 THE FACT: light is fast, but it still takes time",
+      "text": "First, a fact. Light moves three hundred thousand kilometers, every second. But it still needs time, to cross a room. A billionth of a second, for every thirty centimeters."
+    },
+    {
+      "beat": "3 THE SWITCH: the world freezes, the ten seconds are yours",
+      "text": "Now, imagine the switch. The world freezes. Ten seconds, all yours."
+    },
+    {
+      "beat": "4 THE MOVIE VERSION: the fantasy of the free ten seconds",
+      "text": "In your head, that's a free ten seconds. You sprint, across the room, you take whatever you want. That's the movie version."
+    },
+    {
+      "beat": "5 HERE'S THE CATCH: light freezes too, so you get a black screen",
+      "text": "Here's the catch. Light is frozen, too. Every photon, in the air, is stuck mid-flight, so nothing new ever reaches your eyes. You don't get superpowers. You get a black screen."
+    },
+    {
+      "beat": "6 SECOND PROBLEM: the air is frozen and you cannot move",
+      "text": "Second problem. The air is frozen solid. It can't flow, into your lungs, and you can't push, through it. You can't lift a finger."
+    },
+    {
+      "beat": "7 CLOSE + LOOP: blind and stuck, and the ten seconds you cannot spend",
+      "text": "So you stand there. Blind, and stuck, and holding your breath. Ten seconds, all yours. Ten seconds, you can't spend."
+    }
+  ],
+  "science": [
+    {
+      "claim": "Light travels at about 300,000 kilometers per second in a vacuum.",
+      "working": "The speed of light in vacuum is exactly 299,792,458 m/s by the SI definition of the metre; 299,792.458 km/s rounds to about 300,000 km/s.",
+      "source": "NIST / SI definition of the metre",
+      "status": "verified"
+    },
+    {
+      "claim": "Light needs about one nanosecond to travel thirty centimeters.",
+      "working": "0.30 m divided by 299,792,458 m/s equals 1.0007e-9 s; one nanosecond to three significant figures.",
+      "source": "arithmetic from the SI speed of light",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "If time stopped, photons would be frozen mid-flight and no new light would reach your eyes.",
+      "working": "The premise of the thought experiment: with no elapsed time, light cannot propagate. The narration labels the whole scenario as an imagined what-if.",
+      "source": "premise of the episode, not a measured result",
+      "status": "hypothetical"
+    },
+    {
+      "claim": "If time stopped, air could not flow into your lungs and you could not push through it.",
+      "working": "The same frozen-time premise applied to gases and to your own motion: no flow, no movement. Labelled as an imagined what-if in the narration.",
+      "source": "premise of the episode, not a measured result",
+      "status": "hypothetical"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "hook and loop: the mug frozen mid-fall, droplets hanging, Mara's hand an inch away, dust suspended"
+    },
+    {
+      "id": "S2",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 30,
+      "note": "Mara at the desk: first, a fact"
+    },
+    {
+      "id": "S3",
+      "size": "wide",
+      "set": "stillroom",
+      "key": 45,
+      "note": "the photon streak crosses the window beam, slowing"
+    },
+    {
+      "id": "S4",
+      "size": "wide",
+      "set": "stillroom",
+      "key": 60,
+      "note": "the beam crossing the whole room: light still needs time"
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "the light card insert: 300,000 km/s, 1 ns for 30 cm"
+    },
+    {
+      "id": "S6",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "Mara, close: now, imagine the switch"
+    },
+    {
+      "id": "S7",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 45,
+      "note": "the world freezes: dust hangs still, the mug stops falling"
+    },
+    {
+      "id": "S8",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 30,
+      "note": "Mara looks around the still room: ten seconds, all yours"
+    },
+    {
+      "id": "S9",
+      "size": "wide",
+      "set": "stillroom",
+      "key": 30,
+      "note": "Mara moves through the frozen room, the movie version"
+    },
+    {
+      "id": "S10",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 30,
+      "note": "she moves past the desk, grinning"
+    },
+    {
+      "id": "S11",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "her hand over the frozen mug: take whatever you want"
+    },
+    {
+      "id": "S12",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "her face drops the grin: that's the movie version"
+    },
+    {
+      "id": "S13",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 30,
+      "note": "hard cut: the beam dies, the room goes to a black screen"
+    },
+    {
+      "id": "S14",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "one frozen spark hanging in the dark"
+    },
+    {
+      "id": "S15",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "the frozen mug in the dark, one droplet glinting"
+    },
+    {
+      "id": "S16",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 30,
+      "note": "the room as a black screen, only a cold rim of the window"
+    },
+    {
+      "id": "S17",
+      "size": "medium",
+      "set": "stillroom",
+      "key": 30,
+      "note": "the light returns: second problem"
+    },
+    {
+      "id": "S18",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "Mara strains, hand an inch from the frozen cup, going nowhere"
+    },
+    {
+      "id": "S19",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "the frozen droplets and the mug: you can't lift a finger"
+    },
+    {
+      "id": "S20",
+      "size": "wide",
+      "set": "stillroom",
+      "key": 60,
+      "note": "pull back: one still figure in a still, dark room"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    },
+    {
+      "shot": "S2",
+      "at": "First"
+    },
+    {
+      "shot": "S3",
+      "at": "Light"
+    },
+    {
+      "shot": "S4",
+      "at": "But"
+    },
+    {
+      "shot": "S5",
+      "at": "billionth"
+    },
+    {
+      "shot": "S6",
+      "at": "imagine"
+    },
+    {
+      "shot": "S7",
+      "at": "freezes"
+    },
+    {
+      "shot": "S8",
+      "at": "yours"
+    },
+    {
+      "shot": "S9",
+      "at": "head"
+    },
+    {
+      "shot": "S10",
+      "at": "sprint"
+    },
+    {
+      "shot": "S11",
+      "at": "take"
+    },
+    {
+      "shot": "S12",
+      "at": "movie"
+    },
+    {
+      "shot": "S13",
+      "at": "catch"
+    },
+    {
+      "shot": "S14",
+      "at": "frozen"
+    },
+    {
+      "shot": "S15",
+      "at": "photon"
+    },
+    {
+      "shot": "S16",
+      "at": "superpowers"
+    },
+    {
+      "shot": "S17",
+      "at": "Second"
+    },
+    {
+      "shot": "S18",
+      "at": "flow"
+    },
+    {
+      "shot": "S19",
+      "at": "lift"
+    },
+    {
+      "shot": "S20",
+      "at": "So"
+    },
+    {
+      "shot": "S1",
+      "at": "yours"
+    }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "roomtone": [
+        "quiet dark room tone, low air, faint distant hum, no music",
+        30
+      ],
+      "chime": [
+        "soft single clock tick, close and intimate, no music",
+        1.0
+      ],
+      "whoosh": [
+        "short air whoosh, cloth movement past the microphone, no music",
+        1.0
+      ],
+      "freeze": [
+        "deep sub drop with a reversed shimmer tail, the world stops, no music",
+        3.0
+      ],
+      "photon": [
+        "bright glassy synth ping with a short shimmering tail, no music",
+        1.5
+      ],
+      "blackout": [
+        "low cinematic boom with a long dark tail, everything cuts out, no music",
+        3.0
+      ],
+      "spark": [
+        "tiny glassy spark flicker, very close, no music",
+        1.0
+      ],
+      "strain": [
+        "low tense airless drone, pressure in a small space, no music",
+        4.0
+      ],
+      "music": [
+        "quiet suspense ambient bed, slow muted piano notes, sparse and unsettled, no drums",
+        60
+      ]
+    },
+    "events": [
+      [
+        "f:0",
+        "roomtone",
+        0.35
+      ],
+      [
+        "First",
+        "chime",
+        0.3
+      ],
+      [
+        "Light",
+        "photon",
+        0.5
+      ],
+      [
+        "billionth",
+        "chime",
+        0.35
+      ],
+      [
+        "imagine",
+        "whoosh",
+        0.4
+      ],
+      [
+        "freezes",
+        "freeze",
+        0.7
+      ],
+      [
+        "head",
+        "whoosh",
+        0.5
+      ],
+      [
+        "catch",
+        "blackout",
+        0.9
+      ],
+      [
+        "photon",
+        "spark",
+        0.4
+      ],
+      [
+        "Second",
+        "strain",
+        0.5
+      ],
+      [
+        "So",
+        "roomtone",
+        0.2
+      ],
+      [
+        "spend",
+        "chime",
+        0.3
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music",
+      "until": "catch"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

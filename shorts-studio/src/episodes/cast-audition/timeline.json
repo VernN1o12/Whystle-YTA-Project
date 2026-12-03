@@ -1,0 +1,207 @@
+{
+  "_note": "CASTING RIG, not an episode: twenty-one stills, three rows of seven cast members.",
+  "slug": "cast-audition",
+  "title": "CAST AUDITION",
+  "format": "shorts",
+  "fps": 30,
+  "total": 630,
+  "shots": [
+    {
+      "id": "S1",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 0,
+      "line": "WREN \u2014 wren \u00b7 adult",
+      "note": "teal overshirt, indigo bob, brass glasses, rust trousers"
+    },
+    {
+      "id": "S2",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 30,
+      "line": "SAM \u2014 sam \u00b7 kid",
+      "note": "kid build, rust jacket, gold cap, dark trousers"
+    },
+    {
+      "id": "S3",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 60,
+      "line": "DOC \u2014 doc \u00b7 adult",
+      "note": "cream coat, dark trousers, brown hair, brass buttons"
+    },
+    {
+      "id": "S4",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 90,
+      "line": "VOSS \u2014 voss \u00b7 adult",
+      "note": "cream flight suit, rust shoulder panels, cropped hair"
+    },
+    {
+      "id": "S5",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 120,
+      "line": "CHEN \u2014 chen \u00b7 adult",
+      "note": "teal-green coveralls, dark bob, round glasses"
+    },
+    {
+      "id": "S6",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 150,
+      "line": "KOVIC \u2014 kovic \u00b7 stout",
+      "note": "orange EVA suit, grey harness, buzz cut, moustache, stout"
+    },
+    {
+      "id": "S7",
+      "size": "studio \u00b7 neutral \u00b7 front",
+      "key": 30,
+      "len": 30,
+      "first": 180,
+      "line": "MARA \u2014 mara \u00b7 adult",
+      "note": "midnight field jacket, cream knit, olive trousers, brass hoops + spyglass"
+    },
+    {
+      "id": "S8",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 210,
+      "line": "WREN \u2014 wren \u00b7 adult",
+      "note": "teal overshirt, indigo bob, brass glasses, rust trousers"
+    },
+    {
+      "id": "S9",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 240,
+      "line": "SAM \u2014 sam \u00b7 kid",
+      "note": "kid build, rust jacket, gold cap, dark trousers"
+    },
+    {
+      "id": "S10",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 270,
+      "line": "DOC \u2014 doc \u00b7 adult",
+      "note": "cream coat, dark trousers, brown hair, brass buttons"
+    },
+    {
+      "id": "S11",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 300,
+      "line": "VOSS \u2014 voss \u00b7 adult",
+      "note": "cream flight suit, rust shoulder panels, cropped hair"
+    },
+    {
+      "id": "S12",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 330,
+      "line": "CHEN \u2014 chen \u00b7 adult",
+      "note": "teal-green coveralls, dark bob, round glasses"
+    },
+    {
+      "id": "S13",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 360,
+      "line": "KOVIC \u2014 kovic \u00b7 stout",
+      "note": "orange EVA suit, grey harness, buzz cut, moustache, stout"
+    },
+    {
+      "id": "S14",
+      "size": "studio \u00b7 smile \u00b7 3/4",
+      "key": 30,
+      "len": 30,
+      "first": 390,
+      "line": "MARA \u2014 mara \u00b7 adult",
+      "note": "midnight field jacket, cream knit, olive trousers, brass hoops + spyglass"
+    },
+    {
+      "id": "S15",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 420,
+      "line": "WREN \u2014 wren \u00b7 adult",
+      "note": "teal overshirt, indigo bob, brass glasses, rust trousers"
+    },
+    {
+      "id": "S16",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 450,
+      "line": "SAM \u2014 sam \u00b7 kid",
+      "note": "kid build, rust jacket, gold cap, dark trousers"
+    },
+    {
+      "id": "S17",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 480,
+      "line": "DOC \u2014 doc \u00b7 adult",
+      "note": "cream coat, dark trousers, brown hair, brass buttons"
+    },
+    {
+      "id": "S18",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 510,
+      "line": "VOSS \u2014 voss \u00b7 adult",
+      "note": "cream flight suit, rust shoulder panels, cropped hair"
+    },
+    {
+      "id": "S19",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 540,
+      "line": "CHEN \u2014 chen \u00b7 adult",
+      "note": "teal-green coveralls, dark bob, round glasses"
+    },
+    {
+      "id": "S20",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 570,
+      "line": "KOVIC \u2014 kovic \u00b7 stout",
+      "note": "orange EVA suit, grey harness, buzz cut, moustache, stout"
+    },
+    {
+      "id": "S21",
+      "size": "void \u00b7 smile",
+      "key": 30,
+      "len": 30,
+      "first": 600,
+      "line": "MARA \u2014 mara \u00b7 adult",
+      "note": "midnight field jacket, cream knit, olive trousers, brass hoops + spyglass"
+    }
+  ],
+  "segments": [],
+  "captions": [],
+  "captionStyle": {
+    "size": 104,
+    "y": 0.7,
+    "accent": []
+  },
+  "audio": {}
+}

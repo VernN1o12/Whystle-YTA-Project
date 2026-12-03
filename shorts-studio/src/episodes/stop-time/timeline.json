@@ -1,0 +1,805 @@
+{
+ "slug": "stop-time",
+ "title": "WHAT IF YOU COULD STOP TIME FOR TEN SECONDS?",
+ "format": "shorts",
+ "fps": 30,
+ "total": 1634,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 98,
+   "t0": 0,
+   "t1": 98,
+   "line": "What if you could stop time, for exactly ten seconds?"
+  },
+  {
+   "shot": "S2",
+   "a": 98,
+   "b": 140,
+   "t0": 0,
+   "t1": 42,
+   "line": "First, a fact."
+  },
+  {
+   "shot": "S3",
+   "a": 140,
+   "b": 246,
+   "t0": 0,
+   "t1": 106,
+   "line": "Light moves three hundred thousand kilometers, every second."
+  },
+  {
+   "shot": "S4",
+   "a": 246,
+   "b": 335,
+   "t0": 0,
+   "t1": 89,
+   "line": "But it still needs time, to cross a room."
+  },
+  {
+   "shot": "S5",
+   "a": 335,
+   "b": 439,
+   "t0": 0,
+   "t1": 104,
+   "line": "A billionth of a second, for every thirty centimeters. Now,"
+  },
+  {
+   "shot": "S6",
+   "a": 439,
+   "b": 490,
+   "t0": 0,
+   "t1": 51,
+   "line": "imagine the switch. The world"
+  },
+  {
+   "shot": "S7",
+   "a": 490,
+   "b": 554,
+   "t0": 0,
+   "t1": 64,
+   "line": "freezes. Ten seconds, all"
+  },
+  {
+   "shot": "S8",
+   "a": 554,
+   "b": 579,
+   "t0": 0,
+   "t1": 25,
+   "line": "yours. In your"
+  },
+  {
+   "shot": "S9",
+   "a": 579,
+   "b": 647,
+   "t0": 0,
+   "t1": 68,
+   "line": "head, that's a free ten seconds. You"
+  },
+  {
+   "shot": "S10",
+   "a": 647,
+   "b": 694,
+   "t0": 0,
+   "t1": 47,
+   "line": "sprint, across the room, you"
+  },
+  {
+   "shot": "S11",
+   "a": 694,
+   "b": 772,
+   "t0": 0,
+   "t1": 78,
+   "line": "take whatever you want. That's"
+  },
+  {
+   "shot": "S12",
+   "a": 772,
+   "b": 826,
+   "t0": 0,
+   "t1": 54,
+   "line": "the movie version. Here's"
+  },
+  {
+   "shot": "S13",
+   "a": 826,
+   "b": 858,
+   "t0": 0,
+   "t1": 32,
+   "line": "the catch. Light is"
+  },
+  {
+   "shot": "S14",
+   "a": 858,
+   "b": 902,
+   "t0": 0,
+   "t1": 44,
+   "line": "frozen, too. Every"
+  },
+  {
+   "shot": "S15",
+   "a": 902,
+   "b": 1048,
+   "t0": 0,
+   "t1": 146,
+   "line": "photon, in the air, is stuck mid-flight, so nothing new ever reaches your eyes. You don't get"
+  },
+  {
+   "shot": "S16",
+   "a": 1048,
+   "b": 1119,
+   "t0": 0,
+   "t1": 71,
+   "line": "superpowers. You get a black screen."
+  },
+  {
+   "shot": "S17",
+   "a": 1119,
+   "b": 1222,
+   "t0": 0,
+   "t1": 103,
+   "line": "Second problem. The air is frozen solid. It can't"
+  },
+  {
+   "shot": "S18",
+   "a": 1222,
+   "b": 1318,
+   "t0": 0,
+   "t1": 96,
+   "line": "flow, into your lungs, and you can't push, through it. You can't"
+  },
+  {
+   "shot": "S19",
+   "a": 1318,
+   "b": 1343,
+   "t0": 0,
+   "t1": 25,
+   "line": "lift a finger."
+  },
+  {
+   "shot": "S20",
+   "a": 1343,
+   "b": 1525,
+   "t0": 0,
+   "t1": 182,
+   "line": "So you stand there. Blind, and stuck, and holding your breath. Ten seconds, all"
+  },
+  {
+   "shot": "S1",
+   "a": 1525,
+   "b": 1634,
+   "t0": 0,
+   "t1": 109,
+   "line": "yours. Ten seconds, you can't spend."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "close",
+   "key": 30,
+   "len": 109,
+   "first": 0,
+   "line": "What if you could stop time, for exactly ten seconds?",
+   "note": "hook and loop: the mug frozen mid-fall, droplets hanging, Mara's hand an inch away, dust suspended"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "key": 30,
+   "len": 42,
+   "first": 98,
+   "line": "First, a fact.",
+   "note": "Mara at the desk: first, a fact"
+  },
+  {
+   "id": "S3",
+   "size": "wide",
+   "key": 45,
+   "len": 106,
+   "first": 140,
+   "line": "Light moves three hundred thousand kilometers, every second.",
+   "note": "the photon streak crosses the window beam, slowing"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 60,
+   "len": 89,
+   "first": 246,
+   "line": "But it still needs time, to cross a room.",
+   "note": "the beam crossing the whole room: light still needs time"
+  },
+  {
+   "id": "S5",
+   "size": "close",
+   "key": 30,
+   "len": 104,
+   "first": 335,
+   "line": "A billionth of a second, for every thirty centimeters. Now,",
+   "note": "the light card insert: 300,000 km/s, 1 ns for 30 cm"
+  },
+  {
+   "id": "S6",
+   "size": "close",
+   "key": 30,
+   "len": 51,
+   "first": 439,
+   "line": "imagine the switch. The world",
+   "note": "Mara, close: now, imagine the switch"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 45,
+   "len": 64,
+   "first": 490,
+   "line": "freezes. Ten seconds, all",
+   "note": "the world freezes: dust hangs still, the mug stops falling"
+  },
+  {
+   "id": "S8",
+   "size": "medium",
+   "key": 30,
+   "len": 25,
+   "first": 554,
+   "line": "yours. In your",
+   "note": "Mara looks around the still room: ten seconds, all yours"
+  },
+  {
+   "id": "S9",
+   "size": "wide",
+   "key": 30,
+   "len": 68,
+   "first": 579,
+   "line": "head, that's a free ten seconds. You",
+   "note": "Mara moves through the frozen room, the movie version"
+  },
+  {
+   "id": "S10",
+   "size": "medium",
+   "key": 30,
+   "len": 47,
+   "first": 647,
+   "line": "sprint, across the room, you",
+   "note": "she moves past the desk, grinning"
+  },
+  {
+   "id": "S11",
+   "size": "close",
+   "key": 30,
+   "len": 78,
+   "first": 694,
+   "line": "take whatever you want. That's",
+   "note": "her hand over the frozen mug: take whatever you want"
+  },
+  {
+   "id": "S12",
+   "size": "close",
+   "key": 30,
+   "len": 54,
+   "first": 772,
+   "line": "the movie version. Here's",
+   "note": "her face drops the grin: that's the movie version"
+  },
+  {
+   "id": "S13",
+   "size": "medium",
+   "key": 30,
+   "len": 32,
+   "first": 826,
+   "line": "the catch. Light is",
+   "note": "hard cut: the beam dies, the room goes to a black screen"
+  },
+  {
+   "id": "S14",
+   "size": "close",
+   "key": 30,
+   "len": 44,
+   "first": 858,
+   "line": "frozen, too. Every",
+   "note": "one frozen spark hanging in the dark"
+  },
+  {
+   "id": "S15",
+   "size": "close",
+   "key": 30,
+   "len": 146,
+   "first": 902,
+   "line": "photon, in the air, is stuck mid-flight, so nothing new ever reaches your eyes. You don't get",
+   "note": "the frozen mug in the dark, one droplet glinting"
+  },
+  {
+   "id": "S16",
+   "size": "medium",
+   "key": 30,
+   "len": 71,
+   "first": 1048,
+   "line": "superpowers. You get a black screen.",
+   "note": "the room as a black screen, only a cold rim of the window"
+  },
+  {
+   "id": "S17",
+   "size": "medium",
+   "key": 30,
+   "len": 103,
+   "first": 1119,
+   "line": "Second problem. The air is frozen solid. It can't",
+   "note": "the light returns: second problem"
+  },
+  {
+   "id": "S18",
+   "size": "close",
+   "key": 30,
+   "len": 96,
+   "first": 1222,
+   "line": "flow, into your lungs, and you can't push, through it. You can't",
+   "note": "Mara strains, hand an inch from the frozen cup, going nowhere"
+  },
+  {
+   "id": "S19",
+   "size": "close",
+   "key": 30,
+   "len": 25,
+   "first": 1318,
+   "line": "lift a finger.",
+   "note": "the frozen droplets and the mug: you can't lift a finger"
+  },
+  {
+   "id": "S20",
+   "size": "wide",
+   "key": 60,
+   "len": 182,
+   "first": 1343,
+   "line": "So you stand there. Blind, and stuck, and holding your breath. Ten seconds, all",
+   "note": "pull back: one still figure in a still, dark room"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voiceVol": 0.8,
+  "sfxVol": 0.2742,
+  "musicVol": 0.0705,
+  "voice": "stop-time/voice.wav",
+  "sfx": "stop-time/sfx.wav",
+  "music": "stop-time/music.wav"
+ },
+ "captions": [
+  {
+   "a": 6,
+   "b": 13,
+   "text": "What if"
+  },
+  {
+   "a": 13,
+   "b": 21,
+   "text": "you could"
+  },
+  {
+   "a": 21,
+   "b": 47,
+   "text": "stop time"
+  },
+  {
+   "a": 47,
+   "b": 71,
+   "text": "for exactly"
+  },
+  {
+   "a": 71,
+   "b": 100,
+   "text": "ten seconds?"
+  },
+  {
+   "a": 100,
+   "b": 113,
+   "text": "First"
+  },
+  {
+   "a": 113,
+   "b": 142,
+   "text": "a fact"
+  },
+  {
+   "a": 142,
+   "b": 163,
+   "text": "Light moves"
+  },
+  {
+   "a": 163,
+   "b": 183,
+   "text": "three hundred"
+  },
+  {
+   "a": 183,
+   "b": 219,
+   "text": "thousand kilometers"
+  },
+  {
+   "a": 219,
+   "b": 248,
+   "text": "every second"
+  },
+  {
+   "a": 248,
+   "b": 254,
+   "text": "But it"
+  },
+  {
+   "a": 254,
+   "b": 275,
+   "text": "still needs"
+  },
+  {
+   "a": 275,
+   "b": 287,
+   "text": "time"
+  },
+  {
+   "a": 287,
+   "b": 302,
+   "text": "to cross"
+  },
+  {
+   "a": 302,
+   "b": 333,
+   "text": "a room"
+  },
+  {
+   "a": 333,
+   "b": 351,
+   "text": "A billionth"
+  },
+  {
+   "a": 351,
+   "b": 356,
+   "text": "of a"
+  },
+  {
+   "a": 356,
+   "b": 370,
+   "text": "second"
+  },
+  {
+   "a": 370,
+   "b": 387,
+   "text": "for every"
+  },
+  {
+   "a": 387,
+   "b": 431,
+   "text": "thirty centimeters"
+  },
+  {
+   "a": 431,
+   "b": 441,
+   "text": "Now"
+  },
+  {
+   "a": 441,
+   "b": 462,
+   "text": "imagine the"
+  },
+  {
+   "a": 462,
+   "b": 476,
+   "text": "switch"
+  },
+  {
+   "a": 476,
+   "b": 492,
+   "text": "The world"
+  },
+  {
+   "a": 492,
+   "b": 521,
+   "text": "freezes"
+  },
+  {
+   "a": 521,
+   "b": 548,
+   "text": "Ten seconds"
+  },
+  {
+   "a": 548,
+   "b": 572,
+   "text": "all yours"
+  },
+  {
+   "a": 572,
+   "b": 581,
+   "text": "In your"
+  },
+  {
+   "a": 581,
+   "b": 589,
+   "text": "head"
+  },
+  {
+   "a": 589,
+   "b": 599,
+   "text": "that's a"
+  },
+  {
+   "a": 599,
+   "b": 620,
+   "text": "free ten"
+  },
+  {
+   "a": 620,
+   "b": 644,
+   "text": "seconds"
+  },
+  {
+   "a": 644,
+   "b": 662,
+   "text": "You sprint"
+  },
+  {
+   "a": 662,
+   "b": 681,
+   "text": "across the"
+  },
+  {
+   "a": 681,
+   "b": 691,
+   "text": "room"
+  },
+  {
+   "a": 691,
+   "b": 705,
+   "text": "you take"
+  },
+  {
+   "a": 705,
+   "b": 723,
+   "text": "whatever you"
+  },
+  {
+   "a": 723,
+   "b": 756,
+   "text": "want"
+  },
+  {
+   "a": 763,
+   "b": 774,
+   "text": "That's the"
+  },
+  {
+   "a": 774,
+   "b": 814,
+   "text": "movie version"
+  },
+  {
+   "a": 814,
+   "b": 828,
+   "text": "Here's the"
+  },
+  {
+   "a": 828,
+   "b": 846,
+   "text": "catch"
+  },
+  {
+   "a": 846,
+   "b": 860,
+   "text": "Light is"
+  },
+  {
+   "a": 860,
+   "b": 878,
+   "text": "frozen"
+  },
+  {
+   "a": 878,
+   "b": 894,
+   "text": "too"
+  },
+  {
+   "a": 894,
+   "b": 922,
+   "text": "Every photon"
+  },
+  {
+   "a": 922,
+   "b": 930,
+   "text": "in the"
+  },
+  {
+   "a": 930,
+   "b": 939,
+   "text": "air"
+  },
+  {
+   "a": 939,
+   "b": 956,
+   "text": "is stuck"
+  },
+  {
+   "a": 956,
+   "b": 973,
+   "text": "mid-flight"
+  },
+  {
+   "a": 973,
+   "b": 988,
+   "text": "so nothing"
+  },
+  {
+   "a": 988,
+   "b": 1005,
+   "text": "new ever"
+  },
+  {
+   "a": 1005,
+   "b": 1023,
+   "text": "reaches your"
+  },
+  {
+   "a": 1023,
+   "b": 1035,
+   "text": "eyes"
+  },
+  {
+   "a": 1035,
+   "b": 1044,
+   "text": "You don't"
+  },
+  {
+   "a": 1044,
+   "b": 1076,
+   "text": "get superpowers"
+  },
+  {
+   "a": 1076,
+   "b": 1083,
+   "text": "You get"
+  },
+  {
+   "a": 1083,
+   "b": 1098,
+   "text": "a black"
+  },
+  {
+   "a": 1098,
+   "b": 1121,
+   "text": "screen"
+  },
+  {
+   "a": 1121,
+   "b": 1152,
+   "text": "Second problem"
+  },
+  {
+   "a": 1152,
+   "b": 1166,
+   "text": "The air"
+  },
+  {
+   "a": 1166,
+   "b": 1190,
+   "text": "is frozen"
+  },
+  {
+   "a": 1190,
+   "b": 1211,
+   "text": "solid"
+  },
+  {
+   "a": 1211,
+   "b": 1224,
+   "text": "It can't"
+  },
+  {
+   "a": 1224,
+   "b": 1235,
+   "text": "flow"
+  },
+  {
+   "a": 1235,
+   "b": 1247,
+   "text": "into your"
+  },
+  {
+   "a": 1247,
+   "b": 1260,
+   "text": "lungs"
+  },
+  {
+   "a": 1260,
+   "b": 1266,
+   "text": "and you"
+  },
+  {
+   "a": 1266,
+   "b": 1287,
+   "text": "can't push"
+  },
+  {
+   "a": 1287,
+   "b": 1306,
+   "text": "through it"
+  },
+  {
+   "a": 1306,
+   "b": 1320,
+   "text": "You can't"
+  },
+  {
+   "a": 1320,
+   "b": 1330,
+   "text": "lift a"
+  },
+  {
+   "a": 1330,
+   "b": 1345,
+   "text": "finger"
+  },
+  {
+   "a": 1345,
+   "b": 1356,
+   "text": "So you"
+  },
+  {
+   "a": 1356,
+   "b": 1389,
+   "text": "stand there"
+  },
+  {
+   "a": 1389,
+   "b": 1406,
+   "text": "Blind"
+  },
+  {
+   "a": 1406,
+   "b": 1424,
+   "text": "and stuck"
+  },
+  {
+   "a": 1424,
+   "b": 1442,
+   "text": "and holding"
+  },
+  {
+   "a": 1442,
+   "b": 1482,
+   "text": "your breath"
+  },
+  {
+   "a": 1490,
+   "b": 1518,
+   "text": "Ten seconds"
+  },
+  {
+   "a": 1518,
+   "b": 1549,
+   "text": "all yours"
+  },
+  {
+   "a": 1549,
+   "b": 1575,
+   "text": "Ten seconds"
+  },
+  {
+   "a": 1575,
+   "b": 1590,
+   "text": "you can't"
+  },
+  {
+   "a": 1590,
+   "b": 1627,
+   "text": "spend"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "ten",
+   "hundred",
+   "billionth",
+   "black"
+  ]
+ }
+}

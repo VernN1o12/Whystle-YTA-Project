@@ -1,0 +1,474 @@
+{
+ "slug": "paper-moon",
+ "title": "THIS PAPER IS 42 FOLDS FROM THE MOON",
+ "format": "shorts",
+ "fps": 30,
+ "total": 898,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 102,
+   "t0": 0,
+   "t1": 102,
+   "line": "Imagine this sheet of paper is forty-two folds from the Moon."
+  },
+  {
+   "shot": "S1B",
+   "a": 102,
+   "b": 144,
+   "t0": 0,
+   "t1": 42,
+   "line": "Your hands will quit at seven."
+  },
+  {
+   "shot": "S2",
+   "a": 144,
+   "b": 216,
+   "t0": 0,
+   "t1": 72,
+   "line": "Every fold doubles the thickness."
+  },
+  {
+   "shot": "S2B",
+   "a": 216,
+   "b": 278,
+   "t0": 0,
+   "t1": 62,
+   "line": "A tenth of a millimeter becomes a brick."
+  },
+  {
+   "shot": "S3",
+   "a": 278,
+   "b": 331,
+   "t0": 0,
+   "t1": 53,
+   "line": "Seven folds: a centimeter."
+  },
+  {
+   "shot": "S4",
+   "a": 331,
+   "b": 374,
+   "t0": 0,
+   "t1": 43,
+   "line": "Twenty-three: a skyscraper."
+  },
+  {
+   "shot": "S5",
+   "a": 374,
+   "b": 426,
+   "t0": 0,
+   "t1": 52,
+   "line": "Thirty: the edge of space."
+  },
+  {
+   "shot": "S6",
+   "a": 426,
+   "b": 530,
+   "t0": 0,
+   "t1": 104,
+   "line": "Forty-two folds: four hundred forty thousand kilometers."
+  },
+  {
+   "shot": "S6B",
+   "a": 530,
+   "b": 629,
+   "t0": 0,
+   "t1": 99,
+   "line": "The Moon is three hundred eighty-four thousand away."
+  },
+  {
+   "shot": "S7",
+   "a": 629,
+   "b": 725,
+   "t0": 0,
+   "t1": 96,
+   "line": "But that stack needs a strip longer than the Milky Way."
+  },
+  {
+   "shot": "S8",
+   "a": 725,
+   "b": 772,
+   "t0": 0,
+   "t1": 47,
+   "line": "The record is twelve folds."
+  },
+  {
+   "shot": "S9",
+   "a": 772,
+   "b": 842,
+   "t0": 0,
+   "t1": 70,
+   "line": "So the maths reaches the Moon. Your sheet"
+  },
+  {
+   "shot": "S1",
+   "a": 842,
+   "b": 898,
+   "t0": 0,
+   "t1": 56,
+   "line": "stays right here."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium",
+   "key": 30,
+   "len": 102,
+   "first": 0,
+   "line": "Imagine this sheet of paper is forty-two folds from the Moon.",
+   "note": "hook and loop: Mara at the desk holding a single sheet, the Moon globe behind her"
+  },
+  {
+   "id": "S1B",
+   "size": "close",
+   "key": 30,
+   "len": 42,
+   "first": 102,
+   "line": "Your hands will quit at seven.",
+   "note": "the second half of the hook: her face and hands, the paper between them"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 30,
+   "len": 72,
+   "first": 144,
+   "line": "Every fold doubles the thickness.",
+   "note": "her hands make the first fold; the sheet doubles"
+  },
+  {
+   "id": "S2B",
+   "size": "close",
+   "key": 45,
+   "len": 62,
+   "first": 216,
+   "line": "A tenth of a millimeter becomes a brick.",
+   "note": "insert: the first folded stack between her fingers, a brick in the making"
+  },
+  {
+   "id": "S3",
+   "size": "close",
+   "key": 45,
+   "len": 53,
+   "first": 278,
+   "line": "Seven folds: a centimeter.",
+   "note": "insert: the 7-fold stack beside a ruler, about 1.3 cm"
+  },
+  {
+   "id": "S4",
+   "size": "medium",
+   "key": 30,
+   "len": 43,
+   "first": 331,
+   "line": "Twenty-three: a skyscraper.",
+   "note": "the stack is 0.84 m tall beside Mara, a skyscraper in paper"
+  },
+  {
+   "id": "S5",
+   "size": "wide",
+   "key": 30,
+   "len": 52,
+   "first": 374,
+   "line": "Thirty: the edge of space.",
+   "note": "low angle: the stack is 4 m tall and leaves the top of frame"
+  },
+  {
+   "id": "S6",
+   "size": "wide",
+   "key": 45,
+   "len": 104,
+   "first": 426,
+   "line": "Forty-two folds: four hundred forty thousand kilometers.",
+   "note": "the paper column reaches the yellow orb: 440,000 km"
+  },
+  {
+   "id": "S6B",
+   "size": "close",
+   "key": 45,
+   "len": 99,
+   "first": 530,
+   "line": "The Moon is three hundred eighty-four thousand away.",
+   "note": "the paper column touches the yellow orb: 440,000 km"
+  },
+  {
+   "id": "S7",
+   "size": "close",
+   "key": 30,
+   "len": 96,
+   "first": 629,
+   "line": "But that stack needs a strip longer than the Milky Way.",
+   "note": "Mara's face: the catch lands; the stack needs a strip longer than the Milky Way"
+  },
+  {
+   "id": "S8",
+   "size": "close",
+   "key": 45,
+   "len": 47,
+   "first": 725,
+   "line": "The record is twelve folds.",
+   "note": "insert: the single sheet and the record card, twelve folds"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 30,
+   "len": 70,
+   "first": 772,
+   "line": "So the maths reaches the Moon. Your sheet",
+   "note": "she looks from the sheet to the Moon globe behind her"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "paper-moon/voice.wav",
+  "sfx": "paper-moon/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.6503,
+  "music": "paper-moon/music.wav",
+  "musicVol": 0.0747
+ },
+ "captions": [
+  {
+   "a": 7,
+   "b": 28,
+   "text": "Imagine this"
+  },
+  {
+   "a": 28,
+   "b": 36,
+   "text": "sheet of"
+  },
+  {
+   "a": 36,
+   "b": 53,
+   "text": "paper is"
+  },
+  {
+   "a": 53,
+   "b": 80,
+   "text": "forty-two folds"
+  },
+  {
+   "a": 80,
+   "b": 87,
+   "text": "from the"
+  },
+  {
+   "a": 87,
+   "b": 104,
+   "text": "Moon"
+  },
+  {
+   "a": 104,
+   "b": 117,
+   "text": "Your hands"
+  },
+  {
+   "a": 117,
+   "b": 127,
+   "text": "will quit"
+  },
+  {
+   "a": 127,
+   "b": 146,
+   "text": "at seven"
+  },
+  {
+   "a": 146,
+   "b": 170,
+   "text": "Every fold"
+  },
+  {
+   "a": 170,
+   "b": 185,
+   "text": "doubles the"
+  },
+  {
+   "a": 185,
+   "b": 215,
+   "text": "thickness"
+  },
+  {
+   "a": 215,
+   "b": 226,
+   "text": "A tenth"
+  },
+  {
+   "a": 226,
+   "b": 230,
+   "text": "of a"
+  },
+  {
+   "a": 230,
+   "b": 258,
+   "text": "millimeter becomes"
+  },
+  {
+   "a": 258,
+   "b": 280,
+   "text": "a brick"
+  },
+  {
+   "a": 280,
+   "b": 307,
+   "text": "Seven folds"
+  },
+  {
+   "a": 307,
+   "b": 333,
+   "text": "a centimeter"
+  },
+  {
+   "a": 333,
+   "b": 351,
+   "text": "Twenty-three"
+  },
+  {
+   "a": 351,
+   "b": 376,
+   "text": "a skyscraper"
+  },
+  {
+   "a": 376,
+   "b": 388,
+   "text": "Thirty"
+  },
+  {
+   "a": 388,
+   "b": 398,
+   "text": "the edge"
+  },
+  {
+   "a": 398,
+   "b": 428,
+   "text": "of space"
+  },
+  {
+   "a": 428,
+   "b": 461,
+   "text": "Forty-two folds"
+  },
+  {
+   "a": 461,
+   "b": 477,
+   "text": "four hundred"
+  },
+  {
+   "a": 477,
+   "b": 499,
+   "text": "forty thousand"
+  },
+  {
+   "a": 499,
+   "b": 528,
+   "text": "kilometers"
+  },
+  {
+   "a": 528,
+   "b": 540,
+   "text": "The Moon"
+  },
+  {
+   "a": 540,
+   "b": 552,
+   "text": "is three"
+  },
+  {
+   "a": 552,
+   "b": 581,
+   "text": "hundred eighty-four"
+  },
+  {
+   "a": 581,
+   "b": 626,
+   "text": "thousand away"
+  },
+  {
+   "a": 631,
+   "b": 643,
+   "text": "But that"
+  },
+  {
+   "a": 643,
+   "b": 660,
+   "text": "stack needs"
+  },
+  {
+   "a": 660,
+   "b": 672,
+   "text": "a strip"
+  },
+  {
+   "a": 672,
+   "b": 688,
+   "text": "longer than"
+  },
+  {
+   "a": 688,
+   "b": 702,
+   "text": "the Milky"
+  },
+  {
+   "a": 702,
+   "b": 723,
+   "text": "Way"
+  },
+  {
+   "a": 723,
+   "b": 738,
+   "text": "The record"
+  },
+  {
+   "a": 738,
+   "b": 753,
+   "text": "is twelve"
+  },
+  {
+   "a": 753,
+   "b": 774,
+   "text": "folds"
+  },
+  {
+   "a": 774,
+   "b": 781,
+   "text": "So the"
+  },
+  {
+   "a": 781,
+   "b": 804,
+   "text": "maths reaches"
+  },
+  {
+   "a": 804,
+   "b": 830,
+   "text": "the Moon"
+  },
+  {
+   "a": 830,
+   "b": 844,
+   "text": "Your sheet"
+  },
+  {
+   "a": 844,
+   "b": 864,
+   "text": "stays right"
+  },
+  {
+   "a": 864,
+   "b": 893,
+   "text": "here"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "forty-two",
+   "seven",
+   "milky",
+   "twelve"
+  ]
+ }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "CastAudition",
+  "slug": "cast-audition",
+  "topic": "CAST AUDITION",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.9
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "CAST AUDITION",
+    "search_phrase": "",
+    "wardrobe": "",
+    "hook": "",
+    "loop": ""
+  },
+  "title": [
+    "CAST",
+    "AUDITION"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK",
+      "text": "Write the hook: the impossible claim, stated as fact."
+    },
+    {
+      "beat": "2 SETUP",
+      "text": "Name the condition and how common it is."
+    },
+    {
+      "beat": "3 PAYOFF",
+      "text": "The twist lands here, and the last line loops back to the first."
+    }
+  ],
+  "science": [],
+  "cast": [
+    "wren"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "the hero delivers the hook"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "flash": [
+        "bright camera flash pop",
+        0.5
+      ],
+      "music": [
+        "ambient synth pad, slow evolving chords, mysterious and calm, warm and curious",
+        30
+      ]
+    },
+    "events": [
+      [
+        "f:0",
+        "flash",
+        0.5
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}
