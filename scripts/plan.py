@@ -186,11 +186,19 @@ for e in ep.get('fx', []):
     item['f'] = resolve(e['at'], words, FPS, segments, ids)
     fx.append(item)
 old = load_json(ep_dir(slug) / 'timeline.json', {}) or {}
-audio = {k: v for k, v in old.get('audio', {}).items() if k.endswith('Vol')}
-for k in ['voice', 'sfx', 'music']:
-    f = stem(slug, k)
-    if f:
-        audio[k] = f'{slug}/{f.name}'
+old_audio = old.get('audio', {}) or {}
+audio = {}
+for k in ['voice', 'sfx', 'voiceVol', 'sfxVol', 'music', 'musicVol']:  # the order sfx.py writes
+    if k.endswith('Vol'):
+        if k in old_audio:
+            audio[k] = old_audio[k]
+    else:
+        f = stem(slug, k)
+        if f:
+            audio[k] = f'{slug}/{f.name}'
+for k, v in old_audio.items():  # keep any future volume keys
+    if k.endswith('Vol') and k not in audio:
+        audio[k] = v
 title = ep.get('title', ['', ''])
 tl = {'slug': slug, 'title': ' '.join(title) if isinstance(title, list) else title, 'format': FORMAT, 'fps': FPS, 'total': end, 'segments': segments, 'shots': info, 'fx': fx, 'audio': audio}
 if vote:

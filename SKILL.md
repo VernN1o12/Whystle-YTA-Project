@@ -153,6 +153,34 @@ CC-BY clips into `out/<slug>/attribution.json`, append those credit lines to the
 state the choice the film made and ask for A-D. Then add the upload to `uploads` in `channel.json` and write
 one next action. The exact publish shape and review ritual are in `references/render-qa-publish.md`.
 
+### 10. One-command run (automation)
+
+```bash
+python ../scripts/run_episode.py <slug> [--from STAGE] [--to STAGE] [--allow-paid] [--max-minutes 240] [--resume]
+```
+
+`run_episode.py` runs the post-authoring pipeline in order: `preflight`, `gates`, `voice`, `plan`, `stills`,
+`sound`, `render`, `master`, `verify`, `thumbnail`, `publish-kit`. Preflight always runs, even with `--from`;
+`--to` stops after a stage, which is useful for testing. `--resume` keeps chunk files that already pass the
+per-chunk QA. The default global limit is 240 minutes.
+
+Preflight starts Docker Desktop if needed, starts the `kokoro` container if it is stopped (override the name with
+`KOKORO_CONTAINER`), waits for `http://localhost:7860/tts/voices`, checks `ffmpeg`, `ffprobe`, `node` and at least
+10 GB free, refuses an `elevenlabs` voice or sound engine without `--allow-paid`, and takes
+`out/automation/run.lock` so two runs cannot overlap. A stale lock is cleared when its PID is gone.
+
+The render stage cuts `timeline.json` into 288-frame ranges and renders each with
+`npx remotion render src/index.ts <Id> ... --concurrency=2 --gl=angle`. A failed chunk is retried once at
+concurrency 1; a chunk that still fails stops the run. Every chunk is sampled at its start, middle and end with
+the `qa_frames.py` thresholds before the concat. A `choice-long` also checks the first and last vote-card frames.
+`--resume` is the only mode that reuses an existing chunk.
+
+`status.json` and `run.log` are written under `out/<slug>/`; the log never contains secrets. A failed stage sets
+`needs_human: true` and leaves all partial work in place. Exit codes: 0 success, 1 failed, 2 lock refused.
+The thumbnail stage writes a first-pass frame from the opening shot. The publish-kit stage requires
+`out/<slug>/publish.json`; it validates the kit but does not write it. The current pipeline has no paid path, so
+`--allow-paid` only bypasses the preflight refusal and does not select ElevenLabs.
+
 ## The data contract in one screen
 
 ```
