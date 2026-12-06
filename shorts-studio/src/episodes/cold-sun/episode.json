@@ -16,83 +16,130 @@
     "pattern": "twist",
     "route": "code",
     "title": "The coldest place in the universe is one degree above absolute zero.",
-    "search_phrase": "",
-    "wardrobe": "",
-    "hook": "",
-    "loop": ""
+    "search_phrase": "coldest place in the universe",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "the coldest place in the universe, one degree above absolute zero, stated in the first three seconds",
+    "loop": "Mara returns to the same frozen blue nebula frame: the closing wide is the opening wide of her and the blue orb"
   },
   "title": [
-    "The",
-    "coldest",
-    "place",
-    "in",
-    "the",
-    "universe",
-    "is",
-    "one",
-    "degree",
-    "above",
-    "absolute",
-    "zero."
+    "ONE DEGREE",
+    "ABOVE ZERO"
   ],
   "captions": {
     "on": true,
     "maxWords": 2,
-    "accent": [],
+    "accent": [
+      "coldest",
+      "kelvin",
+      "refrigerator",
+      "universe"
+    ],
     "size": 104,
     "y": 0.7
   },
   "script": [
     {
-      "beat": "1 HOOK",
-      "text": "Write the hook: the impossible claim, stated as fact."
+      "beat": "1 HOOK: the impossible claim, stated as fact",
+      "text": "The coldest place in the universe is one degree above absolute zero."
     },
     {
-      "beat": "2 SETUP",
-      "text": "Name the condition and how common it is."
+      "beat": "2 SETUP: name it, place it, take its temperature",
+      "text": "It is the Boomerang Nebula, five thousand light-years from Earth. Its gas sits near one kelvin, colder than the cosmic microwave background."
     },
     {
-      "beat": "3 PAYOFF",
-      "text": "The twist lands here, and the last line loops back to the first."
+      "beat": "3 TURN: the wrong reason, then the right one",
+      "text": "It is not cold because it is far from stars. It is rushing outward so fast it chills itself. Think of a refrigerator valve."
+    },
+    {
+      "beat": "4 CATCH: the mechanism lands",
+      "text": "Expansion, not distance, is why the gas is cold."
+    },
+    {
+      "beat": "5 LOOP: the dying star, the frozen blue cloud, the opening image again",
+      "text": "A dying star's breath, frozen blue: the coldest place in the universe."
     }
   ],
-  "science": [],
+  "science": [
+    {
+      "claim": "The Boomerang Nebula is about 5,000 light-years from Earth.",
+      "working": "Hubble observations place the Boomerang Nebula in the constellation Centaurus, roughly 5,000 light-years away.",
+      "source": "NASA/ESA Hubble Space Telescope",
+      "status": "verified"
+    },
+    {
+      "claim": "Its gas is about one kelvin, colder than the 2.7 K cosmic microwave background, making it the coldest known natural place.",
+      "working": "Hubble and ALMA measurements put the nebula's gas at roughly 1 K above absolute zero, while the cosmic microwave background is about 2.7 K. It is the coldest known natural object outside a laboratory.",
+      "source": "NASA/ESA Hubble observations",
+      "status": "verified"
+    },
+    {
+      "claim": "Fast expansion cools the nebula, similar to a refrigerator.",
+      "working": "The gas streams outward at about 164 kilometres per second. Rapid adiabatic expansion converts thermal energy into bulk motion, so the gas cools, the same principle as a refrigerator valve. The detailed temperature structure is still being mapped.",
+      "source": "NASA/ESA Hubble and ALMA observations",
+      "status": "supported"
+    },
+    {
+      "claim": "The cold comes from expansion, not from the nebula being far from stars.",
+      "working": "Distance from other stars is not what sets the temperature. The nebula's own star still lights and heats the cloud, but expansion outruns that heating and drives the gas cold.",
+      "source": "NASA/ESA Hubble and ALMA observations",
+      "status": "supported"
+    },
+    {
+      "claim": "The Boomerang Nebula is the expanding cloud of a dying star.",
+      "working": "It is a pre-planetary nebula: a dying star has shed its outer layers, which are now expanding outward and will later form a planetary nebula.",
+      "source": "NASA/ESA Hubble Space Telescope",
+      "status": "verified"
+    }
+  ],
   "cast": [
     "mara"
   ],
   "shots": [
-    {
-      "id": "S1",
-      "size": "medium",
-      "set": "studio",
-      "key": 30,
-      "note": "the hero delivers the hook"
-    }
+    { "id": "S1", "size": "wide",   "set": "void", "key": 30, "note": "Mara in front of the frozen blue nebula; the opening frame and the loop" },
+    { "id": "S2", "size": "close",  "set": "void", "key": 18, "note": "her face; it is the Boomerang Nebula" },
+    { "id": "S3", "size": "medium", "set": "void", "key": 30, "note": "spyglass up; five thousand light-years" },
+    { "id": "S4", "size": "wide",   "set": "void", "key": 30, "note": "the blue orb dominant; near one kelvin" },
+    { "id": "S5", "size": "close",  "set": "void", "key": 15, "note": "colder than the background; her breath frosts" },
+    { "id": "S6", "size": "medium", "set": "void", "key": 30, "note": "not distance; she looks up past the orbs" },
+    { "id": "S7", "size": "close",  "set": "void", "key": 20, "note": "rushing outward; the flat correction" },
+    { "id": "S8", "size": "medium", "set": "void", "key": 25, "note": "the refrigerator valve; the grin" },
+    { "id": "S9", "size": "close",  "set": "void", "key": 18, "note": "expansion, not distance; the mechanism lands" },
+    { "id": "S10", "size": "wide",  "set": "void", "key": 30, "note": "payoff; the dying star's frozen blue breath" }
   ],
   "edit": [
-    {
-      "shot": "S1",
-      "at": "f:0"
-    }
+    { "shot": "S1", "at": "f:0" },
+    { "shot": "S2", "at": "s:3.0" },
+    { "shot": "S3", "at": "s:5.6" },
+    { "shot": "S4", "at": "s:8.2" },
+    { "shot": "S5", "at": "s:10.7" },
+    { "shot": "S6", "at": "s:13.1" },
+    { "shot": "S7", "at": "s:15.5" },
+    { "shot": "S8", "at": "s:17.9" },
+    { "shot": "S9", "at": "s:20.1" },
+    { "shot": "S10", "at": "s:22.2" },
+    { "shot": "S1", "at": "s:24.4" }
   ],
   "fx": [],
   "sound": {
     "clips": {
-      "flash": [
-        "camera flash pop",
-        0.5
-      ],
-      "music": [
-        "ambient synth pad",
-        30
-      ]
+      "night": { "engine": "freesound", "id": 877973, "search": "low wind ambience empty quiet", "seconds": 30 },
+      "whoosh": { "engine": "freesound", "id": 60007, "search": "single soft whoosh air", "seconds": 1.0 },
+      "glint": { "engine": "freesound", "id": 879786, "search": "glass ping notification", "seconds": 1.5 },
+      "drone": { "engine": "freesound", "id": 541029, "search": "very low frequency impact", "seconds": 2.5 },
+      "music": { "engine": "freesound", "id": 834036, "search": "synth ambient pad", "seconds": 30 }
     },
     "events": [
-      [
-        "f:0",
-        "flash",
-        0.5
-      ]
+      [ "f:0", "night", 0.3 ],
+      [ "s:3.0", "whoosh", 0.45 ],
+      [ "s:5.6", "whoosh", 0.55 ],
+      [ "s:8.2", "glint", 0.6 ],
+      [ "s:10.7", "drone", 0.7 ],
+      [ "s:13.1", "whoosh", 0.5 ],
+      [ "s:15.5", "whoosh", 0.55 ],
+      [ "s:17.9", "glint", 0.55 ],
+      [ "s:20.1", "whoosh", 0.5 ],
+      [ "s:22.2", "drone", 0.65 ],
+      [ "s:24.4", "whoosh", 0.4 ]
     ],
     "repeats": [],
     "music": {

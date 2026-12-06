@@ -72,7 +72,7 @@ export const ColdSunEpisode = {
   id: 'ColdSun',
   format: 'shorts' as const,
   total: COLD_SUN_TOTAL,
-  shotCount: 1,
+  shotCount: 10,
   Main: ColdSun,
   Board: ColdSunBoard,
 };

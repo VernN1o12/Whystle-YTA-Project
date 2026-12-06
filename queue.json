@@ -37,7 +37,7 @@
     },
     {
       "slug": "cold-sun",
-      "status": "ready",
+      "status": "rendering",
       "preset": "snap",
       "niche": "deep space",
       "brief": {
@@ -64,7 +64,7 @@
           }
         ]
       },
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
       "video": "",
       "youtube_id": ""
