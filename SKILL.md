@@ -181,6 +181,62 @@ The thumbnail stage writes a first-pass frame from the opening shot. The publish
 `out/<slug>/publish.json`; it validates the kit but does not write it. The current pipeline has no paid path, so
 `--allow-paid` only bypasses the preflight refusal and does not select ElevenLabs.
 
+### 11. Brief queue and headless authoring
+
+`queue.json` at the skill root holds the briefs. Each item has `slug`, `status`, `preset`, `niche`, `brief`
+(hook, premise, twist, loop, wardrobe, claims), `attempts`, `last_error`, `video` and `youtube_id`. Statuses are
+`ready`, `authoring`, `rendering`, `needs_human`, `rendered`, `uploaded` and `failed`. The schema is Appendix C of
+`OPENCODE_AUTOMATION_PLAN.md`. The owner replaces the acceptance briefs with a weekly batch; the runner takes one
+episode per run.
+
+```bash
+python ../scripts/next_brief.py            # pick the next ready brief and mark it authoring
+python ../scripts/next_brief.py --peek     # show it without changing the queue
+python ../scripts/next_brief.py --list     # slug, status, preset, attempts, last_error
+python ../scripts/next_brief.py --slug <slug> --status needs_human --error "reason"
+```
+
+`next_brief.py` validates the queue before writing it. It exits 3 when no brief is `ready`, 1 on a bad queue or
+argument, and writes atomically through `queue.json.tmp`.
+
+`author_episode.py` turns one queued brief into gate-passing episode data without a person:
+
+```bash
+python ../scripts/author_episode.py [<slug>] [--attempts 3] [--timeout 1800] \
+    [--model opencode/deepseek-v4.1-flash-free] [--vision-model opencode/nemotron-3.5-super-vl-free] \
+    [--no-vision] [--strict-storyboard] [--no-publish] [--dry-run] [--reset-attempts]
+```
+
+It scaffolds with `new_episode.py --register` if needed, then calls `opencode run` headlessly. The model writes
+only `src/episodes/<slug>/episode.json` and `shots.json`; it does not run the gates. The harness then runs
+`voice.py`, `plan.py`, `npm run typecheck`, `shortscheck.py` and `check_episode.py --require-timeline` itself, so
+every episode is produced by the same pipeline. A failing gate report is fed into the next attempt. Protected
+files (`scripts`, `SKILL.md`, `references`, the engine, `src/index.ts`, package files) are restored from git if the
+agent edits them. `shotCount` in `src/episodes/index.ts` is corrected from the timeline after the gates pass.
+
+The attempt cap is three, tracked in `queue.json` across invocations. A quota-stalled model hands off to the next
+free model in `FALLBACK_MODELS` (`nemotron-3.5-lightning-free`, `big-pickle`, `mimo-v2.6-flash-free`) inside the
+same attempt; the model that actually finished is recorded in `authoring.json`. Use `--reset-attempts` after a
+pure infrastructure failure, not after a real authoring attempt. Exit codes: 0 authored, 1 needs_human/failed,
+2 lock refused, 3 no ready brief. The lock is the same `out/automation/run.lock` used by `run_episode.py`, so
+authoring and rendering cannot overlap.
+
+After the gates, the harness renders the storyboard with `stills.mjs --scale 0.5` and `board.py`, applies the
+numeric frame checks, and asks the vision model to read `out/<slug>/storyboard.jpg`. The verdict is recorded as
+`OK`, `ISSUES` or `unavailable`; `--strict-storyboard` stops on `ISSUES`, while the default records it for human
+review, as the plan requires. `--no-vision` skips the image call.
+
+`author_episode.py` also writes a deterministic first-pass `out/<slug>/publish.json` and validates it with
+`shortscheck.py --publish`. The titles, description and tags are formulaic on purpose: the owner polishes them
+before upload. The queue item becomes `rendering` only when the gates, storyboard numeric checks and publish kit
+all pass; otherwise it becomes `needs_human` and the partial work stays.
+
+`out/<slug>/authoring.json` records `state`, attempts, model, gate results, the claims list and storyboard
+verdict. Every claim carries `needs_review: true` when its status is not verified/arithmetic/supported, its source
+is empty, or its source is a placeholder. The owner spot-checks those claims before the Short goes public.
+Per-attempt logs are `out/<slug>/authoring-attempt<N>-<model>.jsonl`; `authoring.log` is the human-readable trail,
+and `authoring-prompt-attempt<N>.md` is the exact prompt. The log is redacted before it is written.
+
 ## The data contract in one screen
 
 ```

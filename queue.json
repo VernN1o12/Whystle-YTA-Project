@@ -1,0 +1,107 @@
+{
+  "_note": "Brief queue for unattended authoring. The owner replaces these three acceptance briefs with weekly batches. Statuses: ready, authoring, rendering, needs_human, rendered, uploaded, failed. The first tag of a publish kit must equal the search phrase.",
+  "items": [
+    {
+      "slug": "glass-rain",
+      "status": "rendering",
+      "preset": "snap",
+      "niche": "space weather",
+      "brief": {
+        "hook": "It rains glass sideways on a planet 64 light-years away.",
+        "premise": "HD 189733b is a hot Jupiter. Its silicate clouds condense into glass droplets, and its winds are thousands of kilometers per hour.",
+        "twist": "The glass rain is real, but the planet is so hot the droplets may be molten glass, driven sideways by supersonic winds.",
+        "loop": "Mara looks up at the same sideways glass rain in the last shot as the first.",
+        "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+        "claims": [
+          {
+            "claim": "HD 189733b is about 64.5 light-years from Earth.",
+            "source": "NASA Exoplanet Catalog",
+            "status": "verified"
+          },
+          {
+            "claim": "Its winds reach about 8,700 km/h.",
+            "source": "NASA/ESA Hubble Space Telescope observations",
+            "status": "verified"
+          },
+          {
+            "claim": "Silicate particles in its atmosphere can condense into glass droplets.",
+            "source": "NASA/ESA Hubble and Spitzer studies",
+            "status": "supported"
+          }
+        ]
+      },
+      "attempts": 1,
+      "last_error": "",
+      "video": "",
+      "youtube_id": ""
+    },
+    {
+      "slug": "cold-sun",
+      "status": "ready",
+      "preset": "snap",
+      "niche": "deep space",
+      "brief": {
+        "hook": "The coldest place in the universe is one degree above absolute zero.",
+        "premise": "The Boomerang Nebula is a dying star's expanding cloud. It is colder than the cosmic microwave background.",
+        "twist": "The gas cools because it expands so fast, like a refrigerator valve, not because it is far from stars.",
+        "loop": "Mara returns to the same frozen blue nebula frame.",
+        "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+        "claims": [
+          {
+            "claim": "The Boomerang Nebula is about 5,000 light-years from Earth.",
+            "source": "NASA/ESA Hubble Space Telescope",
+            "status": "verified"
+          },
+          {
+            "claim": "Its gas is about one kelvin, colder than the 2.7 K cosmic microwave background.",
+            "source": "NASA/ESA Hubble observations",
+            "status": "verified"
+          },
+          {
+            "claim": "Fast expansion cools the nebula, similar to a refrigerator.",
+            "source": "NASA/ESA Hubble and ALMA observations",
+            "status": "supported"
+          }
+        ]
+      },
+      "attempts": 0,
+      "last_error": "",
+      "video": "",
+      "youtube_id": ""
+    },
+    {
+      "slug": "venus-year",
+      "status": "ready",
+      "preset": "snap",
+      "niche": "solar system",
+      "brief": {
+        "hook": "A day on Venus is longer than a year on Venus.",
+        "premise": "Venus turns once in 243 Earth days. It orbits the Sun in 225 Earth days.",
+        "twist": "Venus spins backwards, so its slow day outlasts its year.",
+        "loop": "Mara watches the same slow sunset in the last shot as the first.",
+        "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+        "claims": [
+          {
+            "claim": "Venus rotates once in about 243 Earth days.",
+            "source": "NASA Venus fact sheet",
+            "status": "verified"
+          },
+          {
+            "claim": "Venus orbits the Sun in about 225 Earth days.",
+            "source": "NASA Venus fact sheet",
+            "status": "verified"
+          },
+          {
+            "claim": "Venus rotates in the opposite direction to most planets.",
+            "source": "NASA Venus fact sheet",
+            "status": "verified"
+          }
+        ]
+      },
+      "attempts": 0,
+      "last_error": "",
+      "video": "",
+      "youtube_id": ""
+    }
+  ]
+}
