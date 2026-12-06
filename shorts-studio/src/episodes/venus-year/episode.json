@@ -1,0 +1,150 @@
+{
+  "id": "VenusYear",
+  "slug": "venus-year",
+  "topic": "A day on Venus is longer than a year on Venus.",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.9
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "A day on Venus is longer than a year on Venus",
+    "search_phrase": "venus day longer than year",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "a day on Venus lasts longer than its year, stated as fact in the first three seconds",
+    "loop": "the last shot is the opening shot again: Mara before the same slow sunset glow, smiling as she was at the start"
+  },
+  "title": [
+    "A DAY IS LONGER",
+    "THAN A YEAR"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "venus",
+      "longer",
+      "backwards",
+      "year"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK: the impossible claim, stated as fact",
+      "text": "A day on Venus is longer than a year on Venus."
+    },
+    {
+      "beat": "2 SETUP: the year, then the slow turn",
+      "text": "Venus orbits the Sun once every two hundred twenty-five Earth days. That is one full Venusian year."
+    },
+    {
+      "beat": "3 TURN: the day is slower than the orbit",
+      "text": "But the planet turns slowly. One full spin takes two hundred forty-three Earth days. The spin is slower than the orbit."
+    },
+    {
+      "beat": "4 CATCH: why the day outlasts the year, then the proof in the sky",
+      "text": "Venus spins backwards, opposite to most worlds. So its slow day outlasts its year. The Sun rises in the west there."
+    },
+    {
+      "beat": "5 LOOP: the slow sunset, the opening image again",
+      "text": "The same slow sunset, over and over, on Venus."
+    }
+  ],
+  "science": [
+    {
+      "claim": "Venus rotates once in about 243 Earth days (its sidereal rotation period).",
+      "working": "The sidereal rotation period is 243.02 Earth days, measured against the stars. Because the planet is also moving along its orbit, its solar day, noon to noon, is about 117 Earth days, which is shorter than its year.",
+      "source": "NASA Venus fact sheet (NASA Solar System Exploration)",
+      "status": "verified"
+    },
+    {
+      "claim": "Venus orbits the Sun in about 225 Earth days.",
+      "working": "The sidereal orbital period is 224.70 Earth days.",
+      "source": "NASA Venus fact sheet (NASA Solar System Exploration)",
+      "status": "verified"
+    },
+    {
+      "claim": "Venus rotates in the opposite direction to most planets (retrograde rotation).",
+      "working": "Viewed from above its north pole, Venus turns clockwise while Earth and most other planets turn anticlockwise. Its axis is tilted about 177 degrees, so its spin is retrograde.",
+      "source": "NASA Venus fact sheet (NASA Solar System Exploration)",
+      "status": "verified"
+    },
+    {
+      "claim": "One Venusian sidereal day (243 Earth days) is longer than one Venusian year (225 Earth days).",
+      "working": "243.02 days is greater than 224.70 days, so the planet takes longer to turn once than to travel once around the Sun.",
+      "source": "NASA Venus fact sheet (arithmetic from the two periods)",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "On Venus the Sun rises in the west and sets in the east.",
+      "working": "Retrograde rotation reverses the Sun's apparent daily motion. The solar day is about 117 Earth days, so the Sun crosses the sky very slowly.",
+      "source": "NASA Venus fact sheet (NASA Solar System Exploration)",
+      "status": "verified"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    { "id": "S1", "size": "wide",   "set": "void", "key": 30, "note": "Mara before the yellow orb; the opening frame and the loop" },
+    { "id": "S2", "size": "close",  "set": "void", "key": 15, "note": "her face; the hook lands" },
+    { "id": "S3", "size": "wide",   "set": "void", "key": 30, "note": "the orb dominant with an orbit ring; one full Venusian year" },
+    { "id": "S4", "size": "close",  "set": "void", "key": 15, "note": "the planet turns slowly; her eyes narrow" },
+    { "id": "S5", "size": "medium", "set": "void", "key": 25, "note": "two hundred forty-three days; the spyglass at her side" },
+    { "id": "S6", "size": "close",  "set": "void", "key": 15, "note": "the spin is slower than the orbit; the realisation" },
+    { "id": "S7", "size": "medium", "set": "void", "key": 25, "note": "spins backwards; the grin of the twist" },
+    { "id": "S8", "size": "close",  "set": "void", "key": 15, "note": "the slow day outlasts its year; the payoff lands" },
+    { "id": "S9", "size": "wide",   "set": "void", "key": 30, "note": "the Sun rises in the west; the orb glows, the loop is set up" }
+  ],
+  "edit": [
+    { "shot": "S1", "at": "f:0" },
+    { "shot": "S2", "at": "s:3.0" },
+    { "shot": "S3", "at": "s:5.6" },
+    { "shot": "S4", "at": "s:8.2" },
+    { "shot": "S5", "at": "s:10.7" },
+    { "shot": "S6", "at": "s:13.1" },
+    { "shot": "S7", "at": "s:15.5" },
+    { "shot": "S8", "at": "s:17.9" },
+    { "shot": "S9", "at": "s:20.1" },
+    { "shot": "S1", "at": "s:22.2" }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "night": { "engine": "freesound", "id": 877973, "search": "low wind ambience empty quiet", "seconds": 30 },
+      "whoosh": { "engine": "freesound", "id": 60007, "search": "single soft whoosh air", "seconds": 1.0 },
+      "glint": { "engine": "freesound", "id": 879786, "search": "glass ping notification", "seconds": 1.5 },
+      "drone": { "engine": "freesound", "id": 541029, "search": "very low frequency impact", "seconds": 2.5 },
+      "music": { "engine": "freesound", "id": 834036, "search": "synth ambient pad", "seconds": 30 }
+    },
+    "events": [
+      [ "f:0", "night", 0.3 ],
+      [ "s:3.0", "whoosh", 0.45 ],
+      [ "s:5.6", "whoosh", 0.5 ],
+      [ "s:8.2", "glint", 0.55 ],
+      [ "s:10.7", "whoosh", 0.45 ],
+      [ "s:13.1", "drone", 0.6 ],
+      [ "s:15.5", "whoosh", 0.55 ],
+      [ "s:17.9", "drone", 0.65 ],
+      [ "s:20.1", "glint", 0.6 ],
+      [ "s:22.2", "whoosh", 0.4 ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

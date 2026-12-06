@@ -1,0 +1,408 @@
+{
+ "slug": "venus-year",
+ "title": "A DAY IS LONGER THAN A YEAR",
+ "format": "shorts",
+ "fps": 30,
+ "total": 776,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 90,
+   "t0": 0,
+   "t1": 90,
+   "line": "A day on Venus is longer than a year on Venus."
+  },
+  {
+   "shot": "S2",
+   "a": 90,
+   "b": 168,
+   "t0": 0,
+   "t1": 78,
+   "line": "Venus orbits the Sun once every two hundred twenty-five"
+  },
+  {
+   "shot": "S3",
+   "a": 168,
+   "b": 246,
+   "t0": 0,
+   "t1": 78,
+   "line": "Earth days. That is one full Venusian year."
+  },
+  {
+   "shot": "S4",
+   "a": 246,
+   "b": 321,
+   "t0": 0,
+   "t1": 75,
+   "line": "But the planet turns slowly. One full spin"
+  },
+  {
+   "shot": "S5",
+   "a": 321,
+   "b": 393,
+   "t0": 0,
+   "t1": 72,
+   "line": "takes two hundred forty-three Earth days. The"
+  },
+  {
+   "shot": "S6",
+   "a": 393,
+   "b": 465,
+   "t0": 0,
+   "t1": 72,
+   "line": "spin is slower than the orbit. Venus spins"
+  },
+  {
+   "shot": "S7",
+   "a": 465,
+   "b": 537,
+   "t0": 0,
+   "t1": 72,
+   "line": "backwards, opposite to most worlds. So its"
+  },
+  {
+   "shot": "S8",
+   "a": 537,
+   "b": 603,
+   "t0": 0,
+   "t1": 66,
+   "line": "slow day outlasts its year. The Sun"
+  },
+  {
+   "shot": "S9",
+   "a": 603,
+   "b": 666,
+   "t0": 0,
+   "t1": 63,
+   "line": "rises in the west there."
+  },
+  {
+   "shot": "S1",
+   "a": 666,
+   "b": 776,
+   "t0": 0,
+   "t1": 110,
+   "line": "The same slow sunset, over and over, on Venus."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 30,
+   "len": 110,
+   "first": 0,
+   "line": "A day on Venus is longer than a year on Venus.",
+   "note": "Mara before the yellow orb; the opening frame and the loop"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 15,
+   "len": 78,
+   "first": 90,
+   "line": "Venus orbits the Sun once every two hundred twenty-five",
+   "note": "her face; the hook lands"
+  },
+  {
+   "id": "S3",
+   "size": "wide",
+   "key": 30,
+   "len": 78,
+   "first": 168,
+   "line": "Earth days. That is one full Venusian year.",
+   "note": "the orb dominant with an orbit ring; one full Venusian year"
+  },
+  {
+   "id": "S4",
+   "size": "close",
+   "key": 15,
+   "len": 75,
+   "first": 246,
+   "line": "But the planet turns slowly. One full spin",
+   "note": "the planet turns slowly; her eyes narrow"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "key": 25,
+   "len": 72,
+   "first": 321,
+   "line": "takes two hundred forty-three Earth days. The",
+   "note": "two hundred forty-three days; the spyglass at her side"
+  },
+  {
+   "id": "S6",
+   "size": "close",
+   "key": 15,
+   "len": 72,
+   "first": 393,
+   "line": "spin is slower than the orbit. Venus spins",
+   "note": "the spin is slower than the orbit; the realisation"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 25,
+   "len": 72,
+   "first": 465,
+   "line": "backwards, opposite to most worlds. So its",
+   "note": "spins backwards; the grin of the twist"
+  },
+  {
+   "id": "S8",
+   "size": "close",
+   "key": 15,
+   "len": 66,
+   "first": 537,
+   "line": "slow day outlasts its year. The Sun",
+   "note": "the slow day outlasts its year; the payoff lands"
+  },
+  {
+   "id": "S9",
+   "size": "wide",
+   "key": 30,
+   "len": 63,
+   "first": 603,
+   "line": "rises in the west there.",
+   "note": "the Sun rises in the west; the orb glows, the loop is set up"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "venus-year/voice.wav"
+ },
+ "captions": [
+  {
+   "a": 7,
+   "b": 16,
+   "text": "A day"
+  },
+  {
+   "a": 16,
+   "b": 32,
+   "text": "on Venus"
+  },
+  {
+   "a": 32,
+   "b": 47,
+   "text": "is longer"
+  },
+  {
+   "a": 47,
+   "b": 54,
+   "text": "than a"
+  },
+  {
+   "a": 54,
+   "b": 65,
+   "text": "year on"
+  },
+  {
+   "a": 65,
+   "b": 91,
+   "text": "Venus"
+  },
+  {
+   "a": 91,
+   "b": 113,
+   "text": "Venus orbits"
+  },
+  {
+   "a": 113,
+   "b": 126,
+   "text": "the Sun"
+  },
+  {
+   "a": 126,
+   "b": 143,
+   "text": "once every"
+  },
+  {
+   "a": 143,
+   "b": 157,
+   "text": "two hundred"
+  },
+  {
+   "a": 157,
+   "b": 179,
+   "text": "twenty-five Earth"
+  },
+  {
+   "a": 179,
+   "b": 197,
+   "text": "days"
+  },
+  {
+   "a": 197,
+   "b": 206,
+   "text": "That is"
+  },
+  {
+   "a": 206,
+   "b": 220,
+   "text": "one full"
+  },
+  {
+   "a": 220,
+   "b": 246,
+   "text": "Venusian year"
+  },
+  {
+   "a": 246,
+   "b": 253,
+   "text": "But the"
+  },
+  {
+   "a": 253,
+   "b": 273,
+   "text": "planet turns"
+  },
+  {
+   "a": 273,
+   "b": 300,
+   "text": "slowly"
+  },
+  {
+   "a": 300,
+   "b": 314,
+   "text": "One full"
+  },
+  {
+   "a": 314,
+   "b": 333,
+   "text": "spin takes"
+  },
+  {
+   "a": 333,
+   "b": 350,
+   "text": "two hundred"
+  },
+  {
+   "a": 350,
+   "b": 373,
+   "text": "forty-three Earth"
+  },
+  {
+   "a": 373,
+   "b": 389,
+   "text": "days"
+  },
+  {
+   "a": 389,
+   "b": 402,
+   "text": "The spin"
+  },
+  {
+   "a": 402,
+   "b": 420,
+   "text": "is slower"
+  },
+  {
+   "a": 420,
+   "b": 426,
+   "text": "than the"
+  },
+  {
+   "a": 426,
+   "b": 447,
+   "text": "orbit"
+  },
+  {
+   "a": 447,
+   "b": 469,
+   "text": "Venus spins"
+  },
+  {
+   "a": 469,
+   "b": 486,
+   "text": "backwards"
+  },
+  {
+   "a": 486,
+   "b": 501,
+   "text": "opposite to"
+  },
+  {
+   "a": 501,
+   "b": 529,
+   "text": "most worlds"
+  },
+  {
+   "a": 529,
+   "b": 537,
+   "text": "So its"
+  },
+  {
+   "a": 537,
+   "b": 554,
+   "text": "slow day"
+  },
+  {
+   "a": 554,
+   "b": 576,
+   "text": "outlasts its"
+  },
+  {
+   "a": 576,
+   "b": 593,
+   "text": "year"
+  },
+  {
+   "a": 593,
+   "b": 606,
+   "text": "The Sun"
+  },
+  {
+   "a": 606,
+   "b": 624,
+   "text": "rises in"
+  },
+  {
+   "a": 624,
+   "b": 634,
+   "text": "the west"
+  },
+  {
+   "a": 634,
+   "b": 664,
+   "text": "there"
+  },
+  {
+   "a": 664,
+   "b": 675,
+   "text": "The same"
+  },
+  {
+   "a": 675,
+   "b": 705,
+   "text": "slow sunset"
+  },
+  {
+   "a": 705,
+   "b": 719,
+   "text": "over and"
+  },
+  {
+   "a": 719,
+   "b": 730,
+   "text": "over"
+  },
+  {
+   "a": 730,
+   "b": 769,
+   "text": "on Venus"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "venus",
+   "longer",
+   "backwards",
+   "year"
+  ]
+ }
+}

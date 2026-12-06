@@ -4,6 +4,7 @@ import { StopTime, StopTimeBoard, TOTAL as STOP_TIME_TOTAL } from './stop-time';
 import { PaperMoon, PaperMoonBoard, TOTAL as PAPER_MOON_TOTAL } from './paper-moon';
 import { GlassRain, GlassRainBoard, TOTAL as GLASS_RAIN_TOTAL } from './glass-rain';
 import { ColdSun, ColdSunBoard, TOTAL as COLD_SUN_TOTAL } from './cold-sun';
+import { VenusYear, VenusYearBoard, TOTAL as VENUS_YEAR_TOTAL } from './venus-year';
 import type React from 'react';
 
 // The live catalogue. Each entry is created by scripts/new_episode.py --register.
@@ -77,4 +78,14 @@ export const ColdSunEpisode = {
   Board: ColdSunBoard,
 };
 
-export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode];
+
+export const VenusYearEpisode = {
+  id: 'VenusYear',
+  format: 'shorts' as const,
+  total: VENUS_YEAR_TOTAL,
+  shotCount: 9,
+  Main: VenusYear,
+  Board: VenusYearBoard,
+};
+
+export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode];

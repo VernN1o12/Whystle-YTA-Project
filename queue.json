@@ -71,7 +71,7 @@
     },
     {
       "slug": "venus-year",
-      "status": "ready",
+      "status": "rendering",
       "preset": "snap",
       "niche": "solar system",
       "brief": {
@@ -98,7 +98,7 @@
           }
         ]
       },
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
       "video": "",
       "youtube_id": ""
