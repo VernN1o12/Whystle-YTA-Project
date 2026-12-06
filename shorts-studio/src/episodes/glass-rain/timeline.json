@@ -1,0 +1,408 @@
+{
+ "slug": "glass-rain",
+ "title": "GLASS RAIN SIDEWAYS",
+ "format": "shorts",
+ "fps": 30,
+ "total": 819,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 96,
+   "t0": 0,
+   "t1": 96,
+   "line": "It rains glass sideways on a planet sixty-four light-years"
+  },
+  {
+   "shot": "S2",
+   "a": 96,
+   "b": 162,
+   "t0": 0,
+   "t1": 66,
+   "line": "away. This gas giant orbits close"
+  },
+  {
+   "shot": "S3",
+   "a": 162,
+   "b": 228,
+   "t0": 0,
+   "t1": 66,
+   "line": "to its star. Its clouds are made of rock."
+  },
+  {
+   "shot": "S4",
+   "a": 228,
+   "b": 276,
+   "t0": 0,
+   "t1": 48,
+   "line": "Its winds reach eight"
+  },
+  {
+   "shot": "S5",
+   "a": 276,
+   "b": 396,
+   "t0": 0,
+   "t1": 120,
+   "line": "thousand seven hundred kilometers an hour. That is fast enough to drive the weather sideways."
+  },
+  {
+   "shot": "S6",
+   "a": 396,
+   "b": 468,
+   "t0": 0,
+   "t1": 72,
+   "line": "There, silicate clouds condense into"
+  },
+  {
+   "shot": "S7",
+   "a": 468,
+   "b": 546,
+   "t0": 0,
+   "t1": 78,
+   "line": "tiny glass droplets. But the air is so"
+  },
+  {
+   "shot": "S8",
+   "a": 546,
+   "b": 618,
+   "t0": 0,
+   "t1": 72,
+   "line": "hot, those droplets may never harden."
+  },
+  {
+   "shot": "S9",
+   "a": 618,
+   "b": 702,
+   "t0": 0,
+   "t1": 84,
+   "line": "They may fall as molten glass. So the rain is real."
+  },
+  {
+   "shot": "S1",
+   "a": 702,
+   "b": 819,
+   "t0": 0,
+   "t1": 117,
+   "line": "On that world, it really does rain glass sideways."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 30,
+   "len": 117,
+   "first": 0,
+   "line": "It rains glass sideways on a planet sixty-four light-years",
+   "note": "Mara in the void, looking up at the yellow planet and the diagonal glass rain; the opening and closing frame"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 30,
+   "len": 66,
+   "first": 96,
+   "line": "away. This gas giant orbits close",
+   "note": "closer; she names the distance"
+  },
+  {
+   "id": "S3",
+   "size": "medium",
+   "key": 30,
+   "len": 66,
+   "first": 162,
+   "line": "to its star. Its clouds are made of rock.",
+   "note": "over her shoulder, the gas giant fills the sky"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 30,
+   "len": 48,
+   "first": 228,
+   "line": "Its winds reach eight",
+   "note": "insert: the planet's disc with a heat ripple"
+  },
+  {
+   "id": "S5",
+   "size": "close",
+   "key": 30,
+   "len": 120,
+   "first": 276,
+   "line": "thousand seven hundred kilometers an hour. That is fast enough to drive the weather sideways.",
+   "note": "the wind beat; she leans into it"
+  },
+  {
+   "id": "S6",
+   "size": "wide",
+   "key": 30,
+   "len": 72,
+   "first": 396,
+   "line": "There, silicate clouds condense into",
+   "note": "a diagonal line of glass glints crosses the frame"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 30,
+   "len": 78,
+   "first": 468,
+   "line": "tiny glass droplets. But the air is so",
+   "note": "insert: droplets condensing in front of the planet"
+  },
+  {
+   "id": "S8",
+   "size": "close",
+   "key": 30,
+   "len": 72,
+   "first": 546,
+   "line": "hot, those droplets may never harden.",
+   "note": "the heat lands; her face falls"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 30,
+   "len": 84,
+   "first": 618,
+   "line": "They may fall as molten glass. So the rain is real.",
+   "note": "wry; the rain is real"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "glass-rain/voice.wav"
+ },
+ "captions": [
+  {
+   "a": 6,
+   "b": 20,
+   "text": "It rains"
+  },
+  {
+   "a": 20,
+   "b": 48,
+   "text": "glass sideways"
+  },
+  {
+   "a": 48,
+   "b": 52,
+   "text": "on a"
+  },
+  {
+   "a": 52,
+   "b": 82,
+   "text": "planet sixty-four"
+  },
+  {
+   "a": 82,
+   "b": 120,
+   "text": "light-years away"
+  },
+  {
+   "a": 120,
+   "b": 135,
+   "text": "This gas"
+  },
+  {
+   "a": 135,
+   "b": 158,
+   "text": "giant orbits"
+  },
+  {
+   "a": 158,
+   "b": 170,
+   "text": "close to"
+  },
+  {
+   "a": 170,
+   "b": 194,
+   "text": "its star"
+  },
+  {
+   "a": 194,
+   "b": 211,
+   "text": "Its clouds"
+  },
+  {
+   "a": 211,
+   "b": 219,
+   "text": "are made"
+  },
+  {
+   "a": 219,
+   "b": 243,
+   "text": "of rock"
+  },
+  {
+   "a": 243,
+   "b": 260,
+   "text": "Its winds"
+  },
+  {
+   "a": 260,
+   "b": 275,
+   "text": "reach eight"
+  },
+  {
+   "a": 275,
+   "b": 293,
+   "text": "thousand seven"
+  },
+  {
+   "a": 293,
+   "b": 317,
+   "text": "hundred kilometers"
+  },
+  {
+   "a": 317,
+   "b": 334,
+   "text": "an hour"
+  },
+  {
+   "a": 334,
+   "b": 343,
+   "text": "That is"
+  },
+  {
+   "a": 343,
+   "b": 361,
+   "text": "fast enough"
+  },
+  {
+   "a": 361,
+   "b": 374,
+   "text": "to drive"
+  },
+  {
+   "a": 374,
+   "b": 386,
+   "text": "the weather"
+  },
+  {
+   "a": 386,
+   "b": 415,
+   "text": "sideways"
+  },
+  {
+   "a": 415,
+   "b": 423,
+   "text": "There"
+  },
+  {
+   "a": 423,
+   "b": 448,
+   "text": "silicate clouds"
+  },
+  {
+   "a": 448,
+   "b": 471,
+   "text": "condense into"
+  },
+  {
+   "a": 471,
+   "b": 491,
+   "text": "tiny glass"
+  },
+  {
+   "a": 491,
+   "b": 518,
+   "text": "droplets"
+  },
+  {
+   "a": 518,
+   "b": 526,
+   "text": "But the"
+  },
+  {
+   "a": 526,
+   "b": 537,
+   "text": "air is"
+  },
+  {
+   "a": 537,
+   "b": 555,
+   "text": "so hot"
+  },
+  {
+   "a": 555,
+   "b": 578,
+   "text": "those droplets"
+  },
+  {
+   "a": 578,
+   "b": 592,
+   "text": "may never"
+  },
+  {
+   "a": 592,
+   "b": 623,
+   "text": "harden"
+  },
+  {
+   "a": 623,
+   "b": 632,
+   "text": "They may"
+  },
+  {
+   "a": 632,
+   "b": 645,
+   "text": "fall as"
+  },
+  {
+   "a": 645,
+   "b": 675,
+   "text": "molten glass"
+  },
+  {
+   "a": 675,
+   "b": 682,
+   "text": "So the"
+  },
+  {
+   "a": 682,
+   "b": 697,
+   "text": "rain is"
+  },
+  {
+   "a": 697,
+   "b": 718,
+   "text": "real"
+  },
+  {
+   "a": 718,
+   "b": 730,
+   "text": "On that"
+  },
+  {
+   "a": 730,
+   "b": 740,
+   "text": "world"
+  },
+  {
+   "a": 740,
+   "b": 750,
+   "text": "it really"
+  },
+  {
+   "a": 750,
+   "b": 765,
+   "text": "does rain"
+  },
+  {
+   "a": 765,
+   "b": 813,
+   "text": "glass sideways"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "glass",
+   "sideways",
+   "eight",
+   "molten"
+  ]
+ }
+}

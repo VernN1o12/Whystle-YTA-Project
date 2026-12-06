@@ -1,0 +1,299 @@
+{
+  "id": "GlassRain",
+  "slug": "glass-rain",
+  "topic": "It rains glass sideways on a planet sixty-four light-years away",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.9
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "Glass Rain 64 Light-Years Away",
+    "search_phrase": "glass rain exoplanet",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "Mara tracks the weather on a world where the clouds are made of glass",
+    "loop": "Mara watches the same sideways glass rain in the closing frame as in the opening frame"
+  },
+  "title": [
+    "GLASS RAIN",
+    "SIDEWAYS"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "glass",
+      "sideways",
+      "eight",
+      "molten"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK (0-3 s): the impossible claim, stated as fact",
+      "text": "It rains glass sideways on a planet sixty-four light-years away."
+    },
+    {
+      "beat": "2 SETUP: the condition and the mechanism",
+      "text": "This gas giant orbits close to its star. Its clouds are made of rock."
+    },
+    {
+      "beat": "3 ESCALATION: the wind number, then the picture of it",
+      "text": "Its winds reach eight thousand seven hundred kilometers an hour. That is fast enough to drive the weather sideways."
+    },
+    {
+      "beat": "4 EVIDENCE + CATCH: the droplets, then the heat that flips it",
+      "text": "There, silicate clouds condense into tiny glass droplets. But the air is so hot, those droplets may never harden. They may fall as molten glass."
+    },
+    {
+      "beat": "5 PAYOFF + LOOP: reframe the hook and return to the opening image",
+      "text": "So the rain is real. On that world, it really does rain glass sideways."
+    }
+  ],
+  "science": [
+    {
+      "claim": "HD 189733b is about 64.5 light-years from Earth.",
+      "working": "The NASA Exoplanet Catalog lists HD 189733b at roughly 64.5 light-years, about 19.8 parsecs, in the constellation Vulpecula.",
+      "source": "NASA Exoplanet Catalog",
+      "status": "verified"
+    },
+    {
+      "claim": "Its winds reach about 8,700 kilometers per hour.",
+      "working": "Hubble/ESA and NASA observations measured winds of roughly 8,700 km/h on HD 189733b, one of the fastest winds measured on any exoplanet.",
+      "source": "NASA/ESA Hubble Space Telescope observations",
+      "status": "verified"
+    },
+    {
+      "claim": "Silicate particles in its atmosphere condense into tiny glass droplets.",
+      "working": "Hubble and Spitzer spectroscopy found silicate grains in the planet's atmosphere; in the cooler cloud layer the grains can condense into droplets.",
+      "source": "NASA/ESA Hubble and Spitzer studies",
+      "status": "supported"
+    },
+    {
+      "claim": "The planet's clouds are made of silicate rock particles.",
+      "working": "Hubble and Spitzer spectroscopy found silicate grains in HD 189733b's atmosphere; the planet orbits in about 2.2 days and is hot enough for rock-derived clouds.",
+      "source": "NASA/ESA Hubble and Spitzer studies",
+      "status": "supported"
+    },
+    {
+      "claim": "The air may be hot enough that glass droplets stay molten as they fall.",
+      "working": "The dayside is roughly 1,000 degrees Celsius, so silicate droplets may remain liquid rather than hardening before they sink; this is the episode's central uncertainty.",
+      "source": "NASA/ESA Hubble and Spitzer studies",
+      "status": "hypothetical"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "wide",
+      "set": "void",
+      "key": 30,
+      "note": "Mara in the void, looking up at the yellow planet and the diagonal glass rain; the opening and closing frame"
+    },
+    {
+      "id": "S2",
+      "size": "close",
+      "set": "void",
+      "key": 30,
+      "note": "closer; she names the distance"
+    },
+    {
+      "id": "S3",
+      "size": "medium",
+      "set": "void",
+      "key": 30,
+      "note": "over her shoulder, the gas giant fills the sky"
+    },
+    {
+      "id": "S4",
+      "size": "wide",
+      "set": "void",
+      "key": 30,
+      "note": "insert: the planet's disc with a heat ripple"
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "set": "void",
+      "key": 30,
+      "note": "the wind beat; she leans into it"
+    },
+    {
+      "id": "S6",
+      "size": "wide",
+      "set": "void",
+      "key": 30,
+      "note": "a diagonal line of glass glints crosses the frame"
+    },
+    {
+      "id": "S7",
+      "size": "medium",
+      "set": "void",
+      "key": 30,
+      "note": "insert: droplets condensing in front of the planet"
+    },
+    {
+      "id": "S8",
+      "size": "close",
+      "set": "void",
+      "key": 30,
+      "note": "the heat lands; her face falls"
+    },
+    {
+      "id": "S9",
+      "size": "medium",
+      "set": "void",
+      "key": 30,
+      "note": "wry; the rain is real"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    },
+    {
+      "shot": "S2",
+      "at": "s:3.2"
+    },
+    {
+      "shot": "S3",
+      "at": "s:5.4"
+    },
+    {
+      "shot": "S4",
+      "at": "s:7.6"
+    },
+    {
+      "shot": "S5",
+      "at": "s:9.2"
+    },
+    {
+      "shot": "S6",
+      "at": "s:13.2"
+    },
+    {
+      "shot": "S7",
+      "at": "s:15.6"
+    },
+    {
+      "shot": "S8",
+      "at": "s:18.2"
+    },
+    {
+      "shot": "S9",
+      "at": "s:20.6"
+    },
+    {
+      "shot": "S1",
+      "at": "s:23.4"
+    }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "night": {
+        "engine": "freesound",
+        "id": 877973,
+        "search": "low wind ambience empty quiet",
+        "seconds": 30
+      },
+      "whoosh": {
+        "engine": "freesound",
+        "id": 60007,
+        "search": "single soft whoosh air",
+        "seconds": 1.0
+      },
+      "glint": {
+        "engine": "freesound",
+        "id": 879786,
+        "search": "glass ping notification",
+        "seconds": 1.5
+      },
+      "drone": {
+        "engine": "freesound",
+        "id": 541029,
+        "search": "very low frequency impact",
+        "seconds": 2.5
+      },
+      "music": {
+        "engine": "freesound",
+        "id": 834036,
+        "search": "synth ambient pad",
+        "seconds": 30
+      }
+    },
+    "events": [
+      [
+        "f:0",
+        "night",
+        0.3
+      ],
+      [
+        "s:3.2",
+        "whoosh",
+        0.45
+      ],
+      [
+        "s:5.4",
+        "whoosh",
+        0.5
+      ],
+      [
+        "s:7.6",
+        "drone",
+        0.55
+      ],
+      [
+        "s:9.2",
+        "whoosh",
+        0.5
+      ],
+      [
+        "s:13.2",
+        "whoosh",
+        0.55
+      ],
+      [
+        "s:15.6",
+        "glint",
+        0.6
+      ],
+      [
+        "s:18.2",
+        "drone",
+        0.6
+      ],
+      [
+        "s:20.6",
+        "whoosh",
+        0.5
+      ],
+      [
+        "s:23.4",
+        "whoosh",
+        0.45
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

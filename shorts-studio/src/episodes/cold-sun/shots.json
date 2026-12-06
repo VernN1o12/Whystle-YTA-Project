@@ -1,0 +1,76 @@
+{
+  "_note": "Visual data only; timeline.json (plan.py) supplies the edit. Camera key t is the shot clock in seconds.",
+  "shots": {
+    "S1": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 5.0,
+      "cam": [
+        {
+          "t": 0,
+          "pos": [
+            1.92,
+            1.56,
+            4.4
+          ],
+          "look": [
+            0,
+            1.0,
+            0
+          ],
+          "fov": 32
+        },
+        {
+          "t": 5.0,
+          "pos": [
+            1.74,
+            1.53,
+            4.16
+          ],
+          "look": [
+            0,
+            1.02,
+            0
+          ],
+          "fov": 31
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "expr": "smile",
+          "facing": 0,
+          "wave": 1,
+          "fork": false,
+          "headTilt": 0,
+          "keys": [
+            {
+              "t": 0,
+              "expr": "smile",
+              "wave": 1
+            },
+            {
+              "t": 2.4,
+              "expr": "grin",
+              "wave": 1.05
+            },
+            {
+              "t": 5.0,
+              "expr": "smile",
+              "wave": 1
+            }
+          ]
+        }
+      ],
+      "fx": [],
+      "dof": {
+        "track": "mara",
+        "cInf": 13
+      }
+    }
+  }
+}

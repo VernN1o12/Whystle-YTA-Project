@@ -1,0 +1,124 @@
+{
+ "slug": "cold-sun",
+ "title": "The coldest place in the universe is one degree above absolute zero.",
+ "format": "shorts",
+ "fps": 30,
+ "total": 291,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 291,
+   "t0": 0,
+   "t1": 291,
+   "line": "Write the hook: the impossible claim, stated as fact. Name the condition and how common it is. The twist lands here, and the last line loops back to the first."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium",
+   "key": 30,
+   "len": 291,
+   "first": 0,
+   "line": "Write the hook: the impossible claim, stated as fact. Name the condition and how common it is. The twist lands here, and the last line loops back to the first.",
+   "note": "the hero delivers the hook"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "cold-sun/voice.wav"
+ },
+ "captions": [
+  {
+   "a": 8,
+   "b": 16,
+   "text": "Write the"
+  },
+  {
+   "a": 16,
+   "b": 25,
+   "text": "hook"
+  },
+  {
+   "a": 25,
+   "b": 48,
+   "text": "the impossible"
+  },
+  {
+   "a": 48,
+   "b": 61,
+   "text": "claim"
+  },
+  {
+   "a": 61,
+   "b": 77,
+   "text": "stated as"
+  },
+  {
+   "a": 77,
+   "b": 99,
+   "text": "fact"
+  },
+  {
+   "a": 99,
+   "b": 109,
+   "text": "Name the"
+  },
+  {
+   "a": 109,
+   "b": 129,
+   "text": "condition and"
+  },
+  {
+   "a": 129,
+   "b": 146,
+   "text": "how common"
+  },
+  {
+   "a": 146,
+   "b": 172,
+   "text": "it is"
+  },
+  {
+   "a": 172,
+   "b": 185,
+   "text": "The twist"
+  },
+  {
+   "a": 185,
+   "b": 204,
+   "text": "lands here"
+  },
+  {
+   "a": 204,
+   "b": 210,
+   "text": "and the"
+  },
+  {
+   "a": 210,
+   "b": 230,
+   "text": "last line"
+  },
+  {
+   "a": 230,
+   "b": 247,
+   "text": "loops back"
+  },
+  {
+   "a": 247,
+   "b": 253,
+   "text": "to the"
+  },
+  {
+   "a": 253,
+   "b": 285,
+   "text": "first"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": []
+ }
+}

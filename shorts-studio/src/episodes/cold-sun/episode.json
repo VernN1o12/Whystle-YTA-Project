@@ -1,0 +1,106 @@
+{
+  "id": "ColdSun",
+  "slug": "cold-sun",
+  "topic": "The coldest place in the universe is one degree above absolute zero.",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.9
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "The coldest place in the universe is one degree above absolute zero.",
+    "search_phrase": "",
+    "wardrobe": "",
+    "hook": "",
+    "loop": ""
+  },
+  "title": [
+    "The",
+    "coldest",
+    "place",
+    "in",
+    "the",
+    "universe",
+    "is",
+    "one",
+    "degree",
+    "above",
+    "absolute",
+    "zero."
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK",
+      "text": "Write the hook: the impossible claim, stated as fact."
+    },
+    {
+      "beat": "2 SETUP",
+      "text": "Name the condition and how common it is."
+    },
+    {
+      "beat": "3 PAYOFF",
+      "text": "The twist lands here, and the last line loops back to the first."
+    }
+  ],
+  "science": [],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "the hero delivers the hook"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "flash": [
+        "camera flash pop",
+        0.5
+      ],
+      "music": [
+        "ambient synth pad",
+        30
+      ]
+    },
+    "events": [
+      [
+        "f:0",
+        "flash",
+        0.5
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

@@ -1,0 +1,858 @@
+{
+  "_note": "Visual data only; timeline.json (plan.py) supplies the edit. dur and camera/actor key t are seconds on the shot clock. The yellow void orb (0.15, 2.2, -2.55, r 1.05) is the glass-rain planet; the diagonal star and burst cards are the sideways glass glints. S1 is used twice in the edit: it opens the film and returns for the loop, so its camera drift is deliberately tiny.",
+  "shots": {
+    "S1": {
+      "set": "void",
+      "light": "void",
+      "dur": 8.0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.55,
+            1.22,
+            4.95
+          ],
+          "look": [
+            0.25,
+            1.56,
+            -1.1
+          ],
+          "fov": 37,
+          "ease": "out"
+        },
+        {
+          "t": 8.0,
+          "pos": [
+            0.5,
+            1.23,
+            4.72
+          ],
+          "look": [
+            0.25,
+            1.58,
+            -1.1
+          ],
+          "fov": 36.5,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0.08,
+          "y": 0,
+          "z": 0.12,
+          "mode": "stand",
+          "expr": "smile_closed",
+          "facing": 0,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "smile_closed",
+              "headTilt": -3,
+              "look": 0.7
+            },
+            {
+              "t": 3.6,
+              "expr": "smile_closed",
+              "headTilt": -3,
+              "look": 0.7
+            },
+            {
+              "t": 8.0,
+              "expr": "smile_closed",
+              "headTilt": -3,
+              "look": 0.7
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "kind": "star",
+          "x": -0.85,
+          "y": 3.15,
+          "z": -1.4,
+          "t0": 0.0,
+          "t1": 1.5,
+          "size": 0.52,
+          "seed": 2
+        },
+        {
+          "kind": "star",
+          "x": -0.35,
+          "y": 2.9,
+          "z": -1.45,
+          "t0": 0.6,
+          "t1": 1.9,
+          "size": 0.46,
+          "seed": 5
+        },
+        {
+          "kind": "star",
+          "x": 0.2,
+          "y": 2.65,
+          "z": -1.5,
+          "t0": 1.0,
+          "t1": 2.3,
+          "size": 0.5,
+          "seed": 7
+        },
+        {
+          "kind": "star",
+          "x": 0.7,
+          "y": 2.4,
+          "z": -1.55,
+          "t0": 1.4,
+          "t1": 2.7,
+          "size": 0.44,
+          "seed": 9
+        },
+        {
+          "kind": "star",
+          "x": 1.0,
+          "y": 2.15,
+          "z": -1.6,
+          "t0": 1.8,
+          "t1": 3.1,
+          "size": 0.4,
+          "seed": 11
+        },
+        {
+          "kind": "burst",
+          "x": 0.55,
+          "y": 2.5,
+          "z": -1.55,
+          "t0": 2.4,
+          "t1": 3.0,
+          "size": 0.38,
+          "seed": 3
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 13
+      }
+    },
+    "S2": {
+      "set": "void",
+      "light": "void",
+      "dur": 2.8,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.36,
+            1.5,
+            2.8
+          ],
+          "look": [
+            0,
+            1.42,
+            0
+          ],
+          "fov": 30,
+          "ease": "out"
+        },
+        {
+          "t": 2.8,
+          "pos": [
+            0.33,
+            1.49,
+            2.6
+          ],
+          "look": [
+            0,
+            1.42,
+            0
+          ],
+          "fov": 30,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "mode": "stand",
+          "expr": "neutral",
+          "facing": 0,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "neutral",
+              "headTilt": -2,
+              "look": 0.8
+            },
+            {
+              "t": 1.3,
+              "expr": "smile_closed",
+              "headTilt": -1,
+              "look": 1
+            },
+            {
+              "t": 2.8,
+              "expr": "smile_closed",
+              "headTilt": 0,
+              "look": 0.9
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "kind": "star",
+          "x": -0.42,
+          "y": 1.98,
+          "z": -0.55,
+          "t0": 0.5,
+          "t1": 1.6,
+          "size": 0.3,
+          "seed": 4
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 10
+      }
+    },
+    "S3": {
+      "set": "void",
+      "light": "void",
+      "dur": 2.8,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0,
+            1.24,
+            3.95
+          ],
+          "look": [
+            0.15,
+            1.76,
+            -2.55
+          ],
+          "fov": 33,
+          "ease": "out"
+        },
+        {
+          "t": 2.8,
+          "pos": [
+            0,
+            1.23,
+            3.78
+          ],
+          "look": [
+            0.15,
+            1.79,
+            -2.55
+          ],
+          "fov": 32,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": -0.42,
+          "y": 0,
+          "z": 0.42,
+          "mode": "stand",
+          "expr": "smile_closed",
+          "facing": 1,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "smile_closed",
+              "headTilt": 3,
+              "look": 0.8
+            },
+            {
+              "t": 2.8,
+              "expr": "smile_closed",
+              "headTilt": 4,
+              "look": 0.9
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "kind": "star",
+          "x": 0.95,
+          "y": 2.55,
+          "z": -1.4,
+          "t0": 0.6,
+          "t1": 1.8,
+          "size": 0.35,
+          "seed": 6
+        }
+      ],
+      "dof": {
+        "focus": 6.3,
+        "cInf": 8
+      }
+    },
+    "S4": {
+      "set": "void",
+      "light": "void",
+      "dur": 2.4,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.15,
+            1.7,
+            1.85
+          ],
+          "look": [
+            0.15,
+            2.2,
+            -2.55
+          ],
+          "fov": 35,
+          "ease": "out"
+        },
+        {
+          "t": 2.4,
+          "pos": [
+            0.15,
+            1.66,
+            1.6
+          ],
+          "look": [
+            0.15,
+            2.22,
+            -2.55
+          ],
+          "fov": 34,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "fx": [
+        {
+          "kind": "ring",
+          "x": 0.15,
+          "y": 2.2,
+          "z": -1.4,
+          "t0": 0.1,
+          "t1": 2.2,
+          "size": 1.5,
+          "seed": 3
+        },
+        {
+          "kind": "burst",
+          "x": 0.15,
+          "y": 2.2,
+          "z": -1.35,
+          "t0": 0.0,
+          "t1": 1.4,
+          "size": 0.55,
+          "seed": 6
+        }
+      ],
+      "dof": {
+        "focus": 4.3,
+        "cInf": 7
+      }
+    },
+    "S5": {
+      "set": "void",
+      "light": "void",
+      "dur": 4.4,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.4,
+            1.5,
+            2.95
+          ],
+          "look": [
+            0,
+            1.4,
+            0
+          ],
+          "fov": 31,
+          "ease": "out"
+        },
+        {
+          "t": 4.4,
+          "pos": [
+            0.35,
+            1.49,
+            2.55
+          ],
+          "look": [
+            0,
+            1.41,
+            0
+          ],
+          "fov": 30.5,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "mode": "stand",
+          "expr": "nervous",
+          "facing": 0,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "nervous",
+              "headTilt": 3,
+              "look": -0.3
+            },
+            {
+              "t": 1.6,
+              "expr": "nervous",
+              "headTilt": 7,
+              "look": -0.9
+            },
+            {
+              "t": 3.0,
+              "expr": "stern",
+              "headTilt": 2,
+              "look": -0.5
+            },
+            {
+              "t": 4.4,
+              "expr": "stern",
+              "headTilt": 0,
+              "look": -0.2
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "kind": "star",
+          "x": -0.45,
+          "y": 2.02,
+          "z": -0.55,
+          "t0": 0.3,
+          "t1": 1.5,
+          "size": 0.28,
+          "seed": 8
+        },
+        {
+          "kind": "burst",
+          "x": 0.5,
+          "y": 1.85,
+          "z": -0.7,
+          "t0": 1.2,
+          "t1": 1.9,
+          "size": 0.26,
+          "seed": 10
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 9
+      }
+    },
+    "S6": {
+      "set": "void",
+      "light": "void",
+      "dur": 3.0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.4,
+            1.26,
+            4.7
+          ],
+          "look": [
+            0.1,
+            1.66,
+            -1.2
+          ],
+          "fov": 37,
+          "ease": "out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.35,
+            1.25,
+            4.52
+          ],
+          "look": [
+            0.1,
+            1.68,
+            -1.2
+          ],
+          "fov": 36,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0,
+          "y": 0,
+          "z": 0.1,
+          "mode": "stand",
+          "expr": "stern",
+          "facing": 0,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "stern",
+              "headTilt": 4,
+              "look": 1
+            },
+            {
+              "t": 3.0,
+              "expr": "stern",
+              "headTilt": 5,
+              "look": 1
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "kind": "star",
+          "x": -0.92,
+          "y": 3.05,
+          "z": -1.3,
+          "t0": 0.0,
+          "t1": 1.2,
+          "size": 0.46,
+          "seed": 1
+        },
+        {
+          "kind": "star",
+          "x": -0.5,
+          "y": 2.8,
+          "z": -1.4,
+          "t0": 0.3,
+          "t1": 1.5,
+          "size": 0.44,
+          "seed": 4
+        },
+        {
+          "kind": "star",
+          "x": -0.05,
+          "y": 2.55,
+          "z": -1.5,
+          "t0": 0.6,
+          "t1": 1.8,
+          "size": 0.48,
+          "seed": 6
+        },
+        {
+          "kind": "star",
+          "x": 0.42,
+          "y": 2.3,
+          "z": -1.6,
+          "t0": 0.9,
+          "t1": 2.1,
+          "size": 0.42,
+          "seed": 8
+        },
+        {
+          "kind": "star",
+          "x": 0.88,
+          "y": 2.05,
+          "z": -1.7,
+          "t0": 1.2,
+          "t1": 2.4,
+          "size": 0.4,
+          "seed": 10
+        },
+        {
+          "kind": "burst",
+          "x": 0.55,
+          "y": 2.4,
+          "z": -1.75,
+          "t0": 1.8,
+          "t1": 2.5,
+          "size": 0.36,
+          "seed": 12
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 12
+      }
+    },
+    "S7": {
+      "set": "void",
+      "light": "void",
+      "dur": 3.0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.15,
+            1.9,
+            1.4
+          ],
+          "look": [
+            0.15,
+            2.15,
+            -2.55
+          ],
+          "fov": 38,
+          "ease": "out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.15,
+            1.88,
+            1.22
+          ],
+          "look": [
+            0.15,
+            2.16,
+            -2.55
+          ],
+          "fov": 37,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "fx": [
+        {
+          "kind": "star",
+          "x": 0.0,
+          "y": 2.45,
+          "z": -1.35,
+          "t0": 0.0,
+          "t1": 1.4,
+          "size": 0.5,
+          "seed": 2
+        },
+        {
+          "kind": "burst",
+          "x": 0.3,
+          "y": 2.3,
+          "z": -1.4,
+          "t0": 0.5,
+          "t1": 1.3,
+          "size": 0.46,
+          "seed": 5
+        },
+        {
+          "kind": "star",
+          "x": -0.2,
+          "y": 2.05,
+          "z": -1.45,
+          "t0": 0.9,
+          "t1": 2.0,
+          "size": 0.42,
+          "seed": 7
+        },
+        {
+          "kind": "star",
+          "x": 0.45,
+          "y": 2.0,
+          "z": -1.5,
+          "t0": 1.2,
+          "t1": 2.3,
+          "size": 0.4,
+          "seed": 9
+        },
+        {
+          "kind": "burst",
+          "x": 0.1,
+          "y": 1.8,
+          "z": -1.55,
+          "t0": 1.7,
+          "t1": 2.4,
+          "size": 0.36,
+          "seed": 11
+        }
+      ],
+      "dof": {
+        "focus": 3.6,
+        "cInf": 6
+      }
+    },
+    "S8": {
+      "set": "void",
+      "light": "void",
+      "dur": 2.8,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.3,
+            1.51,
+            2.5
+          ],
+          "look": [
+            0,
+            1.39,
+            0
+          ],
+          "fov": 30,
+          "ease": "out"
+        },
+        {
+          "t": 2.8,
+          "pos": [
+            0.28,
+            1.5,
+            2.3
+          ],
+          "look": [
+            0,
+            1.4,
+            0
+          ],
+          "fov": 30,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "mode": "stand",
+          "expr": "dazed",
+          "facing": 0,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "dazed",
+              "headTilt": -2,
+              "look": 0.4
+            },
+            {
+              "t": 1.3,
+              "expr": "shock",
+              "headTilt": -5,
+              "look": 0.8
+            },
+            {
+              "t": 2.8,
+              "expr": "dazed",
+              "headTilt": -3,
+              "look": 0.6
+            }
+          ]
+        }
+      ],
+      "fx": [],
+      "dof": {
+        "track": "mara",
+        "cInf": 8
+      }
+    },
+    "S9": {
+      "set": "void",
+      "light": "void",
+      "dur": 3.0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.45,
+            1.47,
+            3.5
+          ],
+          "look": [
+            0,
+            1.34,
+            0
+          ],
+          "fov": 33,
+          "ease": "out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            0.41,
+            1.46,
+            3.3
+          ],
+          "look": [
+            0,
+            1.35,
+            0
+          ],
+          "fov": 32,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0,
+          "y": 0,
+          "z": 0.05,
+          "mode": "stand",
+          "expr": "smile",
+          "facing": 0,
+          "prop": "spyglass",
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "smile",
+              "headTilt": -2,
+              "look": -0.2
+            },
+            {
+              "t": 1.4,
+              "expr": "smile_closed",
+              "headTilt": -4,
+              "look": -0.5
+            },
+            {
+              "t": 3.0,
+              "expr": "smile",
+              "headTilt": -2,
+              "look": -0.3
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "kind": "star",
+          "x": 0.55,
+          "y": 2.15,
+          "z": -0.6,
+          "t0": 0.8,
+          "t1": 1.8,
+          "size": 0.3,
+          "seed": 13
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 11
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 import { MoonFingernails, MoonFingernailsBoard, TOTAL as MOON_FINGERNAILS_TOTAL } from './moon-fingernails';
 import { StopTime, StopTimeBoard, TOTAL as STOP_TIME_TOTAL } from './stop-time';
 import { PaperMoon, PaperMoonBoard, TOTAL as PAPER_MOON_TOTAL } from './paper-moon';
+import { GlassRain, GlassRainBoard, TOTAL as GLASS_RAIN_TOTAL } from './glass-rain';
+import { ColdSun, ColdSunBoard, TOTAL as COLD_SUN_TOTAL } from './cold-sun';
 import type React from 'react';
 
 // The live catalogue. Each entry is created by scripts/new_episode.py --register.
@@ -55,4 +57,24 @@ export const PaperMoonEpisode = {
   Board: PaperMoonBoard,
 };
 
-export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode];
+
+export const GlassRainEpisode = {
+  id: 'GlassRain',
+  format: 'shorts' as const,
+  total: GLASS_RAIN_TOTAL,
+  shotCount: 9,
+  Main: GlassRain,
+  Board: GlassRainBoard,
+};
+
+
+export const ColdSunEpisode = {
+  id: 'ColdSun',
+  format: 'shorts' as const,
+  total: COLD_SUN_TOTAL,
+  shotCount: 1,
+  Main: ColdSun,
+  Board: ColdSunBoard,
+};
+
+export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode];
