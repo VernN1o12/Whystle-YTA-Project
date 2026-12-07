@@ -177,7 +177,8 @@ the `qa_frames.py` thresholds before the concat. A `choice-long` also checks the
 
 `status.json` and `run.log` are written under `out/<slug>/`; the log never contains secrets. A failed stage sets
 `needs_human: true` and leaves all partial work in place. Exit codes: 0 success, 1 failed, 2 lock refused.
-The thumbnail stage writes a first-pass frame from the opening shot. The publish-kit stage requires
+The thumbnail stage renders the first shot's board still at full size and overlays the title with
+`thumbnail.py` (section 12). The publish-kit stage requires
 `out/<slug>/publish.json`; it validates the kit but does not write it. The current pipeline has no paid path, so
 `--allow-paid` only bypasses the preflight refusal and does not select ElevenLabs.
 
@@ -236,6 +237,32 @@ verdict. Every claim carries `needs_review: true` when its status is not verifie
 is empty, or its source is a placeholder. The owner spot-checks those claims before the Short goes public.
 Per-attempt logs are `out/<slug>/authoring-attempt<N>-<model>.jsonl`; `authoring.log` is the human-readable trail,
 and `authoring-prompt-attempt<N>.md` is the exact prompt. The log is redacted before it is written.
+
+### 12. Thumbnails
+
+```bash
+python ../scripts/thumbnail.py <slug> [--shot S1] [--frame N] [--no-text]
+```
+
+`thumbnail.py` writes `out/<slug>/thumbnail.png` at 1080x1920 and `thumbnail.json` with the source, chosen
+shot/frame, numeric QA and the final layout. The default source is the first shot's storyboard still from the
+`<Id>Board` composition: the author's key pose, already 1080x1920 and with no burned-in captions. `--shot` picks
+another storyboard shot; `--frame` renders a frame of the main composition instead (useful for an action moment,
+but that frame includes the live caption). `--no-text` skips the title overlay.
+
+The title is the episode's `title` lines, upper-cased and split or merged to two lines, drawn in white with a
+dark outline on a navy panel with an amber accent bar. It sits below the 130 px top bar, left of the 130 px right
+rail and above the 420 px bottom UI, so the Shorts player's own buttons do not cover it. The source frame must pass
+the same luma/std/edge/saturation thresholds as `qa_frames.py`; if the board still fails, the script falls back to
+the main composition's hook frames and says so. No paid model or image service is involved: the art is the
+episode's own render.
+
+The runner's `thumbnail` stage calls this script, so a full run produces the thumbnail after `verify`:
+
+```bash
+python ../scripts/run_episode.py <slug>
+python ../scripts/run_episode.py <slug> --from thumbnail --to thumbnail
+```
 
 ## The data contract in one screen
 

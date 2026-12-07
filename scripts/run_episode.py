@@ -477,16 +477,11 @@ def stage_verify(run, slug, deadline):
 
 
 def stage_thumbnail(run, slug, deadline):
-    tl = load_json(ep_dir(slug) / 'timeline.json', {}) or {}
-    segs = tl.get('segments') or []
-    frame = (int(segs[0]['a']) + int(segs[0]['b'])) // 2 if segs else 0
-    run_cmd(run, ['node', str(SCRIPTS / 'stills.mjs'), slug, '--frames', str(frame), '--scale', '1'],
-            deadline - time.monotonic(), 'thumbnail still')
-    src = out_dir(slug) / 'frames' / f'f{frame:04d}.png'
-    if not src.exists():
-        raise StageError(f'thumbnail still was not written: {src}')
-    shutil.copyfile(src, out_dir(slug) / 'thumbnail.png')
-    run.log(f'thumbnail: out/{slug}/thumbnail.png (frame {frame})')
+    run_cmd(run, [PY, str(SCRIPTS / 'thumbnail.py'), slug], deadline - time.monotonic(), 'thumbnail')
+    dest = out_dir(slug) / 'thumbnail.png'
+    if not dest.exists():
+        raise StageError(f'thumbnail was not written: {dest}')
+    run.log(f'thumbnail: {rel(dest)}')
 
 
 def stage_publish_kit(run, slug, deadline):
