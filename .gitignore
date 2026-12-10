@@ -1,6 +1,7 @@
 # Secrets
 .env
 .env.*
+.secrets/
 
 # Node dependencies and build output
 node_modules/

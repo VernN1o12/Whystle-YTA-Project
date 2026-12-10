@@ -150,8 +150,9 @@ volumes before normalising. `verify.py` reads those fields and must print `verif
 Write `out/<slug>/publish.json` with three titles, a description, tags and a pinned comment. If `sfx.py` wrote
 CC-BY clips into `out/<slug>/attribution.json`, append those credit lines to the description. Check it with
 `python ../scripts/shortscheck.py <slug> --publish`. For a vote Short, the pinned comment is the mechanism:
-state the choice the film made and ask for A-D. Then add the upload to `uploads` in `channel.json` and write
-one next action. The exact publish shape and review ritual are in `references/render-qa-publish.md`.
+state the choice the film made and ask for A-D. Then upload privately with `upload_youtube.py` (section 13),
+which adds the entry to `uploads` in `channel.json` and writes one next action. The exact publish shape and
+review ritual are in `references/render-qa-publish.md`.
 
 ### 10. One-command run (automation)
 
@@ -186,9 +187,9 @@ The thumbnail stage renders the first shot's board still at full size and overla
 
 `queue.json` at the skill root holds the briefs. Each item has `slug`, `status`, `preset`, `niche`, `brief`
 (hook, premise, twist, loop, wardrobe, claims), `attempts`, `last_error`, `video` and `youtube_id`. Statuses are
-`ready`, `authoring`, `rendering`, `needs_human`, `rendered`, `uploaded` and `failed`. The schema is Appendix C of
-`OPENCODE_AUTOMATION_PLAN.md`. The owner replaces the acceptance briefs with a weekly batch; the runner takes one
-episode per run.
+`ready`, `authoring`, `rendering`, `needs_human`, `needs_reauth`, `rendered`, `uploaded` and `failed`. The schema
+is Appendix C of `OPENCODE_AUTOMATION_PLAN.md`. The owner replaces the acceptance briefs with a weekly batch; the
+runner takes one episode per run.
 
 ```bash
 python ../scripts/next_brief.py            # pick the next ready brief and mark it authoring
@@ -263,6 +264,45 @@ The runner's `thumbnail` stage calls this script, so a full run produces the thu
 python ../scripts/run_episode.py <slug>
 python ../scripts/run_episode.py <slug> --from thumbnail --to thumbnail
 ```
+
+### 13. Private YouTube uploads
+
+One-time setup (the browser part is the owner's):
+
+1. Google Cloud project with YouTube Data API v3, an OAuth consent screen, and a **Desktop** OAuth client.
+2. Save the client JSON as `.secrets/client_secret.json`. The folder is git-ignored; `YOUTUBE_CLIENT_SECRET`
+   overrides the path.
+3. `python -m pip install -r requirements.txt`
+4. `python ../scripts/upload_youtube.py --login`
+
+```bash
+python ../scripts/upload_youtube.py <slug> [--dry-run] [--force]
+python ../scripts/upload_youtube.py --login [--no-reminder]
+python ../scripts/upload_youtube.py --check [--notify]
+python ../scripts/upload_youtube.py --remind [--force]
+python ../scripts/upload_youtube.py --schedule-reminder
+```
+
+The upload uses the recommended title, description and tags from `out/<slug>/publish.json`, the verified
+`out/<slug>/<slug>-final.mp4`, and `out/<slug>/thumbnail.png`. It runs `shortscheck.py --publish` and `verify.py`
+again, uploads resumably with `privacyStatus: private`, sets `selfDeclaredMadeForKids` from
+`channel.json` `youtube.made_for_kids`, sets the thumbnail, and reads the video back to confirm the API reports
+private. It writes `out/<slug>/upload.json`, adds `youtube_id`/`upload_url` to `status.json`, updates `uploads`
+and `next_action` in `channel.json`, and marks a queue item `uploaded`. It never makes a video public and never
+posts a comment; the owner pins the comment manually. Re-running is a no-op when `upload.json` records the video
+id; `--force` is the only way to make a duplicate.
+
+The app stays in Testing mode, where refresh tokens expire after about 7 days. `--login` records `obtained_at` and
+registers the Windows Task Scheduler task `WhystleYouTubeReauth` at 09:00 on day 6. The task runs `--remind`, which
+logs and shows a toast. `--check` forces a refresh and exits 10 from day 6, so a daily job can surface it. If a
+refresh raises `RefreshError` (`invalid_grant`, revoked token, and similar), the uploader marks the queue item
+`needs_reauth`, writes the reason to `out/<slug>/upload.json`, and alerts the owner. The fix is always
+`--login` and retry.
+
+`notify.py` is the free alerter: it appends to `out/automation/alerts.jsonl`, shows a Windows toast, and sends
+Telegram only when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. It never prints secrets.
+
+Exit codes: 0 uploaded/healthy/not due, 1 kit or upload failure, 4 needs_reauth, 10 day-6 reminder due, 11 no token.
 
 ## The data contract in one screen
 

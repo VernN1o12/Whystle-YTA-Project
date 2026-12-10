@@ -7,7 +7,7 @@ python <skill>/scripts/next_brief.py --json          # machine-readable item on 
 python <skill>/scripts/next_brief.py --slug <slug> --status <status> [--error TEXT]
 
 Reads/writes  <skill>/queue.json  (schema in OPENCODE_AUTOMATION_PLAN.md Appendix C).
-Statuses: ready, authoring, rendering, needs_human, rendered, uploaded, failed.
+Statuses: ready, authoring, rendering, needs_human, needs_reauth, rendered, uploaded, failed.
 Exit codes: 0 picked or listed, 3 no ready brief, 1 bad queue or arguments.
 """
 import argparse
@@ -20,7 +20,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 QUEUE = ROOT / 'queue.json'
-STATUSES = ('ready', 'authoring', 'rendering', 'needs_human', 'rendered', 'uploaded', 'failed')
+STATUSES = ('ready', 'authoring', 'rendering', 'needs_human', 'needs_reauth', 'rendered', 'uploaded', 'failed')
 
 
 def load_queue():

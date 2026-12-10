@@ -3,6 +3,11 @@
   "channel_name": "Whystle Animations",
   "language": "English",
   "route": "code",
+  "youtube": {
+    "category_id": "28",
+    "made_for_kids": false,
+    "default_privacy": "private"
+  },
   "default_niche": "What-if & paradox explainers; survival choice Shorts",
   "default_preset": "snap",
   "presets": {

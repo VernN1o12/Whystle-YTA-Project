@@ -210,6 +210,7 @@ Tasks:
 5. Optional: set the thumbnail with `thumbnails.set` and post the first comment with `commentThreads.insert`. Pinning a comment is not something the API is known to support (**UNVERIFIED**), so the notification should tell the owner to pin it manually. `SKILL.md` says the pinned comment is the vote mechanism for choice Shorts.
 6. Quota facts (verified from Google's docs when this was written): the default quota is 100 `videos.insert` calls per day and 10,000 units per day for other methods, and uploads from unverified projects are documented as no longer forced to private. Do a test private upload to confirm real behavior.
 7. After a successful upload, add the entry to `uploads` in `channel.json` and write one next action (step 9 of `SKILL.md`).
+8. Testing-mode resilience: `--login` re-runs the browser flow, a day-6 Task Scheduler reminder runs `--remind`, and a `RefreshError`/`invalid_grant` marks the queue item `needs_reauth`, records the reason in `out/<slug>/upload.json`, and alerts the owner with `notify.py`. The uploader never prints tokens.
 
 Acceptance: a test video appears in YouTube Studio as private with the right title, description and tags; re-running does not upload a duplicate (record the video id in `status.json`).
 
@@ -386,7 +387,9 @@ All clips: mono, 44.1 kHz, no hard clipping, deterministic from `sha1(name|promp
   ]
 }
 ```
-Statuses: `ready`, `authoring`, `rendering`, `needs_human`, `rendered`, `uploaded`, `failed`.
+Statuses: `ready`, `authoring`, `rendering`, `needs_human`, `needs_reauth`, `rendered`, `uploaded`, `failed`.
+`needs_reauth` keeps the previous status in `status_before_reauth`; clear it by running `upload_youtube.py --login`
+and retrying the upload.
 
 `out/<slug>/status.json`:
 ```json
