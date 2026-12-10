@@ -300,7 +300,11 @@ refresh raises `RefreshError` (`invalid_grant`, revoked token, and similar), the
 `--login` and retry.
 
 `notify.py` is the free alerter: it appends to `out/automation/alerts.jsonl`, shows a Windows toast, and sends
-Telegram only when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. It never prints secrets.
+Telegram only when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. It never prints secrets. Manual alert:
+
+```bash
+python ../scripts/notify.py --title "Whystle" --message "Text" [--no-toast] [--no-telegram]
+```
 
 Exit codes: 0 uploaded/healthy/not due, 1 kit or upload failure, 4 needs_reauth, 10 day-6 reminder due, 11 no token.
 

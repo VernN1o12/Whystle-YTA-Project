@@ -135,6 +135,15 @@ def http_reason(error):
         return str(error)[:300]
 
 
+def auth_error_text(error):
+    """RefreshError stringifies as a tuple; keep the human-readable first field."""
+    if getattr(error, 'args', None):
+        first = error.args[0]
+        if isinstance(first, str) and first.strip():
+            return first.strip()[:600]
+    return str(error).strip()[:600]
+
+
 def queue_set(slug, **fields):
     """Update one queue item if it exists. Older episodes are not in the queue."""
     if not slug or not QUEUE.exists():
@@ -474,7 +483,7 @@ def load_credentials(token):
         try:
             creds.refresh(Request())
         except RefreshError as e:
-            raise NeedsReauth(str(e))
+            raise NeedsReauth(auth_error_text(e))
         except Exception as e:
             raise UploadError(f'could not refresh the token: {type(e).__name__}: {str(e)[:300]}')
         save_token(creds, token)
@@ -497,7 +506,7 @@ def force_refresh(token):
     try:
         creds.refresh(Request())
     except RefreshError as e:
-        raise NeedsReauth(str(e))
+        raise NeedsReauth(auth_error_text(e))
     except Exception as e:
         raise UploadError(f'could not refresh the token: {type(e).__name__}: {str(e)[:300]}')
     save_token(creds, token)

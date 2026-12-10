@@ -1,4 +1,4 @@
-﻿{
+{
   "_note": "The channel brief the skill reads at the start of every run. Keep it current: add each finished Short to topics_made and each upload to uploads. Copy assets/channel.template.json for a fresh channel.",
   "channel_name": "Whystle Animations",
   "language": "English",
@@ -11,15 +11,35 @@
   "default_niche": "What-if & paradox explainers; survival choice Shorts",
   "default_preset": "snap",
   "presets": {
-    "snap": { "max_seconds": 35, "words": "62-90", "shots": "8-14" },
-    "twist": { "max_seconds": 78, "words": "115-148", "shots": "16-26", "note": "widened 2026-11: channel allows Shorts over 1 min" },
-    "choice": { "max_seconds": 59, "words": "115-155", "shots": "18-28" },
-    "choice-long": { "max_seconds": 150, "words": "190-260", "shots": "20-36", "note": "Mara POV; ends on a timeline.vote 4-up card" }
+    "snap": {
+      "max_seconds": 35,
+      "words": "62-90",
+      "shots": "8-14"
+    },
+    "twist": {
+      "max_seconds": 78,
+      "words": "115-148",
+      "shots": "16-26",
+      "note": "widened 2026-11: channel allows Shorts over 1 min"
+    },
+    "choice": {
+      "max_seconds": 59,
+      "words": "115-155",
+      "shots": "18-28"
+    },
+    "choice-long": {
+      "max_seconds": 150,
+      "words": "190-260",
+      "shots": "20-36",
+      "note": "Mara POV; ends on a timeline.vote 4-up card"
+    }
   },
   "character": {
     "lock": "assets/character/mara-lock.png",
     "hero": "Mara",
-    "support": ["Wren"],
+    "support": [
+      "Wren"
+    ],
     "hero_since": "2026-11-14",
     "wardrobe_rule": "Wardrobe, hair styling and props change with the topic; the head, face, proportions, line weight and colour logic never change. See references/character.md."
   },
@@ -56,14 +76,19 @@
     {
       "slug": "moon-fingernails",
       "date_prepared": "2026-11-18",
-      "title": "The Moon Is Leaving at Fingernail Speed",
+      "title": "The Moon Is Leaving at Fingernail Speed 🌙",
       "preset": "snap",
       "seconds": 26.8,
-      "status": "kit ready, upload pending (user uploads)",
+      "status": "private on YouTube, awaiting owner review",
       "views_24h": null,
       "views_7d": null,
       "published": null,
-      "next_action": "Upload with the recommended title; if retention dips before the 3.8 cm beat, tighten the setup between the hook and the number."
+      "next_action": "Watch the private upload; set it public and pin the comment when approved.",
+      "privacy": "private",
+      "youtube_id": "M42nT-qXMUc",
+      "url": "https://youtube.com/shorts/M42nT-qXMUc",
+      "uploaded_at": "2026-12-10T21:03:01+08:00"
     }
-  ]
+  ],
+  "next_action": "Review moon-fingernails in YouTube Studio (private). Set it public and pin the comment when happy."
 }
