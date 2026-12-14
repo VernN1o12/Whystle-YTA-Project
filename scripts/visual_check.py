@@ -245,6 +245,11 @@ def calibrate(preset_overrides=None):
     """stop-time must pass, moon-fingernails v1 must fail: the contract is only useful if it separates them."""
     expected = [('stop-time', 'twist', 0), ('moon-fingernails', 'snap', 1)]
     bad = 0
+    old = [{'text': 'three point'}, {'text': 'eight centimeters'}]
+    good = [{'text': '3.8 cm'}, {'text': 'farther out'}]
+    if not caption_breaks(old)[0] or caption_breaks(good)[0]:
+        print('FAIL calibration: the caption rule no longer flags a split decimal or accepts "3.8 cm"')
+        bad += 1
     for slug, preset, want in expected:
         result = analyse(slug, preset)
         code = 0 if all(r['ok'] or not r['hard'] for r in result['rows']) and not result['missing_timeline'] else 1

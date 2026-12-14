@@ -15,7 +15,9 @@ The episode ends `tail` seconds (default 0.9) after the last word, or at "end": 
 
 Shorts (the default format, `"format": "shorts"` in episode.json: 1080 x 1920):
   - word-by-word captions are written to timeline.json (`"captions": {"on": true, "maxWords": 3, "accent": ["42"],
-    "skipShots": ["S9"], "size": 112, "y": 0.68}`, all optional); landscape episodes get none unless "on": true
+    "skipShots": ["S9"], "size": 112, "y": 0.68}`, all optional); landscape episodes get none unless "on": true.
+    A number and its unit are one caption unit: "three point eight centimeters" displays as "3.8 cm", and a
+    chunk can never end on "point" or leave the unit behind. words.json and the spoken take stay unchanged.
   - `"short": {"preset": "snap" | "twist" | "choice" | "choice-long"}` checks the length against the preset
     (snap 24-35 s, twist 46-57 s, choice 46-59 s, choice-long 75-150 s; 180 s absolute max)
   - a Short should loop: end `tail` about 0.5 and finish on an image that echoes the first shot
@@ -132,10 +134,144 @@ for sid in ids:
     })
 
 # ---------------------------------------------------------------- captions (word by word)
+# A measurement is one caption unit. words.json and the spoken take never change; only the burned-in text
+# keeps the number and its unit together and may use a compact display form:
+#   "three point eight centimeters" -> "3.8 cm"     "six hundred kilometers" -> "600 km"
+# A phrase that already fits maxWords stays as spoken ("ten seconds").
+SMALL_NUM = {
+    'zero': 0, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8,
+    'nine': 9, 'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14, 'fifteen': 15,
+    'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19, 'twenty': 20, 'thirty': 30,
+    'forty': 40, 'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90,
+}
+BIG_NUM = {'thousand': 1000, 'million': 1000000, 'billion': 1000000000, 'trillion': 1000000000000}
+DIGIT_TEXT = {w: str(v) for w, v in SMALL_NUM.items() if v < 10}
+NUM_WORDS = set(SMALL_NUM) | set(BIG_NUM) | {'hundred', 'point', 'and'}
+UNIT_ABBR = {
+    'second': 's', 'seconds': 's', 'minute': 'min', 'minutes': 'min', 'hour': 'h', 'hours': 'h',
+    'meter': 'm', 'meters': 'm', 'metre': 'm', 'metres': 'm', 'centimeter': 'cm', 'centimeters': 'cm',
+    'centimetre': 'cm', 'centimetres': 'cm', 'millimeter': 'mm', 'millimeters': 'mm',
+    'kilometer': 'km', 'kilometers': 'km', 'kilometre': 'km', 'kilometres': 'km', 'mile': 'mi',
+    'miles': 'mi', 'foot': 'ft', 'feet': 'ft', 'inch': 'in', 'inches': 'in', 'kilogram': 'kg',
+    'kilograms': 'kg', 'gram': 'g', 'grams': 'g', 'kelvin': 'K', 'percent': '%', 'day': 'day',
+    'days': 'days', 'week': 'week', 'weeks': 'weeks', 'month': 'month', 'months': 'months',
+    'year': 'year', 'years': 'years', 'light-year': 'light-year', 'light-years': 'light-years',
+}
+UNIT_PHRASES = {
+    ('kilometers', 'per', 'hour'): 'km/h', ('kilometres', 'per', 'hour'): 'km/h',
+    ('miles', 'per', 'hour'): 'mph', ('light', 'years'): 'light-years', ('light', 'year'): 'light-year',
+}
+UNIT_MAP = {(w,): a for w, a in UNIT_ABBR.items()}
+UNIT_MAP.update(UNIT_PHRASES)
+
+
+def number_text(ws):
+    """Spoken number words -> digits: ['three','point','eight'] -> '3.8', ['three','hundred'] -> '300'."""
+    ws = [w for w in ws if w != 'and']
+    if not ws:
+        return ''
+    if 'point' in ws:
+        cut = ws.index('point')
+        whole = integer_value(ws[:cut])
+        frac = ''.join(DIGIT_TEXT.get(w, '') for w in ws[cut + 1:])
+        return f'{whole}.{frac}' if frac else str(whole)
+    value = integer_value(ws)
+    return f'{value:,}' if value >= 10000 else str(value)
+
+
+def integer_value(ws):
+    total, cur = 0, 0
+    for w in ws:
+        if w in SMALL_NUM:
+            cur += SMALL_NUM[w]
+        elif w == 'hundred':
+            cur = (cur or 1) * 100
+        elif w in BIG_NUM:
+            total += (cur or 1) * BIG_NUM[w]
+            cur = 0
+    return total + cur
+
+
+def match_measure(units, start):
+    """Return the number+unit span at start, longest unit phrase first, or None."""
+    i, seen = start, False
+    while i < len(units):
+        u = units[i]
+        w = str(u.get('w', '')).lower()
+        if w not in NUM_WORDS or any(ch in str(u.get('p', '')) for ch in '.,;:!?—…'):
+            break
+        if w != 'and':
+            seen = True
+        i += 1
+    while i > start and str(units[i - 1].get('w', '')).lower() == 'and':
+        i -= 1
+    if not seen or i == start:
+        return None
+    for span in (3, 2, 1):
+        if i + span <= len(units):
+            key = tuple(str(units[k].get('w', '')).lower() for k in range(i, i + span))
+            if key in UNIT_MAP:
+                return {'num': units[start:i], 'unit': units[i:i + span], 'abbr': UNIT_MAP[key], 'end': i + span}
+    return None
+
+
+def merge_measures(units, maxw):
+    """Fold each number+unit phrase into one atomic unit so caption_chunks can never split it."""
+    out, i = [], 0
+    while i < len(units):
+        m = match_measure(units, i)
+        if not m:
+            out.append(units[i])
+            i += 1
+            continue
+        spoken = [str(u.get('w', '')) for u in m['num']]
+        kept = spoken + [str(u.get('w', '')) for u in m['unit']]
+        if 'point' in [w.lower() for w in spoken] or len(kept) > maxw:
+            text = f"{number_text([w.lower() for w in spoken])} {m['abbr']}".strip()
+        else:
+            text = ' '.join(kept)
+        out.append({'w': text, 's': m['num'][0]['s'], 'e': m['unit'][-1]['e'],
+                    'p': m['unit'][-1].get('p', ''), 'atomic': True})
+        i = m['end']
+    return out
+
+
+def split_run(run, maxw):
+    """Split one punctuation run. Plain runs keep the even 2+1/3+2 split (no one-word orphans); a run with a
+    measurement splits greedily by display words so '3.8 cm' can stand on its own instead of dragging a
+    neighbour into a 3-word chunk."""
+    if not any(u.get('atomic') for u in run):
+        n = len(run)
+        parts = -(-n // maxw)
+        sizes = [n // parts + (1 if i < n % parts else 0) for i in range(parts)]
+        out, i = [], 0
+        for sz in sizes:
+            out.append(run[i:i + sz])
+            i += sz
+        return out
+    chunks, cur, weight = [], [], 0
+    for u in run:
+        w = len(str(u.get('w', '')).split()) or 1
+        if cur and weight + w > maxw:
+            chunks.append(cur)
+            cur, weight = [u], w
+        else:
+            cur.append(u)
+            weight += w
+    if cur:
+        chunks.append(cur)
+    if len(chunks) > 1 and sum(len(str(u.get('w', '')).split()) for u in chunks[-1]) == 1:
+        prev = chunks[-2]
+        if len(str(prev[-1].get('w', '')).split()) == 1 and len(prev) > 1:
+            chunks[-1].insert(0, prev.pop())
+    return chunks
+
+
 def caption_chunks(words, maxw):
     """Group the voice's words into chunks of 1..maxw words. A chunk never crosses punctuation (a comma, full stop,
     question mark); a run longer than maxw is split into even parts (4 words -> 2+2, 5 -> 3+2), so no one-word orphans.
-    A hyphenated word (voice.py reads "forty-two" as forty, two) stays one unit and is captioned as written."""
+    A hyphenated word (voice.py reads "forty-two" as forty, two) stays one unit and is captioned as written.
+    A number with its unit is one atomic unit, so a chunk can never end on "point" or leave the unit behind."""
     units = []
     for w in words:
         if units and units[-1].get('p', '').strip() == '-':  # the previous word ended in a hyphen: join them
@@ -143,6 +279,7 @@ def caption_chunks(words, maxw):
             u.update({'w': u['w'] + '-' + w['w'], 'e': w['e'], 'p': w.get('p', '')})
         else:
             units.append(dict(w))
+    units = merge_measures(units, maxw)
     runs, cur = [], []
     for u in units:
         cur.append(u)
@@ -153,13 +290,7 @@ def caption_chunks(words, maxw):
         runs.append(cur)
     out = []
     for run in runs:
-        n = len(run)
-        parts = -(-n // maxw)
-        sizes = [n // parts + (1 if i < n % parts else 0) for i in range(parts)]
-        i = 0
-        for sz in sizes:
-            grp = run[i:i + sz]
-            i += sz
+        for grp in split_run(run, maxw):
             text = ' '.join(g['w'] for g in grp) + ''.join(ch for ch in grp[-1].get('p', '') if ch in '?!…')
             out.append({'text': text, 's': grp[0]['s'], 'e': grp[-1]['e']})
     return out
