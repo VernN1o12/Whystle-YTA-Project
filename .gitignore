@@ -12,7 +12,9 @@ node_modules/
 
 # Episode media and renders (keep the data, drop the gigabytes)
 shorts-studio/public/*/
-shorts-studio/out/
+shorts-studio/out/*
+# ...except the small text reports the owner reviews
+!shorts-studio/out/automation/
 shorts-studio/out-old*/
 shorts-studio/legacy/
 

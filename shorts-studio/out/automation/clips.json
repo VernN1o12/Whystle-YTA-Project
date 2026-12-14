@@ -1,0 +1,660 @@
+{
+  "library": "C:\\Users\\Jelanelle Mayor\\.config\\opencode\\skills\\youtube-automated-workflow\\shorts-studio\\library\\sfx",
+  "episodes": [
+    {
+      "slug": "cast-audition",
+      "preset": "snap",
+      "voice": {
+        "engine": "kokoro",
+        "id": "am_liam",
+        "speed": 0.9
+      },
+      "clips_total": 2,
+      "clips_cached": 0,
+      "clips_missing": [
+        "flash",
+        "music"
+      ],
+      "clips": [
+        {
+          "episode": "cast-audition",
+          "name": "flash",
+          "engine": "freesound",
+          "query": "bright camera flash pop",
+          "seconds": 0.5,
+          "id": null,
+          "model": null,
+          "cached_file": null,
+          "license": null,
+          "source_name": null
+        },
+        {
+          "episode": "cast-audition",
+          "name": "music",
+          "engine": "freesound",
+          "query": "ambient synth pad, slow evolving chords, mysterious and calm, warm and curious",
+          "seconds": 30.0,
+          "id": null,
+          "model": null,
+          "cached_file": null,
+          "license": null,
+          "source_name": null
+        }
+      ]
+    },
+    {
+      "slug": "moon-fingernails",
+      "preset": "snap",
+      "voice": {
+        "engine": "kokoro",
+        "id": "am_liam",
+        "speed": 0.8
+      },
+      "clips_total": 5,
+      "clips_cached": 5,
+      "clips_missing": [],
+      "clips": [
+        {
+          "episode": "moon-fingernails",
+          "name": "night",
+          "engine": "freesound",
+          "query": "low wind ambience empty quiet",
+          "seconds": 30.0,
+          "id": 877973,
+          "model": null,
+          "cached_file": "night-fs877973.mp3",
+          "license": "CC0",
+          "source_name": "Wind Whistling Draft, Synthesized"
+        },
+        {
+          "episode": "moon-fingernails",
+          "name": "whoosh",
+          "engine": "freesound",
+          "query": "single soft whoosh air",
+          "seconds": 1.0,
+          "id": 60007,
+          "model": null,
+          "cached_file": "whoosh-fs60007.mp3",
+          "license": "CC0",
+          "source_name": "Swipe Whoosh"
+        },
+        {
+          "episode": "moon-fingernails",
+          "name": "glint",
+          "engine": "freesound",
+          "query": "glass ping notification",
+          "seconds": 1.5,
+          "id": 879786,
+          "model": null,
+          "cached_file": "glint-fs879786.mp3",
+          "license": "CC0",
+          "source_name": "Glass Ping Notification"
+        },
+        {
+          "episode": "moon-fingernails",
+          "name": "drone",
+          "engine": "freesound",
+          "query": "very low frequency impact",
+          "seconds": 2.5,
+          "id": 541029,
+          "model": null,
+          "cached_file": "drone-fs541029.mp3",
+          "license": "CC0",
+          "source_name": "Very low frequency impact.wav"
+        },
+        {
+          "episode": "moon-fingernails",
+          "name": "music",
+          "engine": "freesound",
+          "query": "synth ambient pad",
+          "seconds": 30.0,
+          "id": 834036,
+          "model": null,
+          "cached_file": "music-fs834036.mp3",
+          "license": "CC0",
+          "source_name": "Synth Ambient Pad #011"
+        }
+      ]
+    },
+    {
+      "slug": "paper-moon",
+      "preset": "snap",
+      "voice": {
+        "engine": "kokoro",
+        "id": "am_liam",
+        "speed": 0.85
+      },
+      "clips_total": 6,
+      "clips_cached": 6,
+      "clips_missing": [],
+      "clips": [
+        {
+          "episode": "paper-moon",
+          "name": "roomtone",
+          "engine": "freesound",
+          "query": "quiet room tone interior",
+          "seconds": 30.0,
+          "id": null,
+          "model": null,
+          "cached_file": "roomtone-fs571441.mp3",
+          "license": "CC0",
+          "source_name": "Interior Car - Saab 9-5 - room tone, car start, idle, beep"
+        },
+        {
+          "episode": "paper-moon",
+          "name": "paper",
+          "engine": "freesound",
+          "query": "paper rustle",
+          "seconds": 1.5,
+          "id": null,
+          "model": null,
+          "cached_file": "paper-fs353125.mp3",
+          "license": "CC0",
+          "source_name": "Paper Rustle"
+        },
+        {
+          "episode": "paper-moon",
+          "name": "whoosh",
+          "engine": "freesound",
+          "query": "soft whoosh",
+          "seconds": 1.0,
+          "id": null,
+          "model": null,
+          "cached_file": "whoosh-fs485239.mp3",
+          "license": "CC0",
+          "source_name": "Boomy Whoosh 1_4"
+        },
+        {
+          "episode": "paper-moon",
+          "name": "boom",
+          "engine": "freesound",
+          "query": "sub bass impact",
+          "seconds": 2.5,
+          "id": null,
+          "model": null,
+          "cached_file": "boom-fs794193.mp3",
+          "license": "CC0",
+          "source_name": "kicks bass impacts subs by CVLTIV8R 96.wav"
+        },
+        {
+          "episode": "paper-moon",
+          "name": "chime",
+          "engine": "freesound",
+          "query": "singing bowl strike",
+          "seconds": 1.5,
+          "id": null,
+          "model": null,
+          "cached_file": "chime-fs841989.mp3",
+          "license": "CC0",
+          "source_name": "Sing bowl ring"
+        },
+        {
+          "episode": "paper-moon",
+          "name": "music",
+          "engine": "freesound",
+          "query": "ambient piano",
+          "seconds": 40.0,
+          "id": null,
+          "model": null,
+          "cached_file": "music-fs832015.mp3",
+          "license": "CC0",
+          "source_name": "Ambient Piano Loop #002 Dark and Reflective at 120 bpm"
+        }
+      ]
+    },
+    {
+      "slug": "stop-time",
+      "preset": "twist",
+      "voice": {
+        "engine": "kokoro",
+        "id": "am_liam",
+        "speed": 0.75
+      },
+      "clips_total": 9,
+      "clips_cached": 9,
+      "clips_missing": [],
+      "clips": [
+        {
+          "episode": "stop-time",
+          "name": "roomtone",
+          "engine": "freesound",
+          "query": "quiet dark room tone, low air, faint distant hum, no music",
+          "seconds": 30.0,
+          "id": null,
+          "model": null,
+          "cached_file": "roomtone-fs472665.mp3",
+          "license": "CC0",
+          "source_name": "Room Noise 4 Low AC tone.wav"
+        },
+        {
+          "episode": "stop-time",
+          "name": "chime",
+          "engine": "freesound",
+          "query": "soft single clock tick, close and intimate, no music",
+          "seconds": 1.0,
+          "id": null,
+          "model": null,
+          "cached_file": "chime-fs810934.mp3",
+          "license": "CC0",
+          "source_name": "clock_tickA2"
+        },
+        {
+          "episode": "stop-time",
+          "name": "whoosh",
+          "engine": "freesound",
+          "query": "short air whoosh, cloth movement past the microphone, no music",
+          "seconds": 1.0,
+          "id": null,
+          "model": null,
+          "cached_file": "whoosh-fs494789.mp3",
+          "license": "CC0",
+          "source_name": "Jacket/Cloth Rustle 3"
+        },
+        {
+          "episode": "stop-time",
+          "name": "freeze",
+          "engine": "freesound",
+          "query": "deep sub drop with a reversed shimmer tail, the world stops, no music",
+          "seconds": 3.0,
+          "id": null,
+          "model": null,
+          "cached_file": "freeze-fs436551.mp3",
+          "license": "CC-BY",
+          "source_name": "SUB REVERSE 02"
+        },
+        {
+          "episode": "stop-time",
+          "name": "photon",
+          "engine": "freesound",
+          "query": "bright glassy synth ping with a short shimmering tail, no music",
+          "seconds": 1.5,
+          "id": null,
+          "model": null,
+          "cached_file": "photon-fs418919.mp3",
+          "license": "CC0",
+          "source_name": "a5sus2 arpeggio stab glassy synth clicky low freq atmosphere bass-01.wav"
+        },
+        {
+          "episode": "stop-time",
+          "name": "blackout",
+          "engine": "freesound",
+          "query": "low cinematic boom with a long dark tail, everything cuts out, no music",
+          "seconds": 3.0,
+          "id": null,
+          "model": null,
+          "cached_file": "blackout-fs531720.mp3",
+          "license": "CC0",
+          "source_name": "Cinematic_Percussion_011.wav"
+        },
+        {
+          "episode": "stop-time",
+          "name": "spark",
+          "engine": "freesound",
+          "query": "tiny glassy spark flicker, very close, no music",
+          "seconds": 1.0,
+          "id": null,
+          "model": null,
+          "cached_file": "spark-fs418919.mp3",
+          "license": "CC0",
+          "source_name": "a5sus2 arpeggio stab glassy synth clicky low freq atmosphere bass-01.wav"
+        },
+        {
+          "episode": "stop-time",
+          "name": "strain",
+          "engine": "freesound",
+          "query": "low tense airless drone, pressure in a small space, no music",
+          "seconds": 4.0,
+          "id": null,
+          "model": null,
+          "cached_file": "strain-fs637732.mp3",
+          "license": "CC0",
+          "source_name": "nylon rope string fishing line handling tying tie tense friction (works at low level).flac"
+        },
+        {
+          "episode": "stop-time",
+          "name": "music",
+          "engine": "freesound",
+          "query": "quiet suspense ambient bed, slow muted piano notes, sparse and unsettled, no drums",
+          "seconds": 60.0,
+          "id": null,
+          "model": null,
+          "cached_file": "music-fs274732.mp3",
+          "license": "CC-BY",
+          "source_name": "Suspense Ambient"
+        }
+      ]
+    }
+  ],
+  "distinct": {
+    "flash|bright camera flash pop|0.5||": {
+      "episode": "cast-audition",
+      "name": "flash",
+      "engine": "freesound",
+      "query": "bright camera flash pop",
+      "seconds": 0.5,
+      "id": null,
+      "model": null,
+      "cached_file": null,
+      "license": null,
+      "source_name": null,
+      "episodes": [
+        "cast-audition"
+      ]
+    },
+    "music|ambient synth pad, slow evolving chords, mysterious and calm, warm and curious|30||": {
+      "episode": "cast-audition",
+      "name": "music",
+      "engine": "freesound",
+      "query": "ambient synth pad, slow evolving chords, mysterious and calm, warm and curious",
+      "seconds": 30.0,
+      "id": null,
+      "model": null,
+      "cached_file": null,
+      "license": null,
+      "source_name": null,
+      "episodes": [
+        "cast-audition"
+      ]
+    },
+    "night|low wind ambience empty quiet|30|877973|": {
+      "episode": "moon-fingernails",
+      "name": "night",
+      "engine": "freesound",
+      "query": "low wind ambience empty quiet",
+      "seconds": 30.0,
+      "id": 877973,
+      "model": null,
+      "cached_file": "night-fs877973.mp3",
+      "license": "CC0",
+      "source_name": "Wind Whistling Draft, Synthesized",
+      "episodes": [
+        "moon-fingernails"
+      ]
+    },
+    "whoosh|single soft whoosh air|1|60007|": {
+      "episode": "moon-fingernails",
+      "name": "whoosh",
+      "engine": "freesound",
+      "query": "single soft whoosh air",
+      "seconds": 1.0,
+      "id": 60007,
+      "model": null,
+      "cached_file": "whoosh-fs60007.mp3",
+      "license": "CC0",
+      "source_name": "Swipe Whoosh",
+      "episodes": [
+        "moon-fingernails"
+      ]
+    },
+    "glint|glass ping notification|1.5|879786|": {
+      "episode": "moon-fingernails",
+      "name": "glint",
+      "engine": "freesound",
+      "query": "glass ping notification",
+      "seconds": 1.5,
+      "id": 879786,
+      "model": null,
+      "cached_file": "glint-fs879786.mp3",
+      "license": "CC0",
+      "source_name": "Glass Ping Notification",
+      "episodes": [
+        "moon-fingernails"
+      ]
+    },
+    "drone|very low frequency impact|2.5|541029|": {
+      "episode": "moon-fingernails",
+      "name": "drone",
+      "engine": "freesound",
+      "query": "very low frequency impact",
+      "seconds": 2.5,
+      "id": 541029,
+      "model": null,
+      "cached_file": "drone-fs541029.mp3",
+      "license": "CC0",
+      "source_name": "Very low frequency impact.wav",
+      "episodes": [
+        "moon-fingernails"
+      ]
+    },
+    "music|synth ambient pad|30|834036|": {
+      "episode": "moon-fingernails",
+      "name": "music",
+      "engine": "freesound",
+      "query": "synth ambient pad",
+      "seconds": 30.0,
+      "id": 834036,
+      "model": null,
+      "cached_file": "music-fs834036.mp3",
+      "license": "CC0",
+      "source_name": "Synth Ambient Pad #011",
+      "episodes": [
+        "moon-fingernails"
+      ]
+    },
+    "roomtone|quiet room tone interior|30||": {
+      "episode": "paper-moon",
+      "name": "roomtone",
+      "engine": "freesound",
+      "query": "quiet room tone interior",
+      "seconds": 30.0,
+      "id": null,
+      "model": null,
+      "cached_file": "roomtone-fs571441.mp3",
+      "license": "CC0",
+      "source_name": "Interior Car - Saab 9-5 - room tone, car start, idle, beep",
+      "episodes": [
+        "paper-moon"
+      ]
+    },
+    "paper|paper rustle|1.5||": {
+      "episode": "paper-moon",
+      "name": "paper",
+      "engine": "freesound",
+      "query": "paper rustle",
+      "seconds": 1.5,
+      "id": null,
+      "model": null,
+      "cached_file": "paper-fs353125.mp3",
+      "license": "CC0",
+      "source_name": "Paper Rustle",
+      "episodes": [
+        "paper-moon"
+      ]
+    },
+    "whoosh|soft whoosh|1||": {
+      "episode": "paper-moon",
+      "name": "whoosh",
+      "engine": "freesound",
+      "query": "soft whoosh",
+      "seconds": 1.0,
+      "id": null,
+      "model": null,
+      "cached_file": "whoosh-fs485239.mp3",
+      "license": "CC0",
+      "source_name": "Boomy Whoosh 1_4",
+      "episodes": [
+        "paper-moon"
+      ]
+    },
+    "boom|sub bass impact|2.5||": {
+      "episode": "paper-moon",
+      "name": "boom",
+      "engine": "freesound",
+      "query": "sub bass impact",
+      "seconds": 2.5,
+      "id": null,
+      "model": null,
+      "cached_file": "boom-fs794193.mp3",
+      "license": "CC0",
+      "source_name": "kicks bass impacts subs by CVLTIV8R 96.wav",
+      "episodes": [
+        "paper-moon"
+      ]
+    },
+    "chime|singing bowl strike|1.5||": {
+      "episode": "paper-moon",
+      "name": "chime",
+      "engine": "freesound",
+      "query": "singing bowl strike",
+      "seconds": 1.5,
+      "id": null,
+      "model": null,
+      "cached_file": "chime-fs841989.mp3",
+      "license": "CC0",
+      "source_name": "Sing bowl ring",
+      "episodes": [
+        "paper-moon"
+      ]
+    },
+    "music|ambient piano|40||": {
+      "episode": "paper-moon",
+      "name": "music",
+      "engine": "freesound",
+      "query": "ambient piano",
+      "seconds": 40.0,
+      "id": null,
+      "model": null,
+      "cached_file": "music-fs832015.mp3",
+      "license": "CC0",
+      "source_name": "Ambient Piano Loop #002 Dark and Reflective at 120 bpm",
+      "episodes": [
+        "paper-moon"
+      ]
+    },
+    "roomtone|quiet dark room tone, low air, faint distant hum, no music|30||": {
+      "episode": "stop-time",
+      "name": "roomtone",
+      "engine": "freesound",
+      "query": "quiet dark room tone, low air, faint distant hum, no music",
+      "seconds": 30.0,
+      "id": null,
+      "model": null,
+      "cached_file": "roomtone-fs472665.mp3",
+      "license": "CC0",
+      "source_name": "Room Noise 4 Low AC tone.wav",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "chime|soft single clock tick, close and intimate, no music|1||": {
+      "episode": "stop-time",
+      "name": "chime",
+      "engine": "freesound",
+      "query": "soft single clock tick, close and intimate, no music",
+      "seconds": 1.0,
+      "id": null,
+      "model": null,
+      "cached_file": "chime-fs810934.mp3",
+      "license": "CC0",
+      "source_name": "clock_tickA2",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "whoosh|short air whoosh, cloth movement past the microphone, no music|1||": {
+      "episode": "stop-time",
+      "name": "whoosh",
+      "engine": "freesound",
+      "query": "short air whoosh, cloth movement past the microphone, no music",
+      "seconds": 1.0,
+      "id": null,
+      "model": null,
+      "cached_file": "whoosh-fs494789.mp3",
+      "license": "CC0",
+      "source_name": "Jacket/Cloth Rustle 3",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "freeze|deep sub drop with a reversed shimmer tail, the world stops, no music|3||": {
+      "episode": "stop-time",
+      "name": "freeze",
+      "engine": "freesound",
+      "query": "deep sub drop with a reversed shimmer tail, the world stops, no music",
+      "seconds": 3.0,
+      "id": null,
+      "model": null,
+      "cached_file": "freeze-fs436551.mp3",
+      "license": "CC-BY",
+      "source_name": "SUB REVERSE 02",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "photon|bright glassy synth ping with a short shimmering tail, no music|1.5||": {
+      "episode": "stop-time",
+      "name": "photon",
+      "engine": "freesound",
+      "query": "bright glassy synth ping with a short shimmering tail, no music",
+      "seconds": 1.5,
+      "id": null,
+      "model": null,
+      "cached_file": "photon-fs418919.mp3",
+      "license": "CC0",
+      "source_name": "a5sus2 arpeggio stab glassy synth clicky low freq atmosphere bass-01.wav",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "blackout|low cinematic boom with a long dark tail, everything cuts out, no music|3||": {
+      "episode": "stop-time",
+      "name": "blackout",
+      "engine": "freesound",
+      "query": "low cinematic boom with a long dark tail, everything cuts out, no music",
+      "seconds": 3.0,
+      "id": null,
+      "model": null,
+      "cached_file": "blackout-fs531720.mp3",
+      "license": "CC0",
+      "source_name": "Cinematic_Percussion_011.wav",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "spark|tiny glassy spark flicker, very close, no music|1||": {
+      "episode": "stop-time",
+      "name": "spark",
+      "engine": "freesound",
+      "query": "tiny glassy spark flicker, very close, no music",
+      "seconds": 1.0,
+      "id": null,
+      "model": null,
+      "cached_file": "spark-fs418919.mp3",
+      "license": "CC0",
+      "source_name": "a5sus2 arpeggio stab glassy synth clicky low freq atmosphere bass-01.wav",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "strain|low tense airless drone, pressure in a small space, no music|4||": {
+      "episode": "stop-time",
+      "name": "strain",
+      "engine": "freesound",
+      "query": "low tense airless drone, pressure in a small space, no music",
+      "seconds": 4.0,
+      "id": null,
+      "model": null,
+      "cached_file": "strain-fs637732.mp3",
+      "license": "CC0",
+      "source_name": "nylon rope string fishing line handling tying tie tense friction (works at low level).flac",
+      "episodes": [
+        "stop-time"
+      ]
+    },
+    "music|quiet suspense ambient bed, slow muted piano notes, sparse and unsettled, no drums|60||": {
+      "episode": "stop-time",
+      "name": "music",
+      "engine": "freesound",
+      "query": "quiet suspense ambient bed, slow muted piano notes, sparse and unsettled, no drums",
+      "seconds": 60.0,
+      "id": null,
+      "model": null,
+      "cached_file": "music-fs274732.mp3",
+      "license": "CC-BY",
+      "source_name": "Suspense Ambient",
+      "episodes": [
+        "stop-time"
+      ]
+    }
+  }
+}
