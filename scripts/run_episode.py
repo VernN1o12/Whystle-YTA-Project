@@ -3,9 +3,10 @@
 python <skill>/scripts/run_episode.py <slug> [--from STAGE] [--to STAGE] [--allow-paid]
                                       [--max-minutes 240] [--resume]
 
-Stages, in order: preflight, gates, voice, plan, stills, sound, render, master, verify, thumbnail,
-publish-kit. Preflight always runs, even with --from. --to stops after that stage. --resume keeps
-chunk files that already exist and pass the chunk QA.
+Stages, in order: preflight, gates, voice, plan, stills, sound, render, master, verify, look-variety,
+thumbnail, publish-kit. Preflight always runs, even with --from. --to stops after that stage. --resume
+keeps chunk files that already exist and pass the chunk QA. look-variety measures the finished master:
+too few distinct pictures marks the run needs_human before the thumbnail and the publish kit.
 
 The runner is idempotent for derived files: voice/plan/stills/sound rewrite their own outputs, the
 render stage replaces out/<slug>/chunks/ and the raw cut, and master replaces the final. It never
@@ -37,7 +38,7 @@ PY = sys.executable
 NPX = 'npx.cmd' if os.name == 'nt' else 'npx'
 
 STAGES = ['preflight', 'gates', 'voice', 'plan', 'stills', 'sound', 'render', 'master', 'verify',
-          'thumbnail', 'publish-kit']
+          'look-variety', 'thumbnail', 'publish-kit']
 CHUNK = 288
 MIN_FREE_GB = 10
 KOKORO = os.environ.get('KOKORO_CONTAINER', 'kokoro')
@@ -321,6 +322,8 @@ def stage_plan(run, slug, deadline):
     run_cmd(run, [PY, str(SCRIPTS / 'plan.py'), slug], deadline - time.monotonic(), 'plan')
     run_cmd(run, [PY, str(SCRIPTS / 'check_episode.py'), slug, '--require-timeline'],
             deadline - time.monotonic(), 'check_episode --require-timeline')
+    run_cmd(run, [PY, str(SCRIPTS / 'visual_check.py'), slug],
+            deadline - time.monotonic(), 'visual_check')
 
 
 def stage_stills(run, slug, deadline):
@@ -476,6 +479,14 @@ def stage_verify(run, slug, deadline):
         raise StageError('verify.py exited 0 but did not print "verify OK"')
 
 
+def stage_look_variety(run, slug, deadline):
+    final = out_dir(slug) / f'{slug}-final.mp4'
+    if not final.exists():
+        raise StageError(f'no final master at {final}')
+    run_cmd(run, [PY, str(SCRIPTS / 'look_variety.py'), str(final), '--slug', slug],
+            deadline - time.monotonic(), 'look_variety')
+
+
 def stage_thumbnail(run, slug, deadline):
     run_cmd(run, [PY, str(SCRIPTS / 'thumbnail.py'), slug], deadline - time.monotonic(), 'thumbnail')
     dest = out_dir(slug) / 'thumbnail.png'
@@ -571,6 +582,8 @@ def main():
                     stage_master(run, slug, deadline)
                 elif stage == 'verify':
                     stage_verify(run, slug, deadline)
+                elif stage == 'look-variety':
+                    stage_look_variety(run, slug, deadline)
                 elif stage == 'thumbnail':
                     stage_thumbnail(run, slug, deadline)
                 elif stage == 'publish-kit':

@@ -447,5 +447,25 @@
       "sfx_lu": -5.0,
       "music_lu": -10.5
     }
+  },
+  "visual": {
+    "_note": "Non-rendering annotations for scripts/visual_check.py. The full-screen light card at S5 is reused as a wall poster in S9 and S10; nothing here changes the render.",
+    "cards": [
+      {
+        "shot": "S5",
+        "kind": "light",
+        "note": "full-screen light card"
+      },
+      {
+        "shot": "S9",
+        "kind": "poster",
+        "note": "the card returns as a wall poster"
+      },
+      {
+        "shot": "S10",
+        "kind": "poster",
+        "note": "poster callback"
+      }
+    ]
   }
 }

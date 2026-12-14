@@ -275,6 +275,7 @@ def gate_report(slug):
         ('typecheck', [NPM, 'run', 'typecheck'], 300),
         ('shortscheck', [PY, str(SCRIPTS / 'shortscheck.py'), slug], 120),
         ('check_episode', [PY, str(SCRIPTS / 'check_episode.py'), slug, '--require-timeline'], 120),
+        ('visual', [PY, str(SCRIPTS / 'visual_check.py'), slug], 120),
     ]
     report = []
     for name, cmd, timeout in checks:
