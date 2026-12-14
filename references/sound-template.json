@@ -1,0 +1,42 @@
+{
+  "_note": "House sound bed for a Short: five cached Freesound clips at the channel's levels. Copy clips and levels into episode.json, then write sound.events yourself with f:/s: cues that fit the edit. Do not add clips; sfx.py fetches and caches these ids once.",
+  "clips": {
+    "night": {
+      "engine": "freesound",
+      "id": 877973,
+      "search": "low wind ambience empty quiet",
+      "seconds": 30
+    },
+    "whoosh": {
+      "engine": "freesound",
+      "id": 60007,
+      "search": "single soft whoosh air",
+      "seconds": 1.0
+    },
+    "glint": {
+      "engine": "freesound",
+      "id": 879786,
+      "search": "glass ping notification",
+      "seconds": 1.5
+    },
+    "drone": {
+      "engine": "freesound",
+      "id": 541029,
+      "search": "very low frequency impact",
+      "seconds": 2.5
+    },
+    "music": {
+      "engine": "freesound",
+      "id": 834036,
+      "search": "synth ambient pad",
+      "seconds": 30
+    }
+  },
+  "music": {
+    "clip": "music"
+  },
+  "levels": {
+    "sfx_lu": -5.0,
+    "music_lu": -10.5
+  }
+}

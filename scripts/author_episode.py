@@ -322,9 +322,13 @@ Work in shorts-studio. The scaffold for this episode already exists at src/episo
 Read these first with your file tools:
 - ../SKILL.md sections 0-4
 - ../references/data-contract.md
-- src/episodes/moon-fingernails/episode.json
-- src/episodes/moon-fingernails/shots.json
+- ../references/visual-style.md
+- src/episodes/stop-time/episode.json and src/episodes/stop-time/shots.json
 - src/engine/toon/types.ts and src/engine/toon/outfits.ts
+
+stop-time is the visual benchmark, not a script to copy. Study how it stages: one rich room, twenty shots,
+ten of them with no actor at all, cameras that visit the window, the desk, the light and the poster. Your
+episode has to sit beside it without looking like one repeated picture.
 
 Your only job is to replace the placeholder data in:
 - src/episodes/$slug/episode.json
@@ -337,48 +341,81 @@ runs them and sends you exact errors.
 Brief:
 $brief
 
-Preset: snap (24-35 s, 62-90 words, 8-14 shots).
+Preset: $preset ($sec_lo-$sec_hi s, $word_lo-$word_hi words, $shot_lo-$shot_hi shots, $beats beats).
 CompId: $comp_id
 
 Hard requirements:
-1. script: 3-5 beats, 68-86 words total. The first sentence is a hook of at most 12 words, starts on the subject,
-   and has no greeting. The last line echoes the first line or image. Spell out numbers in the spoken text
-   ("three point eight", not "3.8").
-2. science: every number or factual claim is an object with claim, working, source, status. status must start with
-   verified, arithmetic, hypothetical or supported. Use real named sources (NASA, ESA, Nature, etc.). If you are
-   not sure, use status "hypothetical" and say what is uncertain in working. Never invent a source.
+1. script: $beats beats and $word_lo-$word_hi words total. The first sentence is a hook of at most 12 words,
+   starts on the subject, and has no greeting. The last line echoes the first line or image. Spell out numbers
+   in the spoken text ("three point eight", not "3.8").
+2. science: every number or factual claim is an object with claim, working, source, status. status must start
+   with verified, arithmetic, hypothetical or supported. Use real named sources (NASA, ESA, Nature, etc.). If
+   you are not sure, use status "hypothetical" and say what is uncertain in working. Never invent a source.
 3. cast: ["mara"].
-4. shots: 8-12 entries, ids S1..Sn, each with size, set, key, note. Use only sets and lights that exist.
-5. edit: the first entry is {"shot":"S1","at":"f:0"}. Every later entry uses an absolute seconds cue,
-   for example {"shot":"S2","at":"s:3.2"}. Never use +N or word cues. Cues must increase. Aim for a
-   total around 780 frames (26 s). The last edit shot should be S1 again so the Short loops.
-6. sound: copy the entire "sound" object from moon-fingernails/episode.json, then (a) remove the "until" key from
-   sound.music, (b) change sound.events to ["f:0", "<clip>", <vol>] followed by ["s:3.0", "<clip>", <vol>]
-   absolute seconds cues that fit your edit. Keep the cached clips and levels. Do not add new clips.
-7. short: fill title, search_phrase (3-6 lowercase words), wardrobe, hook, loop. pattern is "twist".
+4. shots: $shot_lo-$shot_hi entries, ids S1..Sn, each with size, set, key, note. size is close, medium or wide.
+   Use only the set and light pairs listed below.
+5. edit: the first entry is {"shot":"S1","at":"f:0"}. Every later entry uses an absolute seconds cue, for
+   example {"shot":"S2","at":"s:3.2"}. Never use +N or word cues. Cues must increase. Aim for about
+   $frames frames ($target_s s) in total. The last edit shot is S1 again so the Short loops.
+6. sound: copy the "clips" and "levels" objects from ../references/sound-template.json. Write sound.events
+   yourself as ["f:0", "<clip>", <vol>] followed by ["s:3.0", "<clip>", <vol>] absolute seconds cues that fit
+   your edit. sound.music is {"clip": "music"}. Do not add clips.
+7. short: keep preset "$preset". Fill title, search_phrase (3-6 lowercase words), wardrobe, hook, loop.
+   pattern is "$pattern". For choice and choice-long also fill vote and the A-D card letters exactly as
+   references/data-contract.md describes.
 8. title: two short uppercase lines for the thumbnail.
 9. captions: on true, maxWords 2, accent 3-4 words that appear in the script, size 104, y 0.7.
-10. shots.json: one entry for every shot in episode.shots. Use this exact shape for each shot:
+10. shots.json: one entry for every shot in episode.shots, keyed by id. Use this shape:
     {
-      "set": "void",
-      "light": "void",
-      "dur": 4.0,
-      "cam": [
-        {"t": 0, "pos": [0.35, 1.52, 4.40], "look": [0, 1.38, 0], "fov": 38, "ease": "out"},
-        {"t": 4.0, "pos": [0.35, 1.51, 3.85], "look": [0, 1.36, 0], "fov": 36, "ease": "out"}
-      ],
-      "actors": [
-        {"name": "mara", "cast": "mara", "x": 0, "y": 0, "z": 0, "mode": "stand",
-         "expr": "smile", "facing": 0, "prop": "spyglass",
-         "keys": [{"t": 0, "expr": "smile", "headTilt": 0, "look": 0},
-                  {"t": 4.0, "expr": "smile", "headTilt": 0, "look": 0}]}
-      ],
-      "dof": {"track": "mara", "cInf": 10}
+      "S1": {
+        "set": "studio",
+        "light": "studio",
+        "dur": 3.2,
+        "cam": [
+          {"t": 0, "pos": [0.40, 1.55, 3.40], "look": [-0.50, 1.25, 0.20], "fov": 38, "ease": "out"},
+          {"t": 3.2, "pos": [0.36, 1.53, 3.05], "look": [-0.50, 1.26, 0.20], "fov": 36, "ease": "out"}
+        ],
+        "actors": [
+          {"name": "mara", "cast": "mara", "x": -0.50, "y": 0, "z": 0.20, "mode": "stand",
+           "expr": "neutral", "headTilt": 0,
+           "keys": [{"t": 0, "expr": "neutral", "headTilt": 0, "look": 0},
+                    {"t": 3.2, "expr": "smile", "headTilt": 1, "look": 0}]}
+        ],
+        "dof": {"track": "mara", "cInf": 10}
+      }
     }
-    Use only these set/light pairs: void/void, studio/studio, habitat/habitat, mars_surface/mars,
-    greenhouse/greenhouse, schematic/schematic. size is close, medium or wide.
+    A shot with no actor uses "actors": [] and a fixed focus, for example "dof": {"focus": 1.80, "cInf": 6}.
+    stillroom shots may set "phase": 0, 1, 2 or 3. Copy the coordinate and framing scale from
+    stop-time/shots.json; its cameras sit inside the room, not on one axis in front of the actor.
     expr is one of: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained,
-    smile, smile_closed, lick. prop is one of: keys, wrench, clipboard, seal, spyglass, paper (or omit it).
+    smile, smile_closed, lick. mode is stand, stroll, march, sit or fall. prop is one of: keys, wrench,
+    clipboard, seal, spyglass, paper (or omit it).
+
+Sets and lights (use only these pairs):
+| set | light | what it is |
+|---|---|---|
+| studio | studio | warm plaster room: tall window, plank floor, desk, shelf, rug |
+| void | void | dark stage with the yellow and blue orbs |
+| stillroom | still | frozen study: tall window and hard warm shaft, desk with a mug mid-fall, stopped clock. phase 0 = room as it was, 1 = the light dies, 2 = the photon streak, 3 = a single spark in the dark |
+| habitat | habitat | Mars habitat interior: deck, O2 dial, suit bay, table, hatch |
+| mars_surface | mars | Mars exterior |
+| greenhouse | greenhouse | Mars greenhouse |
+| schematic | schematic | flat diagram space |
+Do not use scan or scan2; they are debug sets.
+
+Visual requirements (this is what the gates and the owner judge):
+a. At least 30 percent of shots are inserts with "actors": []. An insert is a close view of an object, a
+   full-screen light or black frame, a diagram, or a room detail. Inserts carry the number or the beat.
+b. Use at least 3 distinct (set, phase) looks and put at most half of all shots in any one
+   (set, phase, actor-or-insert) bucket. Visit different parts of the set: window, desk, poster, floor.
+c. Use at least 4 staging devices across the film: a second set or phase, an insert, a full-screen light or
+   black frame, an FX kind, a hand prop, a camera crane or truck.
+d. At least one actor shot shows a body action: mode "stroll" or "march" with a different x or z between
+   keys, or mode "sit" or "fall". Changing only expr does not count.
+e. Every number in the script gets visual proof in its beat: an insert, a full-screen light card, or a
+   diagram in the set. Do not buy new assets; stage them from the sets above.
+f. Do not repeat the same camera position, actor pose and phase in two adjacent shots.
+
 11. Keep the scaffold's id, slug, format, fps, lead, tail and voice. Do not add fields the engine does not know.
 12. No brands, real people, gore, medical claims or engagement bait. No "subscribe".
 13. Do not render video and do not write out/<slug>/publish.json; the harness does that.
@@ -390,10 +427,53 @@ When done, print exactly: AUTHORED $slug
 ''')
 
 
+# The gate values live in check_episode.py PRESETS. This copy only shapes the prompt, so it repeats the
+# ranges on purpose; if a range changes there, change it here too.
+PRESET_SPECS = {
+    'snap': {'seconds': (24, 35), 'words': (62, 90), 'shots': (8, 12), 'beats': '3-5'},
+    'twist': {'seconds': (46, 78), 'words': (115, 148), 'shots': (12, 20), 'beats': '5-7'},
+    'choice': {'seconds': (46, 59), 'words': (115, 155), 'shots': (12, 24), 'beats': '5-7'},
+    'choice-long': {'seconds': (75, 150), 'words': (190, 260), 'shots': (24, 36), 'beats': '8-10'},
+}
+
+
+def preset_spec(item):
+    preset = str(item.get('preset') or 'snap')
+    spec = PRESET_SPECS.get(preset)
+    if not spec:
+        raise SystemExit(f'{item.get("slug")}: queue preset {preset!r} is not one of '
+                         f'{", ".join(PRESET_SPECS)}')
+    return preset, spec
+
+
+def set_preset(slug, preset):
+    """The scaffold defaults to snap; write the queue's preset before the model reads the file."""
+    p = ep_dir(slug) / 'episode.json'
+    ep = read_json(p, {}) or {}
+    short = ep.setdefault('short', {})
+    if not isinstance(short, dict):
+        short = ep['short'] = {}
+    short['preset'] = preset
+    if preset in ('choice', 'choice-long'):
+        short['pattern'] = preset
+    write_json(p, ep)
+
+
 def build_prompt(slug, item, comp_id, attempt, previous):
     brief = json.dumps(item.get('brief') or {}, indent=2, ensure_ascii=False)
     prev = previous.strip() if previous else 'None. This is the first attempt.'
-    return PROMPT.substitute(slug=slug, brief=brief, comp_id=comp_id, previous=prev)
+    preset, spec = preset_spec(item)
+    sec_lo, sec_hi = spec['seconds']
+    word_lo, word_hi = spec['words']
+    shot_lo, shot_hi = spec['shots']
+    target_s = round((sec_lo + sec_hi) / 2, 1)
+    pattern = preset if preset in ('choice', 'choice-long') else 'twist'
+    return PROMPT.substitute(
+        slug=slug, brief=brief, comp_id=comp_id, previous=prev,
+        preset=preset, pattern=pattern,
+        sec_lo=sec_lo, sec_hi=sec_hi, word_lo=word_lo, word_hi=word_hi,
+        shot_lo=shot_lo, shot_hi=shot_hi, beats=spec['beats'],
+        frames=int(target_s * 30), target_s=target_s)
 
 
 def model_chain(primary):
@@ -666,6 +746,8 @@ def main(argv=None):
         title = str((item.get('brief') or {}).get('hook') or slug.replace('-', ' '))
         try:
             comp_id = scaffold(slug, title)
+            preset, _ = preset_spec(item)
+            set_preset(slug, preset)
         except Exception as e:
             log(slug, f'! scaffold failed: {e}')
             next_brief.update_item(slug, status='needs_human', last_error=redact(str(e))[:2000])
