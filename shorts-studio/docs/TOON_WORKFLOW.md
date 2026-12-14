@@ -87,10 +87,12 @@ Episode files live in `src/episodes/<slug>/`.
   the WebGL context.
 * **Legacy keeps everything.** `legacy/skill-old/` holds the old 2D engine, the Pip-era skill and the retired
   `Bridge.tsx` episodes. Nothing there is imported by the live studio.
-* **Choice cards and phases.** `edit[].card` (A-D) is copied to `timeline.segments[].card`; the episode overlay draws
-  it. For `choice-long`, `episode.json.vote` resolves to `timeline.vote` (frames `a`/`b`, question, four options);
-  `VoteCard` draws the full-screen 4-up card and the episode hides `Captions` while it holds. `shots.json` `phase`
-  is passed through `index.tsx` as `phase: d.phase`; the active set reads it in `update()`.
+* **Choice cards, explainer cards and phases.** `edit[].card` (A-D) is copied to `timeline.segments[].card`;
+  `CardLayer` draws the A-D badge. `episode.json.cards` resolves to `timeline.cards`; the same layer draws the
+  four explainer kinds (`number`, `versus`, `ruler`, `timeline`). For `choice-long`, `episode.json.vote` resolves
+  to `timeline.vote` (frames `a`/`b`, question, four options); `VoteCard` draws the full-screen 4-up card and the
+  episode hides `Captions` with `voteActive` while it holds. `shots.json` `phase` is passed through `index.tsx`
+  as `phase: d.phase`; the active set reads it in `update()`. The full menu is `references/shot-kit.md`.
 
 ## Commands (run from `shorts-studio/`)
 

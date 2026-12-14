@@ -323,6 +323,7 @@ Work in shorts-studio. The scaffold for this episode already exists at src/episo
 Read these first with your file tools:
 - ../SKILL.md sections 0-4
 - ../references/data-contract.md
+- ../references/shot-kit.md
 - ../references/visual-style.md
 - src/episodes/stop-time/episode.json and src/episodes/stop-time/shots.json
 - src/engine/toon/types.ts and src/engine/toon/outfits.ts
@@ -366,7 +367,13 @@ Hard requirements:
    references/data-contract.md describes.
 8. title: two short uppercase lines for the thumbnail.
 9. captions: on true, maxWords 2, accent 3-4 words that appear in the script, size 104, y 0.7.
-10. shots.json: one entry for every shot in episode.shots, keyed by id. Use this shape:
+10. cards: at least $cards explainer card(s), maximum $card_hi. Put every card on an insert, never over a face.
+    Shape: {"at": "S5", "dur": 2.6, "kind": "number", "title": "THE MOON DRIFTS",
+            "value": "3.8", "unit": "cm", "note": "every year, farther from Earth"}
+    kind is number, versus, ruler or timeline. versus uses left/right {"label": "...", "value": "..."}.
+    ruler and timeline use ticks [{"at": 0, "label": "..."}, ...] and valueAt 0-1. Keep value and unit
+    separate; never put "3.8 cm" in value. A card is a proof, not a substitute for a new picture.
+11. shots.json: one entry for every shot in episode.shots, keyed by id. Use this shape:
     {
       "S1": {
         "set": "studio",
@@ -407,19 +414,19 @@ Do not use scan or scan2; they are debug sets.
 Visual requirements (this is what the gates and the owner judge):
 a. At least 30 percent of shots are inserts with "actors": []. An insert is a close view of an object, a
    full-screen light or black frame, a diagram, or a room detail. Inserts carry the number or the beat.
-b. Use at least 3 distinct (set, phase) looks and put at most half of all shots in any one
+b. Use at least $looks distinct (set, phase, subject) looks and put at most 55 percent of all shots in any one
    (set, phase, actor-or-insert) bucket. Visit different parts of the set: window, desk, poster, floor.
-c. Use at least 4 staging devices across the film: a second set or phase, an insert, a full-screen light or
-   black frame, an FX kind, a hand prop, a camera crane or truck.
-d. At least one actor shot shows a body action: mode "stroll" or "march" with a different x or z between
-   keys, or mode "sit" or "fall". Changing only expr does not count.
-e. Every number in the script gets visual proof in its beat: an insert, a full-screen light card, or a
-   diagram in the set. Do not buy new assets; stage them from the sets above.
-f. Do not repeat the same camera position, actor pose and phase in two adjacent shots.
+c. Use at least $devices staging devices across the film: a second set or phase, an insert, a full-screen light
+   or black frame, an FX kind, a hand prop, a camera crane or truck, an explainer card.
+d. $body_rule
+e. Every number in the script gets visual proof in its beat: an insert, a full-screen light card, an explainer
+   card, or a diagram in the set. Do not buy new assets; stage them from the sets above.
+f. Cards sit on inserts, never over a face. The panel is in the top third; the caption band at y 0.7 stays clear.
+g. Do not repeat the same camera position, actor pose and phase in two adjacent shots.
 
-11. Keep the scaffold's id, slug, format, fps, lead, tail and voice. Do not add fields the engine does not know.
-12. No brands, real people, gore, medical claims or engagement bait. No "subscribe".
-13. Do not render video and do not write out/<slug>/publish.json; the harness does that.
+12. Keep the scaffold's id, slug, format, fps, lead, tail and voice. Do not add fields the engine does not know.
+13. No brands, real people, gore, medical claims or engagement bait. No "subscribe".
+14. Do not render video and do not write out/<slug>/publish.json; the harness does that.
 
 Previous attempt errors:
 $previous
@@ -435,6 +442,18 @@ PRESET_SPECS = {
     'twist': {'seconds': (46, 78), 'words': (115, 148), 'shots': (12, 20), 'beats': '5-7'},
     'choice': {'seconds': (46, 59), 'words': (115, 155), 'shots': (12, 24), 'beats': '5-7'},
     'choice-long': {'seconds': (75, 150), 'words': (190, 260), 'shots': (24, 36), 'beats': '8-10'},
+}
+
+# Mirrors the hard rules in visual_check.py. Kept here only to shape the prompt; the gate is authoritative.
+BODY_RULE = ('At least one actor shot shows a body action: mode "stroll" or "march" with a different x or z '
+             'between keys, or mode "sit" or "fall". Changing only expr does not count.')
+BODY_RULE_PCT = ('At least 15 percent of actor shots show a body action: mode "stroll" or "march" with a '
+                 'different x or z between keys, or mode "sit" or "fall". Changing only expr does not count.')
+VISUAL_TARGETS = {
+    'snap': {'looks': 3, 'cards': 1, 'card_hi': 2, 'devices': 4, 'body': BODY_RULE},
+    'twist': {'looks': 5, 'cards': 2, 'card_hi': 3, 'devices': 5, 'body': BODY_RULE_PCT},
+    'choice': {'looks': 5, 'cards': 2, 'card_hi': 3, 'devices': 5, 'body': BODY_RULE_PCT},
+    'choice-long': {'looks': 6, 'cards': 3, 'card_hi': 4, 'devices': 6, 'body': BODY_RULE_PCT},
 }
 
 
@@ -469,11 +488,14 @@ def build_prompt(slug, item, comp_id, attempt, previous):
     shot_lo, shot_hi = spec['shots']
     target_s = round((sec_lo + sec_hi) / 2, 1)
     pattern = preset if preset in ('choice', 'choice-long') else 'twist'
+    visual = VISUAL_TARGETS[preset]
     return PROMPT.substitute(
         slug=slug, brief=brief, comp_id=comp_id, previous=prev,
         preset=preset, pattern=pattern,
         sec_lo=sec_lo, sec_hi=sec_hi, word_lo=word_lo, word_hi=word_hi,
         shot_lo=shot_lo, shot_hi=shot_hi, beats=spec['beats'],
+        looks=visual['looks'], cards=visual['cards'], card_hi=visual['card_hi'],
+        devices=visual['devices'], body_rule=visual['body'],
         frames=int(target_s * 30), target_s=target_s)
 
 

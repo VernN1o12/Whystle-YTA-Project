@@ -4,6 +4,9 @@ A set is a procedural painted room, landscape or diagram built once per episode.
 named in `shots.json` at mount, keeps them in a map and toggles visibility per shot. There is no per-episode
 three.js.
 
+For the full menu of sets, phases, props, FX, acting keys, camera moves and cards, read
+[`shot-kit.md`](shot-kit.md). This file is the set registry and the rules for building a new set.
+
 ## The registry
 
 `shorts-studio/src/engine/toon/sets/index.ts`:
@@ -14,6 +17,7 @@ export const SETS: Record<string, () => SetHandle> = {
   void: buildVoid,
   scan: () => buildScan(1),
   scan2: () => buildScan(2),
+  stillroom: buildStillRoom,
   habitat: buildHabitat,
   mars_surface: buildMarsSurface,
   greenhouse: buildGreenhouse,
@@ -27,6 +31,7 @@ export const SETS: Record<string, () => SetHandle> = {
 | `void` | dark painted stage with six floating colour orbs | `void` |
 | `scan` | dark lab, one portrait brain-scan monitor | `void` |
 | `scan2` | the same lab with two subjects | `void` |
+| `stillroom` | dark study, one hard window shaft, suspended dust, desk, mug caught mid-fall, hanging droplets, stopped clock | `still` |
 | `habitat` | Mars habitat: deck, O2 dial, dead scrubber, suit bay, cryo pod, table, hatch, comms screen | `habitat` |
 | `mars_surface` | butterscotch sky, rust dust, rover, backup dome, comms dish, Earth | `mars` |
 | `greenhouse` | glass dome, two algae bioreactors, hatch, grow beds, O2 screen | `greenhouse` |
@@ -34,6 +39,20 @@ export const SETS: Record<string, () => SetHandle> = {
 
 Keep a Short to **four sets or fewer**. Each set is a full painted world; five or more sets at 1080 x 1920 can
 push the GPU into a context loss and make the render slower, not richer.
+
+## `stillroom` phases
+
+`stillroom` is the benchmark set for a frozen second. Its `phase` changes the picture without a new model:
+
+| Phase | Picture | Use |
+|---|---|---|
+| `0` | the room as it was: warm shaft, dust, mug mid-fall, stopped clock | hook, normal world, poster callback |
+| `1` | the light dies: the shaft goes out, one spark remains | the black-screen turn, "nothing reaches your eyes" |
+| `2` | the photon streak: one bright trail crosses the dark | light frozen, photon proof, the mechanism |
+| `3` | the single spark: almost dark, one point of light | the smallest unit, a quiet payoff, loop |
+
+A phase change is a new look even from the same camera, but it is not a new set. Use the phases to build a
+sequence (room -> dark -> streak -> spark) rather than switching randomly.
 
 ## A set is a function
 

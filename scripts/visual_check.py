@@ -11,14 +11,14 @@ Rules (snap / twist / choice / choice-long):
   static looks, unique (set, phase, actor-or-insert, card)      3 / 5 / 5 / 6
   non-character inserts (actor-free shots)                   >= 30% for every preset
   max share in one (set, phase, actor-or-insert) bucket      <= 55%
-  card appearances                                            1 / 2 / 2 / 3  (info until V2)
+  card appearances                                            1 / 2 / 2 / 3
   staging devices (sets + phases + inserts + cards + FX)       4 / 5 / 5 / 6
   actor shots with a body action                            1 shot / 15% / 15% / 15%
   caption number + unit stays on one card                      required
 
-The card rule is informational in V1 because the card overlay and the `cards` block land in V2; it becomes
-hard when ExplainerCard ships. Do not gate front-on or framing types: the engine faces every actor at the
-camera, so both episodes measure 100% front-on and the rule has no signal.
+The card rule is hard from V2: `ExplainerCard`, `ChoiceCard` and `VoteCard` ship, and `check_episode.py`
+validates the `cards` block before the voice stage. Do not gate front-on or framing types: the engine faces every
+actor at the camera, so both episodes measure 100% front-on and the rule has no signal.
 """
 import argparse
 import collections
@@ -37,7 +37,7 @@ TARGETS = {
     'choice': {'looks': 5, 'inserts': 0.30, 'bucket': 0.55, 'cards': 2, 'devices': 5, 'body': 0.15},
     'choice-long': {'looks': 6, 'inserts': 0.30, 'bucket': 0.55, 'cards': 3, 'devices': 6, 'body': 0.15},
 }
-CARDS_HARD = False  # V2: flip to True when the ExplainerCard lands
+CARDS_HARD = True  # cards ship in V2; the rule is hard from here on
 
 NUMBER_WORDS = {
     'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven',
@@ -131,9 +131,18 @@ def analyse(slug, preset=None):
         raise SystemExit(f'{slug}: unknown preset {preset!r}')
 
     cards_by_shot = collections.Counter()
-    for seg in timeline.get('segments') or []:
-        if isinstance(seg, dict) and seg.get('card'):
+    segs = [s for s in timeline.get('segments') or [] if isinstance(s, dict)]
+    for seg in segs:
+        if seg.get('card'):
             cards_by_shot[seg.get('shot')] += 1
+    for card in timeline.get('cards') or []:
+        if not isinstance(card, dict):
+            continue
+        a = card.get('a')
+        for seg in segs:
+            if seg.get('a') is not None and seg.get('b') is not None and seg['a'] <= a < seg['b']:
+                cards_by_shot[seg.get('shot')] += 1
+                break
     for card in (ep.get('visual') or {}).get('cards') or []:
         if isinstance(card, dict) and card.get('shot'):
             cards_by_shot[card['shot']] += 1

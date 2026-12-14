@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { FrameProvider } from "../../engine/frame";
 import { Captions } from "../../engine/captions";
+import { CardLayer, voteActive } from "../../engine/cards";
 import { ToonShort, ToonStage } from "../../engine/toon";
 import type { SceneSpec, Segment, ShotSpec } from "../../engine/toon";
 import timeline from "./timeline.json";
@@ -57,7 +58,15 @@ const Main: React.FC = () => {
     <FrameProvider format="shorts">
       <AbsoluteFill style={{ background: "#0d0d12" }}>
         <ToonShort scene={SCENE} />
-        {timeline.captions?.length ? <Captions f={f} chunks={timeline.captions} style={timeline.captionStyle as never} /> : null}
+        <CardLayer
+          f={f}
+          cards={(timeline as any).cards}
+          segments={(timeline as any).segments}
+          vote={(timeline as any).vote}
+        />
+        {timeline.captions?.length && !voteActive((timeline as any).vote, f) ? (
+          <Captions f={f} chunks={timeline.captions} style={timeline.captionStyle as never} />
+        ) : null}
         <AudioTrack />
       </AbsoluteFill>
     </FrameProvider>

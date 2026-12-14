@@ -97,6 +97,8 @@ if isinstance(v, dict):
         'question': str(v.get('question') or '').strip(),
         'options': [dict(o) for o in (v.get('options') or []) if isinstance(o, dict)],
     }
+    if v.get('chosen') is not None:
+        vote['chosen'] = str(v['chosen']).upper()
 
 # ---------------------------------------------------------------- segments and shot clocks
 segments, last_clock = [], {}
@@ -310,6 +312,29 @@ if words and cap_cfg.get('on', SHORTS):
         b = min(nxt, round(c['e'] * FPS) + round(0.3 * FPS), end)
         captions.append({'a': a, 'b': max(a + 2, b), 'text': c['text']})
 
+# ---------------------------------------------------------------- explainer cards
+CARD_KINDS = {'number', 'versus', 'ruler', 'timeline'}
+cards = []
+for i, e in enumerate(ep.get('cards') or []):
+    kind = str(e.get('kind') or '')
+    if kind not in CARD_KINDS:
+        raise SystemExit(f'Card {i + 1}: kind {kind!r} is not one of {", ".join(sorted(CARD_KINDS))}')
+    if 'at' not in e:
+        raise SystemExit(f'Card {i + 1} ({kind}): needs an "at" cue')
+    a = resolve(e['at'], words, FPS, segments, ids)
+    try:
+        dur = float(e.get('dur', 2.6))
+    except (TypeError, ValueError):
+        raise SystemExit(f'Card {i + 1} ({kind}): dur must be seconds')
+    b = min(end, a + max(2, round(dur * FPS)))
+    if b <= a:
+        raise SystemExit(f'Card {i + 1} ({kind}): starts at the last frame; move it earlier')
+    item = {'a': a, 'b': b, 'kind': kind}
+    for k in ('title', 'value', 'unit', 'left', 'right', 'ticks', 'valueAt', 'note'):
+        if e.get(k) is not None:
+            item[k] = e[k]
+    cards.append(item)
+
 # ---------------------------------------------------------------- fx, audio
 fx = []
 for e in ep.get('fx', []):
@@ -339,6 +364,8 @@ if captions:
     style = {k: cap_cfg[k] for k in ('size', 'y', 'accent', 'accentColor', 'uppercase') if k in cap_cfg}
     if style:
         tl['captionStyle'] = style
+if cards:
+    tl['cards'] = cards
 save_json(ep_dir(slug) / 'timeline.json', tl)
 
 # ---------------------------------------------------------------- the pace report and the shot list

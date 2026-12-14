@@ -9,7 +9,7 @@ src/episodes/<slug>/
   words.json      voice.py writes: word timings after pause tightening
   timeline.json   plan.py writes: segments, captions, audio paths and levels
   shots.json      you write: set, light, duration, camera keys, actors, fx, dof, phase
-  index.tsx       glue: timeline + shots -> SceneSpec -> ToonShort + Captions + Audio
+  index.tsx       glue: timeline + shots -> SceneSpec -> ToonShort + CardLayer + Captions + Audio
 ```
 
 ## Clocks: read this twice
@@ -58,6 +58,10 @@ jumps" bugs are a seconds/frames mix-up.
     "size": 104,
     "y": 0.7
   },
+  "cards": [
+    { "at": "S5", "dur": 2.6, "kind": "number", "title": "THE MOON DRIFTS",
+      "value": "3.8", "unit": "cm", "note": "every year, farther from Earth" }
+  ],
   "script": [
     { "beat": "1 HOOK", "text": "What if your Mars habitat just lost oxygen?" }
   ],
@@ -78,6 +82,7 @@ jumps" bugs are a seconds/frames mix-up.
   "vote": {                          // choice-long only: the final 4-up card
     "at": "right",                   // cue for the card's first frame
     "question": "WAS I RIGHT?",
+    "chosen": "C",                   // optional: highlight the option the protagonist picked
     "options": [
       { "letter": "A", "label": "ROVER", "detail": "8 km dash · motors eat the cell" },
       { "letter": "B", "label": "GREENHOUSE", "detail": "seal the dome · 90 min to ramp" },
@@ -100,15 +105,19 @@ jumps" bugs are a seconds/frames mix-up.
 - `from` is optional and is **frames** on the shot's clock. Use it to enter a shot mid-move, or for a reverse
   loop.
 - `reverse: true` plays from `from` to `to` (default 0). A loop often uses `"from": 115, "reverse": true`.
-- `card` is A-D. `plan.py` copies it to the segment so the episode overlay can draw the choice card.
+- `card` is A-D. `plan.py` copies it to the segment and `ChoiceCard` draws a small A-D badge top-right.
+- `cards` is the explainer-card list. `plan.py` resolves each `at` cue to absolute `a`/`b` frames in
+  `timeline.cards`. Kinds: `number`, `versus`, `ruler`, `timeline`. Cards are DOM/SVG, no 3D and no per-frame
+  WebGL. Put a card on an insert, never over a face; the panel occupies the top third and the caption band at
+  `y: 0.7` must stay clear. One idea per card; `title` is a short label, `value`/`unit` are the number, `note`
+  is one line. `ruler`/`timeline` need 2-6 `ticks` with `at` in 0-1.
 - `fx` cues use the same `at` grammar as the edit. The resolved frame is `f` in `timeline.fx`.
 - `vote` is required for `choice-long` and ignored by the shorter presets. `at` uses the edit cue grammar; the
-  card runs from that frame to `total`.
+  card runs from that frame to `total`. `chosen` is optional and highlights A-D.
 - `question` is the spoken question and is repeated on the card. Exactly four options A-D; `label` is 1-2 words
   and `detail` is 3-7 words. The four labels must match the A-D cards used earlier in the film.
-- `plan.py` resolves `vote` into `timeline.vote` with `a`/`b` frames. The card hides the caption band while it is
-  up because the card carries the question and options. `VoteCard` highlights the letter the protagonist chose (C in the
-  Mars cut).
+- `plan.py` resolves `vote` into `timeline.vote` with `a`/`b` frames. `VoteCard` draws the full-screen 4-up card
+  and the episode hides `Captions` while it is up because the card carries the question and options.
 
 ## `shots.json`
 
@@ -144,10 +153,10 @@ jumps" bugs are a seconds/frames mix-up.
 }
 ```
 
-- `set` must be in the set registry (`studio`, `void`, `scan`, `scan2`, `habitat`, `mars_surface`,
+- `set` must be in the set registry (`studio`, `void`, `scan`, `scan2`, `stillroom`, `habitat`, `mars_surface`,
   `greenhouse`, `schematic`).
-- `light` must be one of the active presets: `studio`, `void`, `habitat`, `mars`, `greenhouse` or `schematic`
-  (`day` and `golden` still exist in the type for legacy scenes).
+- `light` must be one of the active presets: `studio`, `still`, `void`, `habitat`, `mars`, `greenhouse` or
+  `schematic` (`day` and `golden` still exist in the type for legacy scenes).
 - `dur` is seconds and should equal the last camera key's `t`.
 - `cam` is ordered by `t`. Use at least two keys for a move; one key is a locked-off shot.
 - `fov` 30-50. `roll` is radians, small values only.
@@ -181,6 +190,9 @@ jumps" bugs are a seconds/frames mix-up.
     { "a": 0, "b": 18, "text": "What if" }
   ],
   "captionStyle": { "size": 104, "y": 0.7, "accent": ["two"] },
+  "cards": [
+    { "a": 335, "b": 413, "kind": "number", "title": "THE MOON DRIFTS", "value": "3.8", "unit": "cm" }
+  ],
   "vote": {
     "a": 2433,
     "b": 2662,
@@ -206,6 +218,7 @@ jumps" bugs are a seconds/frames mix-up.
 - `segments` are contiguous from 0 to `total`. `a`/`b` are absolute frames; `t0`/`t1` are shot-local frames.
 - A reverse segment has `t1 < t0`. The shot's `dur` must be long enough for `t0`.
 - `captions` are absolute frames. `a` is the first word; `b` is clamped to the next chunk and the end.
+- `cards` are absolute frames. `a`/`b` are resolved from `episode.cards`; `b` is clamped to the film end.
 - `vote` is present only for `choice-long`. `a`/`b` are absolute frames and `b` is normally `total`.
 - `audio` paths are relative to `public/`. `voiceVol`, `sfxVol` and `musicVol` are set by `sfx.py`.
 - `shots` is the storyboard list, in first-appearance order.
@@ -242,20 +255,25 @@ Then:
 ```tsx
 <FrameProvider format="shorts">
   <ToonShort scene={SCENE} />
-  <Captions f={f} chunks={timeline.captions} style={timeline.captionStyle as never} />
-  <ChoiceCard f={f} />   {/* only for choice episodes */}
-  <VoteCard f={f} />     {/* only for choice-long; reads timeline.vote */}
+  <CardLayer
+    f={f}
+    cards={(timeline as any).cards}
+    segments={(timeline as any).segments}
+    vote={(timeline as any).vote}
+  />
+  {timeline.captions?.length && !voteActive((timeline as any).vote, f) ? (
+    <Captions f={f} chunks={timeline.captions} style={timeline.captionStyle as never} />
+  ) : null}
   <AudioTrack />
 </FrameProvider>
 ```
 
 - `TOTAL = timeline.total` is exported for the composition.
 - `Board` renders one shot per board frame at the first camera key.
-- `ChoiceCard` finds `timeline.segments[].card` for the current absolute frame and draws A-D. It returns null
-  when no card is active.
-- `VoteCard` finds `timeline.vote` and draws the full-screen 4-up card from `a` to `b`. It returns null when the
-  block is absent. Hide `Captions` while the card is up (`f >= vote.a && f < vote.b`); the card carries the
-  spoken question and options, and covering it with captions reads as a double print.
+- `CardLayer` draws the live overlay: the vote card wins, then an explainer card, then an A-D choice badge. It
+  returns null when none is live.
+- `voteActive` hides the captions while the full-screen vote card holds; the card carries the question and
+  options, and covering it with captions reads as a double print.
 - Do not import `three`, `useThree`, a set builder or a cast draw function into an episode.
 
 ## `words.json`
@@ -287,13 +305,16 @@ A word cut lands `lead` frames before the word. If the word is the first in the 
 | character T-poses or freezes | actor `keys` times are after `dur`, or the first key is not at 0 |
 | black or white frames | render context lost; re-render the chunk, check `qa_frames.py` |
 | captions missing | `captions.on` false, or `plan.py` wrote none because `words.json` is empty |
-| choice card never appears | `card` missing from the edit entry, or the overlay compares shot-local frames to absolute |
+| choice card never appears | `card` missing from the edit entry, or `CardLayer` is not in `index.tsx` |
 | vote card never appears | no `vote` block, or its `at` cue does not resolve; run `plan.py` and check `timeline.vote` |
-| vote card covers the face | H1 camera is too low; raise the actor/camera so the face sits above 780 px |
-| captions print under the vote card | `Captions` is not hidden during the vote; render it only when `f < vote.a \|\| f >= vote.b` |
+| explainer card never appears | `cards` at cue does not resolve, or the card window falls outside the film |
+| vote card covers the face | the cut before the vote card has the face too low; the vote card itself is full-screen |
+| captions print under the vote card | `Captions` is not hidden during the vote; use `voteActive` |
 | `unknown set` | set name typo or not registered in `sets/index.ts` |
 | `unknown cast` falls back to Mara | cast key typo; add it to `CAST` or fix the shot |
 | `id` not found by master.py | `episode.json.id` does not match `src/episodes/index.ts` |
 
 Run `python ../scripts/check_episode.py <slug> --require-timeline` before every render. It checks the whole
-contract and prints the exact field that is wrong.
+contract and prints the exact field that is wrong. Then run `python ../scripts/visual_check.py <slug>` for the
+look/insert/card/body-action rules, and `look_variety.py` on the finished master. `references/shot-kit.md` is the
+authoring menu for all of it.

@@ -85,8 +85,9 @@ the edit, not the renderer, if a gate fails.
 ### 4. Visual data
 
 Write `src/episodes/<slug>/shots.json` for every shot id in the episode. Each shot has a set, light, duration,
-camera keys, actors, optional FX, optional DOF and optional set `phase`. Read `references/data-contract.md`
-before the first shot and `references/sets.md` before inventing a set.
+camera keys, actors, optional FX, optional DOF and optional set `phase`. Read `references/shot-kit.md` for the
+set/phase/prop/FX/acting/camera/card menu, `references/data-contract.md` before the first shot and
+`references/sets.md` before inventing a set.
 
 ### 5. Storyboard
 
@@ -313,10 +314,10 @@ Exit codes: 0 uploaded/healthy/not due, 1 kit or upload failure, 4 needs_reauth,
 ```
 episode.json   you write: script, science, cast, shot stubs, edit, fx, sound, vote, short metadata
 words.json     voice.py: word timings after pause tightening
-timeline.json  plan.py: segments (frames), captions, vote window, audio paths and levels
+timeline.json  plan.py: segments (frames), captions, cards, vote window, audio paths and levels
 attribution.json sfx.py: Freesound CC-BY credit lines for the publish description (written even when empty)
 shots.json     you write: set, light, dur (seconds), camera keys (seconds), actors, fx, dof, phase
-index.tsx      glue: timeline + shots -> SceneSpec -> ToonShort + Captions + ChoiceCard/VoteCard + Audio
+index.tsx      glue: timeline + shots -> SceneSpec -> ToonShort + CardLayer + Captions + Audio
 ```
 
 **The clock rule that causes most bugs:** `timeline.json` segment clocks (`a`, `b`, `t0`, `t1`) and edit
@@ -333,7 +334,7 @@ index.tsx      glue: timeline + shots -> SceneSpec -> ToonShort + Captions + Cho
   `choice-long` may hold the final vote card 7-8 s; that hold is the loop, not a pacing failure.
 - **Look:** painted 3D set, 2D Mara lit by the set, thin ink outlines, soft DOF, warm key and cool shade,
   practical lights in frame, a foreground shape for depth. On a `choice-long`, keep the face above the vote card
-  (top 780 px on a 1080x1920 frame).
+  on the cut before it (top 780 px on a 1080x1920 frame); the vote card itself is full-screen.
 - **Captions:** one to three words, white bold with a dark outline, lower-middle at `y` 0.68-0.70, accent the
   number or payoff word. Never cover a face or a readout. The vote card hides the caption band for its hold and
   carries the spoken question and options itself.
@@ -349,6 +350,7 @@ index.tsx      glue: timeline + shots -> SceneSpec -> ToonShort + Captions + Cho
 | `references/visual-style.md` | painted 3D toon look, camera, vertical composition, captions, lighting, DOF |
 | `references/character.md` | Mara character lock, cast table, wardrobe, helmets, props, acting keys |
 | `references/data-contract.md` | exact JSON shapes, clocks, edit cues, phases, common data errors |
+| `references/shot-kit.md` | set/phase menu, props, FX, modes, acting keys, camera moves, cards, insert recipes |
 | `references/sets.md` | set registry, existing sets, adding a set, props, geometry rules, Mars sets |
 | `references/sound.md` | Freesound and AudioCraft sources, SFX/music spec, levels, mixing, mastering |
 | `references/render-qa-publish.md` | chunked render, concat, QA gates, master, verify, publish, review, troubleshooting |
@@ -375,7 +377,7 @@ index.tsx      glue: timeline + shots -> SceneSpec -> ToonShort + Captions + Cho
 - Captions are part of the picture, not an option. `captions.on` must be true for every Short.
 - `choice-long` is Mara POV: her decision is the story, the cost is shown, and the vote judges it. Do not write
   her out of the choice or hand the decision to the ensemble.
-- The vote card is part of the film: face above it, caption band hidden, the chosen letter highlighted, and the
+- The vote card is part of the film: full-screen, caption band hidden, the chosen letter highlighted, and the
   spoken question repeated on the card.
 - Keep the old work: `legacy/` is an archive, not a trash can.
 - One episode per session. Finish the render and the gates before starting the next story.

@@ -364,6 +364,69 @@ for sid in ep_ids:
     if sid not in edit_ids:
         warn(f'shot {sid} is in episode.shots but never used in edit')
 
+# ---------------------------------------------------------------- explainer cards
+CARD_KINDS = {'number', 'versus', 'ruler', 'timeline'}
+cards_cfg = ep.get('cards')
+if cards_cfg is not None and not isinstance(cards_cfg, list):
+    err('cards must be a list of card objects')
+if isinstance(cards_cfg, list):
+    if len(cards_cfg) > 6:
+        warn(f'{len(cards_cfg)} explainer cards: more than six starts to feel like a slide deck')
+    for i, c in enumerate(cards_cfg):
+        if not isinstance(c, dict):
+            err(f'card {i + 1} is not an object')
+            continue
+        kind = str(c.get('kind') or '')
+        if kind not in CARD_KINDS:
+            err(f'card {i + 1}: kind {kind!r} is not one of {", ".join(sorted(CARD_KINDS))}')
+        at = str(c.get('at', '')).strip()
+        if not at:
+            err(f'card {i + 1} ({kind}): needs an at cue')
+        elif at.startswith('f:'):
+            try:
+                if float(at[2:]) < 0:
+                    err(f'card {i + 1}: frame cue {at!r} is negative')
+            except ValueError:
+                err(f'card {i + 1}: bad frame cue {at!r}')
+        elif at.startswith('s:'):
+            try:
+                if float(at[2:]) < 0:
+                    err(f'card {i + 1}: seconds cue {at!r} is negative')
+            except ValueError:
+                err(f'card {i + 1}: bad seconds cue {at!r}')
+        elif at.startswith('+'):
+            try:
+                int(at[1:])
+            except ValueError:
+                err(f'card {i + 1}: bad offset cue {at!r}')
+        elif not CUE.match(at):
+            err(f'card {i + 1}: bad cue {at!r}; use a word, S3, s:12.4, f:300 or +45')
+        dur = c.get('dur')
+        if dur is not None:
+            try:
+                if not 1 <= float(dur) <= 20:
+                    err(f'card {i + 1}: dur {dur!r} is outside 1-20 s')
+            except (TypeError, ValueError):
+                err(f'card {i + 1}: dur {dur!r} must be seconds')
+        for k in ('title', 'note'):
+            if c.get(k) is not None and not isinstance(c[k], str):
+                err(f'card {i + 1}: {k} must be a string')
+        if c.get('ticks') is not None:
+            if not isinstance(c['ticks'], list) or not 2 <= len(c['ticks']) <= 6:
+                err(f'card {i + 1}: ticks must be a list of 2-6 tick objects')
+            else:
+                for t in c['ticks']:
+                    if not isinstance(t, dict) or not isinstance(t.get('label'), str):
+                        err(f'card {i + 1}: every tick needs a label')
+                    else:
+                        try:
+                            if not 0 <= float(t.get('at')) <= 1:
+                                err(f'card {i + 1}: tick {t["label"]!r} at must be 0-1')
+                        except (TypeError, ValueError):
+                            err(f'card {i + 1}: tick {t["label"]!r} at must be 0-1')
+        if kind in ('ruler', 'timeline') and not c.get('ticks'):
+            warn(f'card {i + 1} ({kind}): no ticks, so the axis has no labels')
+
 # ---------------------------------------------------------------- the visual file
 visual = load('shots.json')
 if not visual:
@@ -714,6 +777,8 @@ else:
         else:
             if not str(v.get('question') or '').strip():
                 err('vote.question is empty')
+            if v.get('chosen') is not None and str(v.get('chosen')).upper() not in ('A', 'B', 'C', 'D'):
+                err(f'vote.chosen {v.get("chosen")!r}: use A-D')
             opts = v.get('options') or []
             vletters = [o.get('letter') for o in opts if isinstance(o, dict)]
             if vletters != ['A', 'B', 'C', 'D']:
