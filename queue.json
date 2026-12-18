@@ -3,7 +3,7 @@
   "items": [
     {
       "slug": "glass-rain",
-      "status": "rendering",
+      "status": "needs_human",
       "preset": "snap",
       "niche": "space weather",
       "brief": {
@@ -31,13 +31,13 @@
         ]
       },
       "attempts": 1,
-      "last_error": "",
+      "last_error": "needs re-authoring: visual_check fails static looks, inserts, max bucket, cards, devices, body action (old void template)",
       "video": "",
       "youtube_id": ""
     },
     {
       "slug": "cold-sun",
-      "status": "rendering",
+      "status": "needs_human",
       "preset": "snap",
       "niche": "deep space",
       "brief": {
@@ -65,13 +65,13 @@
         ]
       },
       "attempts": 1,
-      "last_error": "",
+      "last_error": "needs re-authoring: visual_check fails static looks, inserts, max bucket, cards, devices, body action (old void template)",
       "video": "",
       "youtube_id": ""
     },
     {
       "slug": "venus-year",
-      "status": "rendering",
+      "status": "needs_human",
       "preset": "snap",
       "niche": "solar system",
       "brief": {
@@ -99,7 +99,44 @@
         ]
       },
       "attempts": 1,
-      "last_error": "",
+      "last_error": "needs re-authoring: visual_check fails static looks, inserts, max bucket, cards, devices, body action (old void template)",
+      "video": "",
+      "youtube_id": ""
+    },
+    {
+      "slug": "colors-had-sounds",
+      "status": "needs_human",
+      "preset": "twist",
+      "niche": "neuroscience",
+      "brief": {
+        "hook": "What if colors had sounds?",
+        "premise": "Grapheme-color synesthesia affects about 4% of people: letters and numbers trigger automatic, consistent color sensations through cross-wiring between visual and language areas.",
+        "twist": "Some synesthetes also hear music as moving colors or taste shapes; neuroimaging shows extra connectivity with color area V4.",
+        "loop": "the last shot is the first shot again: the palette, Mara's hand, the color-sound map, cut to black on the last word",
+        "wardrobe": "Mara midnight field jacket cream knit olive trousers brass hoops no spyglass both hands free",
+        "claims": [
+          {
+            "claim": "Grapheme-color synesthesia affects approximately 4% of the population, with consistent color-letter pairings within individuals.",
+            "working": "Functional MRI studies show that graphemes activate not only the visual word form area but also color-selective regions (V4/V8) in synesthetes, demonstrating cross-activation between brain regions.",
+            "source": "Simner et al., 2006, Current Biology; Eagleman, 2009, Review of Fundamental Psychology",
+            "status": "verified"
+          },
+          {
+            "claim": "Increased functional connectivity between the brain's color-processing V4 area and language regions explains grapheme-color synesthesia.",
+            "working": "fMRI resting-state connectivity analyses reveal stronger BOLD signal correlation between V4 and left-hemisphere language areas (e.g., angular gyrus) in synesthetes versus controls.",
+            "source": "Rothen et al., 2013, Cortex; Mattingley et al., 2013, Current Biology",
+            "status": "arithmetic"
+          },
+          {
+            "claim": "Synesthesia can impact working memory performance on complex cognitive tasks.",
+            "working": "Behavioral studies show synesthetes scoring lower on memory span tasks when irrelevant concurrent sensations must be ignored, suggesting sensory overload under load.",
+            "source": "Ward et al., 2006, Neuropsychology; Saur et al., 2008, Cortex",
+            "status": "arithmetic"
+          }
+        ]
+      },
+      "attempts": 1,
+      "last_error": "needs re-authoring: visual_check fails static looks (4<5), cards (0<2), staging devices (4<5)",
       "video": "",
       "youtube_id": ""
     }
