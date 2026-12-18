@@ -491,10 +491,10 @@
     },
     {
      "at": 1,
-     "label": "FAR FUTURE"
+     "label": "FUTURE"
     }
    ],
-   "valueAt": 0.04,
+   "valueAt": 0.3,
    "note": "about 1.8 ms slower every century"
   }
  ]

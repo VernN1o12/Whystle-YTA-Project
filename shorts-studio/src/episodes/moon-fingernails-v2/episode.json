@@ -23,7 +23,7 @@
     { "at": "S3", "dur": 2.6, "kind": "number", "title": "THE MOON DRIFTS", "value": "3.8", "unit": "cm", "note": "farther from Earth every year" },
     { "at": "S5", "dur": 1.6, "kind": "ruler", "title": "ONE YEAR OF DRIFT", "value": "3.8 cm", "ticks": [{ "at": 0, "label": "0" }, { "at": 0.5, "label": "2 cm" }, { "at": 1, "label": "4 cm" }], "valueAt": 0.95, "note": "fingernails: about 3.5 cm a year" },
     { "at": "S7", "dur": 1.8, "kind": "versus", "title": "WHO STEALS THE SPIN?", "left": { "label": "MOON'S ORBIT", "value": "HIGHER" }, "right": { "label": "EARTH'S SPIN", "value": "SLOWER" }, "note": "the bulge pulls the Moon forward" },
-    { "at": "S10", "dur": 2.3, "kind": "timeline", "title": "OUR DAY IS GETTING LONGER", "value": "+1.8 ms / century", "ticks": [{ "at": 0, "label": "NOW" }, { "at": 0.5, "label": "+1 CENTURY" }, { "at": 1, "label": "FAR FUTURE" }], "valueAt": 0.04, "note": "about 1.8 ms slower every century" }
+    { "at": "S10", "dur": 2.3, "kind": "timeline", "title": "OUR DAY IS GETTING LONGER", "value": "+1.8 ms / century", "ticks": [{ "at": 0, "label": "NOW" }, { "at": 0.5, "label": "+1 CENTURY" }, { "at": 1, "label": "FUTURE" }], "valueAt": 0.3, "note": "about 1.8 ms slower every century" }
   ],
   "script": [
     { "beat": "1 HOOK: the promise", "text": "The Moon is leaving you at about" },

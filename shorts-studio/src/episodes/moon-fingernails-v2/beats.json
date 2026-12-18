@@ -102,9 +102,9 @@
     {
       "beat": "12 LOOP: farther away",
       "caption": "the Moon is a little farther away.",
-      "see": "Mara strolls across the warm studio floor toward the desk, then turns to the lens",
+      "see": "Mara strolls left across the warm studio floor toward the desk",
       "set": "studio", "framing": "medium", "shots": ["S12"], "phase": 0,
-      "action": "Mara walks left to right across the studio; the last words cut back to S1",
+      "action": "Mara walks left across the studio; the last words cut back to S1",
       "device": "studio phase 0 stroll body-action shot, then loop back to S1",
       "proof": "Body-action shot; the film cuts to S1 for the final words, so the opening image returns."
     }

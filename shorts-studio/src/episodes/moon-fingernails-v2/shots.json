@@ -45,8 +45,8 @@
     "S4": {
       "set": "studio", "light": "studio", "dur": 1.8, "phase": 2,
       "cam": [
-        { "t": 0, "pos": [1.35, 1.48, 1.15], "look": [1.95, 1.15, -2.15], "fov": 36, "ease": "out" },
-        { "t": 1.8, "pos": [1.38, 1.47, 1.05], "look": [1.96, 1.16, -2.15], "fov": 35, "ease": "out" }
+        { "t": 0, "pos": [1.2, 1.55, 2.0], "look": [1.2, 1.15, -1.0], "fov": 35, "ease": "out" },
+        { "t": 1.8, "pos": [1.2, 1.53, 1.75], "look": [1.2, 1.16, -1.0], "fov": 34, "ease": "out" }
       ],
       "actors": [
         { "name": "mara", "cast": "mara", "x": 1.2, "y": 0, "z": -1.0, "mode": "stand", "expr": "neutral", "facing": 0, "prop": "paper",
@@ -88,8 +88,8 @@
     "S8": {
       "set": "studio", "light": "studio", "dur": 1.433, "phase": 0,
       "cam": [
-        { "t": 0, "pos": [1.2, 1.58, 0.15], "look": [1.2, 1.46, -1.0], "fov": 30, "ease": "out" },
-        { "t": 1.433, "pos": [1.2, 1.56, -0.03], "look": [1.2, 1.47, -1.0], "fov": 30, "ease": "out" }
+        { "t": 0, "pos": [1.15, 1.5, 0.72], "look": [1.2, 1.38, -1.0], "fov": 33, "ease": "out" },
+        { "t": 1.433, "pos": [1.15, 1.49, 0.58], "look": [1.2, 1.39, -1.0], "fov": 32, "ease": "out" }
       ],
       "actors": [
         { "name": "mara", "cast": "mara", "x": 1.2, "y": 0, "z": -1.0, "mode": "stand", "expr": "stern", "facing": 0, "prop": "paper",
@@ -135,11 +135,11 @@
         { "t": 1.4, "pos": [1.2, 1.34, 1.6], "look": [1.12, 1.12, -1.0], "fov": 35, "ease": "out" }
       ],
       "actors": [
-        { "name": "mara", "cast": "mara", "x": 0.55, "y": 0, "z": -1.0, "mode": "stroll", "expr": "grin", "facing": 1,
+        { "name": "mara", "cast": "mara", "x": 1.45, "y": 0, "z": -1.0, "mode": "stroll", "expr": "grin", "facing": -1,
           "keys": [
-            { "t": 0, "x": 0.55, "expr": "grin", "headTilt": 1, "look": 0.2 },
-            { "t": 0.7, "x": 1.0, "expr": "smile", "headTilt": 0, "look": 0 },
-            { "t": 1.4, "x": 1.45, "expr": "grin", "headTilt": -1, "look": 0 }
+            { "t": 0, "x": 1.45, "expr": "grin", "headTilt": 1, "look": 0.2 },
+            { "t": 0.5, "x": 1.45, "expr": "smile", "headTilt": 0, "look": 0.1 },
+            { "t": 1.4, "x": 0.72, "expr": "grin", "headTilt": -1, "look": 0 }
           ] }
       ],
       "dof": { "track": "mara", "cInf": 10 }
