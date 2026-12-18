@@ -147,10 +147,27 @@ def analyse(slug, preset=None):
         if isinstance(card, dict) and card.get('shot'):
             cards_by_shot[card['shot']] += 1
 
+    raw_shots = ep.get('shots') or []
+    if isinstance(raw_shots, dict):
+        # Some episodes key shots by id ({'S1': {...}}) instead of a list. Normalise both shapes so the
+        # gate reports rules rather than crashing on a KeyError.
+        entries = []
+        for sid, body in raw_shots.items():
+            if str(sid).startswith('_'):
+                continue
+            item = dict(body) if isinstance(body, dict) else {}
+            item.setdefault('id', sid)
+            entries.append(item)
+    else:
+        entries = []
+        for item in raw_shots:
+            if isinstance(item, dict):
+                entries.append(item)
+            elif isinstance(item, str):
+                entries.append({'id': item})
+
     recs = []
-    for entry in ep.get('shots') or []:
-        if not isinstance(entry, dict):
-            continue
+    for entry in entries:
         sid = str(entry.get('id') or '')
         body = bodies.get(sid) if isinstance(bodies.get(sid), dict) else {}
         actors = body.get('actors')
