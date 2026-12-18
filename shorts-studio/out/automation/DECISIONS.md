@@ -32,6 +32,22 @@ Format: date — options — choice — why — how to undo.
   `WhystleYouTubeReauth` was left untouched.
 - Undo: owner runs `upload_youtube.py --login`, then `--check` returns 0.
 
+## 2026-12-18 — V4 motion implementation
+- Options for speaker lip-flap: (a) precomputed voice-amplitude envelope passed to the stage,
+  (b) caption-interval-driven `speech` prop without new audio assets.
+- Choice: (b) caption-driven mouth flap, quantised to 5 levels at 12 fps; idle/blink sampled at 12 fps.
+- Why: captions already follow the voice word clock, needs no new analysis step or assets, and the
+  canvas cache still reuses poses (12 Hz sampling). An amplitude envelope can replace `speech` later.
+  Idle/entrance/camera/card motion are deterministic in the shot clock and $0.
+- Undo: `git revert bcbe956`.
+
+## 2026-12-18 — V4 camera fallback
+- Options: leave locked-off cameras untouched; add a small auto push-in + handheld drift.
+- Choice: `camAt` adds ≤7 mm handheld drift/≤0.16° roll to every camera and a 5.5 % push-in + −2° FOV
+  on shots with 0–1 keys or identical keys. Authored multi-key moves unchanged.
+- Why: avoids dead static frames without editing every shot; V5+ data can still author explicit moves.
+- Undo: `git revert bcbe956`.
+
 ## 2026-12-18 — queue cleanup vs re-authoring
 - Options: re-author all four failing episodes now; mark them `needs_human` and continue with V4/V5.
 - Choice: mark `needs_human` now, no renders; re-authoring happens through the V6 fresh-brief runs.

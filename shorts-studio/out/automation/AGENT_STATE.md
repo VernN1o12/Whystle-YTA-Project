@@ -4,22 +4,28 @@ Updated: 2026-12-18
 Branch: `automation-v1`
 
 ## Current task
-Task 4 — V4 motion polish (idle motion, entrances, purposeful camera, mouth; measure render time/stage).
+Task 4 (finish): measure per-stage timings for the V4 motion build; then Task 5 (V5): build
+`moon-fingernails-v2` as a NEW episode (keep v1), beats.json + new shots.json from the shot kit,
+run all gates and `look_variety.py`, render, master, verify; write `out/automation/v5.md` with
+before/after numbers.
 
 ## Last finished step
-- Task 3: `upload_youtube.py --check` -> `needs_reauth` (`invalid_grant`, exit 4). Hard stop for
-  uploads only. Wrote `out/automation/NEEDS_OWNER.md`, toast sent (`notify: log=ok toast=ok`).
-- Task 2: `queue.json` has glass-rain, cold-sun, venus-year, colors-had-sounds all `needs_human`,
-  `next_brief.py --peek` exit 3 (no ready briefs). Nothing rendered.
-- Task 1: visual_check shape fix committed `8753ed7`.
+Task 4 code committed `bcbe956`: idle breathing/entrances/talk mouth/camera drift/card drift.
+Docs updated (HANDOFF/DECISIONS/v4.md) in the next commit. Evidence binaries moved to
+`shorts-studio/out/v4-motion/` (ignored). Stray `out/--help` removed.
 
 ## Next step
-V4: read `shorts-studio/src/engine` actor/camera code and the V4 items in visual_fix_plan.md;
-implement idle motion, entrances, purposeful camera, voice-driven mouth; rerun all gates; measure
-render time per stage on stop-time; commit; write `out/automation/v4.md`.
+1. `python scripts/run_episode.py stop-time --from gates --to sound` to capture per-stage seconds in
+   `out/stop-time/status.json` (task 4 measurement); append the timing table to `v4.md`; commit.
+2. V5: copy v1 mp4/timeline/shots/episode/report/thumbnail into `out/moon-fingernails-v1/`.
+   Scaffold `moon-fingernails-v2` with `new_episode.py moon-fingernails-v2 MoonFingernailsV2 --title ... --register`;
+   seed episode.json with v1 script/science (fixed beats, cards, edit, sound copied from v1 clips),
+   write beats.json, run `check_beats.py moon-fingernails-v2`; run voice/plan; write shots.json
+   (stillroom/studio + one void look, 4 card kinds, inserts, callback loop); run gates; then
+   `run_episode.py moon-fingernails-v2 --from gates` (render/master/verify/look-variety/thumbnail/publish-kit).
 
 ## Half-done files
-None.
+None. `out/v4-motion/` holds ignored V4 evidence.
 
 ## Resume command
 ```
@@ -27,6 +33,5 @@ opencode run --auto "Read shorts-studio/out/automation/AUTONOMY.md and AGENT_STA
 ```
 
 ## Blocked: owner
-- Uploads: YouTube token expired/revoked (`invalid_grant`). Owner runs
-  `python scripts/upload_youtube.py --login`. See `NEEDS_OWNER.md`.
-- V5 owner checkpoint / `OWNER_APPROVED_V2` / nightly registration (3/week cap applies).
+- Uploads: `invalid_grant` (see `NEEDS_OWNER.md`). Owner runs `upload_youtube.py --login`.
+- `OWNER_APPROVED_V2` missing: nightly scheduler not registered; 3/week cap once it exists.
