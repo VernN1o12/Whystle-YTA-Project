@@ -358,12 +358,12 @@
  ],
  "fx": [],
  "audio": {
-  "voiceVol": 0.8,
-  "sfxVol": 0.2742,
-  "musicVol": 0.0705,
   "voice": "stop-time/voice.wav",
   "sfx": "stop-time/sfx.wav",
-  "music": "stop-time/music.wav"
+  "voiceVol": 0.8,
+  "sfxVol": 0.2742,
+  "music": "stop-time/music.wav",
+  "musicVol": 0.0705
  },
  "captions": [
   {
@@ -408,13 +408,8 @@
   },
   {
    "a": 163,
-   "b": 183,
-   "text": "three hundred"
-  },
-  {
-   "a": 183,
    "b": 219,
-   "text": "thousand kilometers"
+   "text": "300,000 km"
   },
   {
    "a": 219,
@@ -523,13 +518,13 @@
   },
   {
    "a": 599,
-   "b": 620,
-   "text": "free ten"
+   "b": 609,
+   "text": "free"
   },
   {
-   "a": 620,
+   "a": 609,
    "b": 644,
-   "text": "seconds"
+   "text": "ten seconds"
   },
   {
    "a": 644,
