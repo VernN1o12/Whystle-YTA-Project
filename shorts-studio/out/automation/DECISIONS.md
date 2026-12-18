@@ -17,6 +17,21 @@ Format: date — options — choice — why — how to undo.
   does not touch a protected gate.
 - Undo: `git revert <task-1 commit>`.
 
+## 2026-12-18 — colors-had-sounds not in queue
+- Options: skip it; add a `needs_human` item with a brief derived from its `episode.json`.
+- Choice: added queue item `colors-had-sounds` (`twist`, `needs_human`) with claims copied from
+  `episode.json.science`.
+- Why: task 2 names it explicitly, and `next_brief.py` requires every item to carry a brief and
+  preset. Status `needs_human` means it is never picked.
+- Undo: remove that item from `queue.json`.
+
+## 2026-12-18 — uploads needs_reauth
+- Options: stop all work; pause uploads only and continue.
+- Choice: pause uploads only, write `NEEDS_OWNER.md`, send a toast, continue tasks 4–9.
+- Why: the brief's hard stop is for login/OAuth; it explicitly says everything else continues.
+  `WhystleYouTubeReauth` was left untouched.
+- Undo: owner runs `upload_youtube.py --login`, then `--check` returns 0.
+
 ## 2026-12-18 — queue cleanup vs re-authoring
 - Options: re-author all four failing episodes now; mark them `needs_human` and continue with V4/V5.
 - Choice: mark `needs_human` now, no renders; re-authoring happens through the V6 fresh-brief runs.

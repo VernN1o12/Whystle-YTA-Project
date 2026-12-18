@@ -1,28 +1,32 @@
 # Agent state
 
 Updated: 2026-12-18
-Branch: `automation-v1` (created at `6dc439a`, same tree as `main`)
+Branch: `automation-v1`
 
 ## Current task
-Task 2 — queue cleanup.
+Task 4 — V4 motion polish (idle motion, entrances, purposeful camera, mouth; measure render time/stage).
 
 ## Last finished step
-Task 1 — fixed `visual_check.py` shape crash (dict-shaped `episode.json.shots`) and committed.
-`--calibrate` passes; the four queued episodes now report rule failures instead of a traceback.
+- Task 3: `upload_youtube.py --check` -> `needs_reauth` (`invalid_grant`, exit 4). Hard stop for
+  uploads only. Wrote `out/automation/NEEDS_OWNER.md`, toast sent (`notify: log=ok toast=ok`).
+- Task 2: `queue.json` has glass-rain, cold-sun, venus-year, colors-had-sounds all `needs_human`,
+  `next_brief.py --peek` exit 3 (no ready briefs). Nothing rendered.
+- Task 1: visual_check shape fix committed `8753ed7`.
 
 ## Next step
-Set `glass-rain`, `cold-sun`, `venus-year` (and `colors-had-sounds` if it is ever added) to
-`needs_human` in `queue.json`; do not render them. Then task 3 (`upload_youtube.py --check`).
+V4: read `shorts-studio/src/engine` actor/camera code and the V4 items in visual_fix_plan.md;
+implement idle motion, entrances, purposeful camera, voice-driven mouth; rerun all gates; measure
+render time per stage on stop-time; commit; write `out/automation/v4.md`.
 
 ## Half-done files
-None. Working tree clean after the task 1 commit.
+None.
 
 ## Resume command
 ```
 opencode run --auto "Read shorts-studio/out/automation/AUTONOMY.md and AGENT_STATE.md, then continue the work."
 ```
 
-## Blocked
-- V5 owner checkpoint and any v2 publish need `out/automation/OWNER_APPROVED_V2` (does not exist).
-- Nightly registration waits for V3/V4 to pass and the same owner approval.
-- Uploads may stop on `needs_reauth`; everything else continues.
+## Blocked: owner
+- Uploads: YouTube token expired/revoked (`invalid_grant`). Owner runs
+  `python scripts/upload_youtube.py --login`. See `NEEDS_OWNER.md`.
+- V5 owner checkpoint / `OWNER_APPROVED_V2` / nightly registration (3/week cap applies).
