@@ -9,33 +9,35 @@ V3 beat-sheet contract (`beats.json` then `shots.json`), using v1's script and 4
 Render, master, verify, run `look_variety.py`, write `out/automation/v5.md` with before/after.
 
 ## Last finished step
-Task 5 step 3 (author + gates): `bc8999e feat(episode): author moon-fingernails-v2 ...`
-- `src/episodes/moon-fingernails-v2/{episode.json,beats.json,shots.json,index.tsx}` plus generated
-  `timeline.json` and `words.json`; `src/episodes/index.ts` registers `MoonFingernailsV2`, `shotCount: 12`.
-- Voice cache reused ("Voice unchanged since the last call: reusing it"); plan: 13 segments, 12 shots,
-  26.3 s (790 frames), 37 caption chunks, 27 cuts/min, median 1.9 s, loops to S1.
-- Passed: `check_beats.py moon-fingernails-v2 --shots` (0 errors), `check_episode.py moon-fingernails-v2
-  --require-timeline` (0 errors, 2 warns: sfx/music not built yet), `visual_check.py moon-fingernails-v2`
-  (PASS: looks 10, inserts 58%, bucket 17%, cards 4, devices 12, body-action 1), `visual_check.py
-  --calibrate` (stop-time pass, v1 fail), `check_author_prompt.py` ok, `npx tsc --noEmit` exit 0.
-- Design: stillroom S1 medium (hook), S2 close, S7 blackout insert (versus card), S10 photon insert
-  (timeline card), S11 spark insert; studio S3 desk insert (number card), S4 medium, S5 desk insert
-  (ruler card), S6 tall-stack insert, S8 close, S12 stroll medium; void S9 phase 4 paper-column insert.
+Task 5 step 4a (sfx + stills + frame review):
+- `7648af1 chore(v5): build sfx stem and audio levels...` - sfx.py: 5 clips from library, 0 fetched;
+  voice -24.7 LUFS, effects -20.2, music -10.3; mix voice 0.8, sfx 0.268, music 0.0455.
+- `8e6795c fix(v5): reframe studio medium and close, fit timeline card, walk loop shot left`
+  - S4 now paper-moon S1 centered studio medium; S8 head-and-shoulders close; S10 timeline
+    card valueAt 0.3, tick "FUTURE"; S12 strolls left 1.45 -> 0.72 with facing -1.
+- Gates after edits: `check_beats.py --shots` 0 errors, `check_episode.py --require-timeline`
+  0 errors 0 warnings, `visual_check.py` PASS (looks 10, inserts 58%, bucket 17%, cards 4,
+  devices 12, body-action 1), `visual_check.py --calibrate` pass, `check_author_prompt.py` ok,
+  `npx tsc --noEmit` exit 0.
+- Stills run `--from gates --to stills` OK (stills 78 s + guides 73 s). Main-composition frames
+  checked in `out/moon-fingernails-v2/frames/`: f0020, f0075, f0165, f0250, f0395, f0432, f0480,
+  f0535, f0600, f0680, f0725, f0738, f0775 all read well (cards fit, captions clear, tags intact).
 
 ## Next step
-1. From `shorts-studio`: `python -X utf8 ../scripts/sfx.py moon-fingernails-v2` (cached clips,
-   v1 clips/events/music; check `out/moon-fingernails-v2/sfx.json` and timeline audio levels).
-2. Re-run `check_episode.py moon-fingernails-v2 --require-timeline` (expect 0 errors, 0 warns) and
-   `plan.py moon-fingernails-v2` only if audio keys need refresh; then the render:
-   `python -X utf8 ../scripts/run_episode.py moon-fingernails-v2 --from gates`.
-3. `python -X utf8 ../scripts/look_variety.py out/moon-fingernails-v2/moon-fingernails-v2-final.mp4
-   --slug moon-fingernails-v2`; write `out/automation/v5.md` with before/after numbers; confirm v1
-   files untouched; commit; update AGENT_STATE/HANDOFF/DECISIONS.
+1. From `shorts-studio` run the render end to end:
+   `python -X utf8 ../scripts/run_episode.py moon-fingernails-v2 --from gates`
+   (gates, voice, plan, stills, sound, render, master, verify, look-variety, thumbnail, publish-kit;
+   about 10-15 min, 790 frames).
+2. If any stage fails, read `out/moon-fingernails-v2/status.json` + `run.log`; fix episode data only
+   (never gate scripts). Otherwise write `out/automation/v5.md` with before/after numbers
+   (v1 snapshot in `out/moon-fingernails-v1/`: 26.8 s, -14.0 LUFS, -1.5 dBTP, 20.5 cuts/min,
+   790 frames, 37 chunks, 6 failing visual rules), verify v1 files untouched, commit, update
+   AGENT_STATE/HANDOFF/DECISIONS.
 
 ## Half-done files
-`out/moon-fingernails-v2/` (ignored): has `voice.wav`, `voice_meta`, `words.json`, `timeline.json`
-(copied by plan), `shotlist.md`; no sfx/render yet. `public/moon-fingernails-v2/voice_raw.wav` and
-`public/moon-fingernails-v2/voice.wav` exist from voice.py. v1 snapshot in `out/moon-fingernails-v1/`.
+`out/moon-fingernails-v2/` (ignored): has board/, frames/, storyboard.jpg, stills, shotlist, run.log,
+status.json; no final mp4 yet. `out/moon-fingernails-v1/` snapshot untouched. Next task after V5 is
+task 6 (nightly job + `scripts/resume_agent.py` + `opencode.json` deny rules).
 
 ## Resume command
 ```
