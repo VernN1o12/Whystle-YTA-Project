@@ -7,7 +7,7 @@ import { shotAt } from "./director";
 import { ToonStage } from "./stage";
 import type { SceneSpec } from "./types";
 
-export const ToonShort: React.FC<{ scene: SceneSpec; shot?: string }> = ({ scene, shot }) => {
+export const ToonShort: React.FC<{ scene: SceneSpec; shot?: string; speech?: { a: number; b: number }[] }> = ({ scene, shot, speech }) => {
   const frame = useCurrentFrame();
   const pick = useMemo(() => {
     if (shot) {
@@ -16,10 +16,16 @@ export const ToonShort: React.FC<{ scene: SceneSpec; shot?: string }> = ({ scene
     }
     return shotAt(scene, frame);
   }, [scene, shot, frame]);
+  // A speaker's mouth flaps while a caption chunk is live (captions come from the word clock, so this
+  // follows the voice without a per-episode audio analysis step). Stills (shot set) stay closed.
+  const talk = useMemo(
+    () => !shot && !!speech && speech.some((r) => r && typeof r.a === 'number' && frame >= r.a && frame < r.b),
+    [speech, frame, shot],
+  );
 
   return (
     <AbsoluteFill style={{ background: "#0d0d12" }}>
-      <ToonStage scene={scene} shot={pick.shot} t={pick.t} />
+      <ToonStage scene={scene} shot={pick.shot} t={pick.t} talk={talk} />
     </AbsoluteFill>
   );
 };

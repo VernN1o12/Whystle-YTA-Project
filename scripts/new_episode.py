@@ -175,7 +175,7 @@ const Main: React.FC = () => {{
   return (
     <FrameProvider format="shorts">
       <AbsoluteFill style={{{{ background: "#0d0d12" }}}}>
-        <ToonShort scene={{SCENE}} />
+        <ToonShort scene={{SCENE}} speech={{(timeline as any).captions}} />
         <CardLayer
           f={{f}}
           cards={{(timeline as any).cards}}

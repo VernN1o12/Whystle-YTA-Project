@@ -56,7 +56,7 @@ const Main: React.FC = () => {
   return (
     <FrameProvider format="shorts">
       <AbsoluteFill style={{ background: "#0d0d12" }}>
-        <ToonShort scene={SCENE} />
+        <ToonShort scene={SCENE} speech={(timeline as any).captions} />
         {timeline.captions?.length ? <Captions f={f} chunks={timeline.captions} style={timeline.captionStyle as never} /> : null}
         <AudioTrack />
       </AbsoluteFill>

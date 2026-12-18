@@ -160,7 +160,11 @@ export const ExplainerCard: React.FC<{ card: CardSpec; f: number }> = ({ card, f
   const enter = clamp((f - card.a) / 9);
   const leave = clamp((card.b - f) / 7);
   const opacity = Math.min(easeOut(enter), leave);
-  const dy = (1 - backOut(enter)) * 24 - (1 - leave) * 16 - 3 * clamp((f - card.a) / Math.max(1, card.b - card.a));
+  const prog = clamp((f - card.a) / Math.max(1, card.b - card.a));
+  const dy = (1 - backOut(enter)) * 24 - (1 - leave) * 16 - 3 * prog;
+  // slow Ken Burns drift on the panel once it has entered
+  const drift = 1 + 0.018 * prog;
+  const w = panelW * drift;
   return (
     <svg
       width={fr.width}
@@ -168,7 +172,7 @@ export const ExplainerCard: React.FC<{ card: CardSpec; f: number }> = ({ card, f
       viewBox={`0 0 ${fr.width} ${fr.height}`}
       style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
     >
-      <g transform={`translate(${(fr.width - panelW) / 2} ${top + dy}) scale(${panelW / 900})`} opacity={opacity}>
+      <g transform={`translate(${(fr.width - w) / 2} ${top + dy}) scale(${panelW / 900 * drift})`} opacity={opacity}>
         <rect width={900} height={panelH} rx={30} fill={INK} opacity={0.92} />
         <rect x={1.5} y={1.5} width={897} height={panelH - 3} rx={29} fill="none" stroke={CREAM} strokeWidth={3} opacity={0.3} />
         <Title title={card.title} />

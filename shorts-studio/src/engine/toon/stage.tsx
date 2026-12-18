@@ -50,12 +50,13 @@ const makeBloom = () => {
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1200, 2000, 2.0] : d < 6.5 ? [900, 1500, 1.5] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 
-const Inner: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number; sets: Map<string, SetHandle>; world: THREE.Group }> = ({
+const Inner: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number; sets: Map<string, SetHandle>; world: THREE.Group; talk?: boolean }> = ({
   scene,
   shot,
   t,
   sets,
   world,
+  talk,
 }) => {
   const { camera, scene: threeScene } = useThree();
   const cam = camera as THREE.PerspectiveCamera;
@@ -138,7 +139,7 @@ const Inner: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number; sets: Map<s
     const a = cast[ai];
     if (!a) break;
     ai++;
-    const p = actorAt(spec, t);
+    const p = actorAt(spec, t, talk ? 1 : 0);
     const scale = p.scale || 1;
     const d = cam.position.distanceTo(tmp.set(p.x, p.y + 1.2 * scale, p.z)) / scale;
     const [w, h, k] = tier(d);
@@ -196,7 +197,7 @@ const Inner: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number; sets: Map<s
   );
 };
 
-export const ToonStage: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number }> = ({ scene, shot, t }) => {
+export const ToonStage: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number; talk?: boolean }> = ({ scene, shot, t, talk }) => {
   const sets = useMemo(() => {
     const m = new Map<string, SetHandle>();
     for (const s of scene.shots) if (!m.has(s.set)) m.set(s.set, buildSet(s.set));
@@ -234,7 +235,7 @@ export const ToonStage: React.FC<{ scene: SceneSpec; shot: ShotSpec; t: number }
         style={{ width: "100%", height: "100%" }}
         onCreated={onCreated}
       >
-        <Inner scene={scene} shot={shot} t={t} sets={sets} world={world} />
+        <Inner scene={scene} shot={shot} t={t} sets={sets} world={world} talk={talk} />
       </ThreeCanvas>
     </AbsoluteFill>
   );
