@@ -222,7 +222,12 @@
  ],
  "fx": [],
  "audio": {
-  "voice": "moon-fingernails-v2/voice.wav"
+  "voice": "moon-fingernails-v2/voice.wav",
+  "sfx": "moon-fingernails-v2/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.268,
+  "music": "moon-fingernails-v2/music.wav",
+  "musicVol": 0.0455
  },
  "captions": [
   {
