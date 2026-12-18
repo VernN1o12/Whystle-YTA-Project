@@ -90,6 +90,25 @@ def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
+def snapshot(paths):
+    """Remember the bytes of the files one pass must not touch."""
+    return {pathlib.Path(p): (p.read_bytes() if p.exists() else None) for p in paths}
+
+
+def restore_snapshot(guard):
+    """Put the guarded files back after a pass; return the names that actually changed."""
+    changed = []
+    for p, data in guard.items():
+        if data is None:
+            if p.exists():
+                p.unlink()
+                changed.append(p.name)
+        elif not p.exists() or p.read_bytes() != data:
+            p.write_bytes(data)
+            changed.append(p.name)
+    return changed
+
+
 def ep_dir(slug):
     return STUDIO / 'src' / 'episodes' / slug
 
@@ -268,29 +287,59 @@ def check_protected(slug):
         raise RuntimeError(f'could not restore protected files: {out[-1000:]}')
 
 
-def gate_report(slug):
-    checks = [
-        ('voice', [PY, str(SCRIPTS / 'voice.py'), slug], 900),
-        ('plan', [PY, str(SCRIPTS / 'plan.py'), slug], 180),
-        ('typecheck', [NPM, 'run', 'typecheck'], 300),
-        ('shortscheck', [PY, str(SCRIPTS / 'shortscheck.py'), slug], 120),
-        ('check_episode', [PY, str(SCRIPTS / 'check_episode.py'), slug, '--require-timeline'], 120),
-        ('visual', [PY, str(SCRIPTS / 'visual_check.py'), slug], 120),
+def run_check(slug, name, cmd, timeout):
+    """Run one deterministic gate and return a report row."""
+    t0 = time.monotonic()
+    code, out = run_capture(cmd, timeout)
+    item = {'name': name, 'exit': code, 'seconds': round(time.monotonic() - t0, 1), 'output': out}
+    log(slug, f'  {name}: exit {code} in {item["seconds"]} s')
+    if code != 0:
+        log(slug, f'  {name} tail: {redact(out[-700:]).replace(chr(10), " | ")}')
+    return item
+
+
+def gate_beats(slug, shots=False):
+    name = 'beats-shots' if shots else 'beats'
+    cmd = [PY, str(SCRIPTS / 'check_beats.py'), slug]
+    if shots:
+        cmd.append('--shots')
+    return run_check(slug, name, cmd, 120)
+
+
+def gate_script(slug):
+    """After Pass A: the beat sheet is valid, then voice and the planned timeline."""
+    return [
+        run_check(slug, 'voice', [PY, str(SCRIPTS / 'voice.py'), slug], 900),
+        run_check(slug, 'plan', [PY, str(SCRIPTS / 'plan.py'), slug], 180),
     ]
-    report = []
-    for name, cmd, timeout in checks:
-        t0 = time.monotonic()
-        code, out = run_capture(cmd, timeout)
-        item = {'name': name, 'exit': code, 'seconds': round(time.monotonic() - t0, 1), 'output': out}
-        report.append(item)
-        log(slug, f'  {name}: exit {code} in {item["seconds"]} s')
-        if code != 0:
-            log(slug, f'  {name} tail: {redact(out[-700:]).replace(chr(10), " | ")}')
-    return report
+
+
+def gate_shots(slug):
+    """After Pass B: compile the glue, then the static visual contract."""
+    return [
+        run_check(slug, 'typecheck', [NPM, 'run', 'typecheck'], 300),
+        run_check(slug, 'shortscheck', [PY, str(SCRIPTS / 'shortscheck.py'), slug], 120),
+        run_check(slug, 'check_episode', [PY, str(SCRIPTS / 'check_episode.py'), slug, '--require-timeline'], 120),
+        run_check(slug, 'visual', [PY, str(SCRIPTS / 'visual_check.py'), slug], 120),
+    ]
 
 
 def failing(report):
     return [r for r in report if r.get('exit') != 0]
+
+
+# A failure here can be fixed in Pass A. Anything else (typecheck, visual, beats-shots) is Pass B's job.
+SCRIPT_GATES = {'beats', 'voice', 'plan', 'shortscheck', 'check_episode'}
+
+
+def needs_pass_a(report):
+    for r in failing(report):
+        name = r.get('name')
+        if name in SCRIPT_GATES:
+            return True
+        if name == 'beats-shots' and 'not in timeline.shots' in str(r.get('output') or ''):
+            return True
+    return False
 
 
 def report_for_prompt(report):
@@ -317,24 +366,66 @@ def claims_report(ep):
     return claims
 
 
-PROMPT = Template('''You are authoring one episode for the Whystle Animations YouTube Shorts channel.
-Work in shorts-studio. The scaffold for this episode already exists at src/episodes/$slug/ and is registered.
+SET_TABLE = '''| set | light | what it is |
+|---|---|---|
+| studio | studio | warm plaster room: tall window, plank floor, desk, shelf, rug |
+| void | void | dark stage with the yellow and blue orbs |
+| stillroom | still | frozen study: tall window and hard warm shaft, desk with a mug mid-fall, stopped clock. phase 0 = room as it was, 1 = the light dies, 2 = the photon streak, 3 = a single spark in the dark |
+| habitat | habitat | Mars habitat interior: deck, O2 dial, suit bay, table, hatch |
+| mars_surface | mars | Mars exterior |
+| greenhouse | greenhouse | Mars greenhouse |
+| schematic | schematic | flat diagram space |
+Do not use scan or scan2; they are diagnostic sets.'''
+
+SHOT_SHAPE = '''    {
+      "S1": {
+        "set": "studio",
+        "light": "studio",
+        "dur": 3.2,
+        "cam": [
+          {"t": 0, "pos": [0.40, 1.55, 3.40], "look": [-0.50, 1.25, 0.20], "fov": 38, "ease": "out"},
+          {"t": 3.2, "pos": [0.36, 1.53, 3.05], "look": [-0.50, 1.26, 0.20], "fov": 36, "ease": "out"}
+        ],
+        "actors": [
+          {"name": "mara", "cast": "mara", "x": -0.50, "y": 0, "z": 0.20, "mode": "stand",
+           "expr": "neutral", "headTilt": 0,
+           "keys": [{"t": 0, "expr": "neutral", "headTilt": 0, "look": 0},
+                    {"t": 3.2, "expr": "smile", "headTilt": 1, "look": 0}]}
+        ],
+        "dof": {"track": "mara", "cInf": 10}
+      }
+    }'''
+
+VISUAL_RULES = Template('''- At least 30 percent of the shot ids are inserts (framing "insert").
+- Use at least $looks distinct (set, phase, insert-or-actor) looks and put at most 55 percent of shot ids in
+  any one (set, phase, insert-or-actor) bucket. Visit different parts of the set: window, desk, poster, floor.
+- Use at least $devices staging devices: a second set or phase, an insert, a full-screen light or black frame,
+  an FX kind, a hand prop, a camera crane or truck, an explainer card.
+- $body_rule
+- Every number in the script gets a proof in its beat: an insert, a light card, an explainer card or a diagram.
+- Cards sit on inserts, never over a face. The panel is in the top third; the caption band at y 0.7 stays clear.
+- Do not repeat the same set, framing and subject in two adjacent beats.''')
+
+PROMPT_A = Template('''You are authoring the script and beat sheet for one episode of the Whystle Animations YouTube
+Shorts channel. Work in shorts-studio. The scaffold for this episode already exists at src/episodes/$slug/ and is
+registered.
 
 Read these first with your file tools:
 - ../SKILL.md sections 0-4
+- ../references/story.md
 - ../references/data-contract.md
 - ../references/shot-kit.md
-- ../references/visual-style.md
-- src/episodes/stop-time/episode.json and src/episodes/stop-time/shots.json
-- src/engine/toon/types.ts and src/engine/toon/outfits.ts
+- src/episodes/stop-time/episode.json
+- src/engine/toon/types.ts
 
-stop-time is the visual benchmark, not a script to copy. Study how it stages: one rich room, twenty shots,
-ten of them with no actor at all, cameras that visit the window, the desk, the light and the poster. Your
-episode has to sit beside it without looking like one repeated picture.
+stop-time is the visual benchmark, not a script to copy. Study how its episode data pairs every spoken beat
+with a different picture: one rich room, twenty shots, ten of them with no actor at all, cameras that visit the
+window, the desk, the light and the poster. Your beat sheet has to promise that variety before a camera is placed.
 
-Your only job is to replace the placeholder data in:
+This pass writes exactly two files:
 - src/episodes/$slug/episode.json
-- src/episodes/$slug/shots.json
+- src/episodes/$slug/beats.json
+A second pass writes shots.json from your beat sheet. Do not write shots.json in this pass.
 
 Do not edit any other file. Do not edit scripts, gates, engine, package.json, src/episodes/index.ts, or any
 existing episode. Do not read .env. Do not run shell commands, voice.py, plan.py, npm, or the gates; the harness
@@ -355,7 +446,6 @@ Hard requirements:
    you are not sure, use status "hypothetical" and say what is uncertain in working. Never invent a source.
 3. cast: ["mara"].
 4. shots: $shot_lo-$shot_hi entries, ids S1..Sn, each with size, set, key, note. size is close, medium or wide.
-   Use only the set and light pairs listed below.
 5. edit: the first entry is {"shot":"S1","at":"f:0"}. Every later entry uses an absolute seconds cue, for
    example {"shot":"S2","at":"s:3.2"}. Never use +N or word cues. Cues must increase. Aim for about
    $frames frames ($target_s s) in total. The last edit shot is S1 again so the Short loops.
@@ -373,60 +463,100 @@ Hard requirements:
     kind is number, versus, ruler or timeline. versus uses left/right {"label": "...", "value": "..."}.
     ruler and timeline use ticks [{"at": 0, "label": "..."}, ...] and valueAt 0-1. Keep value and unit
     separate; never put "3.8 cm" in value. A card is a proof, not a substitute for a new picture.
-11. shots.json: one entry for every shot in episode.shots, keyed by id. Use this shape:
+11. beats.json: one row per script beat, in the same order, under {"beats": [...]}:
     {
-      "S1": {
-        "set": "studio",
-        "light": "studio",
-        "dur": 3.2,
-        "cam": [
-          {"t": 0, "pos": [0.40, 1.55, 3.40], "look": [-0.50, 1.25, 0.20], "fov": 38, "ease": "out"},
-          {"t": 3.2, "pos": [0.36, 1.53, 3.05], "look": [-0.50, 1.26, 0.20], "fov": 36, "ease": "out"}
-        ],
-        "actors": [
-          {"name": "mara", "cast": "mara", "x": -0.50, "y": 0, "z": 0.20, "mode": "stand",
-           "expr": "neutral", "headTilt": 0,
-           "keys": [{"t": 0, "expr": "neutral", "headTilt": 0, "look": 0},
-                    {"t": 3.2, "expr": "smile", "headTilt": 1, "look": 0}]}
-        ],
-        "dof": {"track": "mara", "cInf": 10}
-      }
+      "beat": "1 HOOK",
+      "caption": "the exact script text of the beat",
+      "see": "the picture: who or what is on screen and what changes",
+      "shots": ["S1", "S2"],
+      "set": "studio",
+      "phase": 0,
+      "framing": "medium",
+      "action": "Mara turns from the window to the desk",
+      "device": "insert + number card",
+      "proof": "number card 3.8 cm on S5"
     }
-    A shot with no actor uses "actors": [] and a fixed focus, for example "dof": {"focus": 1.80, "cInf": 6}.
-    stillroom shots may set "phase": 0, 1, 2 or 3. Copy the coordinate and framing scale from
-    stop-time/shots.json; its cameras sit inside the room, not on one axis in front of the actor.
-    expr is one of: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained,
-    smile, smile_closed, lick. mode is stand, stroll, march, sit or fall. prop is one of: keys, wrench,
-    clipboard, seal, spyglass, paper (or omit it).
-
-Sets and lights (use only these pairs):
-| set | light | what it is |
-|---|---|---|
-| studio | studio | warm plaster room: tall window, plank floor, desk, shelf, rug |
-| void | void | dark stage with the yellow and blue orbs |
-| stillroom | still | frozen study: tall window and hard warm shaft, desk with a mug mid-fall, stopped clock. phase 0 = room as it was, 1 = the light dies, 2 = the photon streak, 3 = a single spark in the dark |
-| habitat | habitat | Mars habitat interior: deck, O2 dial, suit bay, table, hatch |
-| mars_surface | mars | Mars exterior |
-| greenhouse | greenhouse | Mars greenhouse |
-| schematic | schematic | flat diagram space |
-Do not use scan or scan2; they are debug sets.
-
-Visual requirements (this is what the gates and the owner judge):
-a. At least 30 percent of shots are inserts with "actors": []. An insert is a close view of an object, a
-   full-screen light or black frame, a diagram, or a room detail. Inserts carry the number or the beat.
-b. Use at least $looks distinct (set, phase, subject) looks and put at most 55 percent of all shots in any one
-   (set, phase, actor-or-insert) bucket. Visit different parts of the set: window, desk, poster, floor.
-c. Use at least $devices staging devices across the film: a second set or phase, an insert, a full-screen light
-   or black frame, an FX kind, a hand prop, a camera crane or truck, an explainer card.
-d. $body_rule
-e. Every number in the script gets visual proof in its beat: an insert, a full-screen light card, an explainer
-   card, or a diagram in the set. Do not buy new assets; stage them from the sets above.
-f. Cards sit on inserts, never over a face. The panel is in the top third; the caption band at y 0.7 stays clear.
-g. Do not repeat the same camera position, actor pose and phase in two adjacent shots.
-
+    - One row per script beat, same order and count. "beat" and "caption" copy script[i] exactly.
+    - "see" is a picture, not a summary, and must differ from the previous row's picture. "Mara talks" is not
+      a picture. Name the place, the object and what changes.
+    - "shots" lists every shot id that carries the beat. Every id in episode.shots must appear exactly once
+      across the whole sheet; no orphan shots.
+    - "set" is one of the offered sets. "phase" is optional and only stillroom uses it (0-3).
+    - "framing" is close, medium, wide or insert. An insert has no actor in shots.json.
+    - "action" is what moves or changes on screen. "device" names the prop, FX, card, light or insert.
+    - "proof" is non-empty for every beat. For every number it must name the insert or card and the shot
+      that shows it.
 12. Keep the scaffold's id, slug, format, fps, lead, tail and voice. Do not add fields the engine does not know.
 13. No brands, real people, gore, medical claims or engagement bait. No "subscribe".
-14. Do not render video and do not write out/<slug>/publish.json; the harness does that.
+14. Do not render video, do not write out/<slug>/publish.json, and do not run the gates; the harness does that.
+
+Plan the film before you write the sheet:
+$visual_rules
+
+Sets and lights (use only these pairs):
+$set_table
+
+Previous attempt errors:
+$previous
+
+When done, print exactly: AUTHORED $slug
+''')
+
+PROMPT_B = Template('''You are the visual director for one episode of the Whystle Animations YouTube Shorts channel.
+Work in shorts-studio. The script, shot list, edit and beat sheet are already written for src/episodes/$slug/.
+
+Preset: $preset ($shot_lo-$shot_hi shots, $frames frames). The edit and beat sheet already fix the cut.
+
+Read these first with your file tools:
+- ../references/shot-kit.md
+- ../references/data-contract.md
+- ../references/visual-style.md
+- ../references/character.md
+- src/episodes/$slug/episode.json
+- src/episodes/$slug/beats.json
+- src/episodes/$slug/timeline.json
+- src/episodes/stop-time/shots.json
+- src/engine/toon/types.ts
+
+This pass writes only src/episodes/$slug/shots.json. Do not edit episode.json, beats.json, the edit or any other
+file. The beat sheet is the plan: for every row, its "shots" list names the shot ids that must realize "see",
+"set", "phase", "framing", "action", "device" and "proof". Put those pictures on screen; do not invent a
+different story.
+
+timeline.json lists every shot used by the edit with "len" in frames. Set the shot's "dur" to len / fps (fps is
+in timeline.json); the gate rejects a clock more than 0.2 s off. Do not change shot ids, set, phase or framing:
+beats.json already fixed them, and shots.json must match.
+
+Hard requirements:
+1. shots.json: one entry for every shot id in episode.shots, keyed by id. Use this shape:
+$shot_shape
+   A shot with no actor uses "actors": [] and a fixed focus, for example "dof": {"focus": 1.80, "cInf": 6}.
+   An insert is an actor-free close view of an object, a full-screen light or black frame, a diagram, or a
+   room detail.
+   stillroom shots may set "phase": 0, 1, 2 or 3, matching beats.json.
+   Copy the coordinate and framing scale from stop-time/shots.json; its cameras sit inside the room, not on
+   one axis in front of the actor.
+   expr is one of: neutral, stern, grin, laugh, whistle, nervous, shock, relief, relief_open, dazed, pained,
+   smile, smile_closed, lick. mode is stand, stroll, march, sit or fall. prop is one of: keys, wrench,
+   clipboard, seal, spyglass, paper (or omit it).
+2. Cards and captions are DOM overlays; do not try to draw them in the 3D set. A card on S5 needs S5 to be an
+   insert that holds the object long enough to read.
+3. Do not repeat the same camera position, actor pose and phase in two adjacent shots.
+
+The staged film must hit these targets:
+$visual_rules
+
+Acting and camera:
+- The first actor key is at t: 0; the last is at or before dur. A key after dur leaves the actor frozen.
+- Give the actor something to do in every actor shot: a head turn to the object, a weight shift, a stroll
+  entrance, a prop hand. A static stand with one expression is a slide.
+- stroll and march need x or z to change across the shot. sit and fall hold a pose.
+- Camera keys are seconds. The first key is t: 0; the last is t: dur. Use fov 30-50. Keep the look point on
+  the subject, not the floor. A move needs a reason: the actor walks, the light changes, a card arrives.
+- Change size, angle or subject between adjacent shots.
+
+Sets and lights (use only these pairs):
+$set_table
 
 Previous attempt errors:
 $previous
@@ -479,7 +609,7 @@ def set_preset(slug, preset):
     write_json(p, ep)
 
 
-def build_prompt(slug, item, comp_id, attempt, previous):
+def prompt_values(slug, item, comp_id, previous):
     brief = json.dumps(item.get('brief') or {}, indent=2, ensure_ascii=False)
     prev = previous.strip() if previous else 'None. This is the first attempt.'
     preset, spec = preset_spec(item)
@@ -489,14 +619,27 @@ def build_prompt(slug, item, comp_id, attempt, previous):
     target_s = round((sec_lo + sec_hi) / 2, 1)
     pattern = preset if preset in ('choice', 'choice-long') else 'twist'
     visual = VISUAL_TARGETS[preset]
-    return PROMPT.substitute(
+    rules = VISUAL_RULES.substitute(looks=visual['looks'], devices=visual['devices'],
+                                    body_rule=visual['body'])
+    return dict(
         slug=slug, brief=brief, comp_id=comp_id, previous=prev,
         preset=preset, pattern=pattern,
         sec_lo=sec_lo, sec_hi=sec_hi, word_lo=word_lo, word_hi=word_hi,
         shot_lo=shot_lo, shot_hi=shot_hi, beats=spec['beats'],
         looks=visual['looks'], cards=visual['cards'], card_hi=visual['card_hi'],
         devices=visual['devices'], body_rule=visual['body'],
-        frames=int(target_s * 30), target_s=target_s)
+        frames=int(target_s * 30), target_s=target_s,
+        visual_rules=rules, set_table=SET_TABLE, shot_shape=SHOT_SHAPE)
+
+
+def build_prompt_a(slug, item, comp_id, attempt, previous):
+    """Pass A: the script, science, shot list, edit, overlays and beat sheet."""
+    return PROMPT_A.substitute(**prompt_values(slug, item, comp_id, previous))
+
+
+def build_prompt_b(slug, item, comp_id, attempt, previous):
+    """Pass B: shots.json from the beat sheet and the planned timeline."""
+    return PROMPT_B.substitute(**prompt_values(slug, item, comp_id, previous))
 
 
 def model_chain(primary):
@@ -511,20 +654,42 @@ def model_tag(model):
     return re.sub(r'[^A-Za-z0-9]+', '-', str(model).split('/')[-1]).strip('-').lower() or 'model'
 
 
-def run_agent(slug, prompt, attempt, model, timeout):
+def run_agent(slug, prompt, attempt, model, timeout, pass_name):
     if not OPENCODE:
         raise RuntimeError('opencode is not on PATH')
-    prompt_path = out_dir(slug) / f'authoring-prompt-attempt{attempt}.md'
+    prompt_path = out_dir(slug) / f'authoring-prompt-attempt{attempt}{pass_name}.md'
     prompt_path.write_text(prompt, encoding='utf-8')
-    log_path = out_dir(slug) / f'authoring-attempt{attempt}-{model_tag(model)}.jsonl'
+    log_path = out_dir(slug) / f'authoring-attempt{attempt}{pass_name}-{model_tag(model)}.jsonl'
     cmd = [OPENCODE, 'run', '--model', model, '--auto', '--format', 'json', '--archived',
-           '--title', f'author {slug} attempt {attempt}', '--file', str(prompt_path),
+           '--title', f'author {slug} attempt {attempt}{pass_name}', '--file', str(prompt_path),
            'Follow the attached authoring prompt exactly. Work in shorts-studio.']
-    log(slug, f'  opencode attempt {attempt} with {model} (timeout {timeout} s)')
+    log(slug, f'  opencode pass {pass_name} attempt {attempt} with {model} (timeout {timeout} s)')
     code, out = run_capture(cmd, timeout)
     log_path.write_text(redact(out), encoding='utf-8')
-    log(slug, f'  opencode exit {code}; log {log_path.name}')
+    log(slug, f'  opencode pass {pass_name} exit {code}; log {log_path.name}')
     return code, out
+
+
+def run_pass_chain(slug, pass_name, build, attempt, previous, args):
+    """Run one bounded pass, falling back through the model chain on a crash.
+
+    build(previous_text) returns the prompt, so the retry can carry the partial-output warning.
+    """
+    model_used = None
+    code, out = 1, ''
+    attempt_previous = previous
+    for index, model in enumerate(model_chain(args.model)):
+        if index:
+            log(slug, f'  pass {pass_name}: previous model stopped early; trying {model}')
+        code, out = run_agent(slug, build(attempt_previous), attempt, model, args.timeout, pass_name)
+        if code == 0:
+            model_used = model
+            break
+        attempt_previous = (
+            f'The previous model stopped early (exit {code}), so the files for this pass may be '
+            f'partially written. Read them and rewrite this pass completely.\n'
+            + redact(out)[-1200:])
+    return code, out, model_used
 
 
 def run_storyboard(slug, comp_id, args):
@@ -556,18 +721,15 @@ def run_storyboard(slug, comp_id, args):
     if not result['numeric_ok']:
         return result
     if args.no_vision:
+        result['owner_review'] = True
         return result
     jpg = out_dir(slug) / 'storyboard.jpg'
     if not jpg.exists():
         result['vision'] = 'unavailable'
         result['vision_error'] = 'storyboard.jpg missing'
+        result['owner_review'] = True
         return result
-    prompt = (
-        'Review this storyboard contact sheet for a vertical YouTube Short. '
-        'Check that every shot is a readable image, Mara is visible, the key object is clear, no frame is blank, '
-        'and the visual story follows the script without putting a face or key object under the Shorts UI. '
-        'Return exactly two lines: "VERDICT: OK" or "VERDICT: ISSUES", then one short reason.'
-    )
+    prompt = storyboard_checklist(slug)
     cmd = [OPENCODE, 'run', '--model', args.vision_model, '--auto', '--format', 'json', '--archived',
            '--title', f'storyboard {slug}', '--file', f'out/{slug}/storyboard.jpg', prompt]
     log(slug, 'storyboard: vision review')
@@ -586,7 +748,32 @@ def run_storyboard(slug, comp_id, args):
                 verdict = m.group(1).upper()
     result['vision'] = verdict
     result['vision_exit'] = code
+    if verdict == 'unavailable' or code != 0:
+        result['owner_review'] = True
     return result
+
+
+def storyboard_checklist(slug):
+    """The vision review asks for six concrete checks plus the beat sheet's expected pictures."""
+    beats = read_json(ep_dir(slug) / 'beats.json', {}) or {}
+    lines = []
+    for i, row in enumerate(beats.get('beats') or [], 1):
+        if not isinstance(row, dict):
+            continue
+        lines.append(f'{i}. {row.get("beat", "")} [{row.get("set", "")}/{row.get("framing", "")}]: '
+                     f'{row.get("see", "")}')
+    expected = '\n'.join(lines)[-3000:]
+    return (
+        'Review this storyboard contact sheet for a vertical YouTube Short. Check all six:\n'
+        '1. Every frame is a readable picture; no blank, black or near-identical frames.\n'
+        '2. In actor shots Mara is visible; no face or key object sits under the Shorts UI or in the caption band.\n'
+        '3. The picture changes with the narration; consecutive frames are not the same set, framing and subject.\n'
+        '4. Every number has a readable card or insert in its beat.\n'
+        '5. Cards sit on inserts, not faces, and their text is legible at phone size.\n'
+        '6. The first and last frames echo each other without being a freeze-frame copy.\n'
+        + (f'Expected pictures, in order:\n{expected}\n' if expected else '')
+        + 'Return exactly two lines: "VERDICT: OK" or "VERDICT: ISSUES", then one short reason.'
+    )
 
 
 EMOJI_BY_TOPIC = [
@@ -783,10 +970,12 @@ def main(argv=None):
             return 1
 
         if args.dry_run:
-            prompt = build_prompt(slug, item, comp_id, start, '')
-            path = out_dir(slug) / f'authoring-prompt-attempt{start}.md'
-            path.write_text(prompt, encoding='utf-8')
-            log(slug, f'dry run: wrote {path}')
+            for pass_name, prompt in (
+                    ('a', build_prompt_a(slug, item, comp_id, start, '')),
+                    ('b', build_prompt_b(slug, item, comp_id, start, ''))):
+                path = out_dir(slug) / f'authoring-prompt-attempt{start}{pass_name}.md'
+                path.write_text(prompt, encoding='utf-8')
+                log(slug, f'dry run: wrote {path}')
             return 0
 
         try:
@@ -800,104 +989,160 @@ def main(argv=None):
         record = read_json(out_dir(slug) / 'authoring.json', {}) or {}
         if record.get('last_report'):
             previous = str(record['last_report'])[-9000:]
-        log(slug, f'authoring {slug} with {args.model}; attempts {start}-{max_attempts}')
+        log(slug, f'authoring {slug} with {args.model}; two passes, attempts {start}-{max_attempts}')
 
-        for attempt in range(start, max_attempts + 1):
-            log(slug, f'--- attempt {attempt}/{max_attempts} ---')
+        episode_path = ep_dir(slug) / 'episode.json'
+        beats_path = ep_dir(slug) / 'beats.json'
+        shots_path = ep_dir(slug) / 'shots.json'
+
+        def save_failure(report, previous_text, attempt_no, model):
+            gates = [{'name': r['name'], 'exit': r['exit'], 'seconds': r['seconds'],
+                      'output': redact(r.get('output') or '')[-2000:]} for r in report]
+            write_record(slug, state='authoring', attempts=attempt_no, comp_id=comp_id,
+                         model=model or args.model, gates=gates, last_report=previous_text)
+            next_brief.update_item(slug, status='authoring', attempts=attempt_no,
+                                   last_error=previous_text[-2000:])
+
+        previous_a = previous
+        previous_b = ''
+        last_report = previous_a
+        stage = 'a'
+        attempt = start
+
+        while attempt <= max_attempts:
             next_brief.update_item(slug, status='authoring', attempts=attempt, last_error='')
-            model_used = None
-            code = 1
-            out = ''
-            attempt_previous = previous
-            for index, model in enumerate(model_chain(args.model)):
-                if index:
-                    log(slug, f'  primary model did not finish; trying {model}')
-                prompt = build_prompt(slug, item, comp_id, attempt, attempt_previous)
-                code, out = run_agent(slug, prompt, attempt, model, args.timeout)
-                if code == 0:
-                    model_used = model
-                    break
-                attempt_previous = (
-                    f'The previous model stopped early (exit {code}), so the episode files may be '
-                    f'partially written. Read them and rewrite both files completely.\n'
-                    + redact(out)[-1200:])
 
+            if stage == 'a':
+                log(slug, f'--- attempt {attempt}/{max_attempts} pass A: script + beat sheet ---')
+                guard = snapshot([shots_path])
+                code, out, model_used = run_pass_chain(
+                    slug, 'a',
+                    lambda prev: build_prompt_a(slug, item, comp_id, attempt, prev),
+                    attempt, previous_a, args)
+                restored = restore_snapshot(guard)
+                if restored:
+                    log(slug, f'  pass A changed {", ".join(restored)}; restored')
+                if code != 0:
+                    report = [{'name': 'opencode-a', 'exit': code, 'seconds': 0, 'output': out}]
+                else:
+                    check_protected(slug)
+                    report = [gate_beats(slug)]
+                    if not failing(report):
+                        report += gate_script(slug)
+                failures = failing(report)
+                if failures:
+                    previous_a = report_for_prompt(report)
+                    last_report = previous_a
+                    save_failure(report, previous_a, attempt, model_used)
+                    log(slug, f'  attempt {attempt} pass A failed: '
+                              f'{", ".join(r["name"] for r in failures)}')
+                    attempt += 1
+                    stage = 'a'
+                    continue
+                previous_b = ''
+                stage = 'b'
+
+            log(slug, f'--- attempt {attempt}/{max_attempts} pass B: shots ---')
+            guard = snapshot([episode_path, beats_path])
+            code, out, model_used = run_pass_chain(
+                slug, 'b',
+                lambda prev: build_prompt_b(slug, item, comp_id, attempt, prev),
+                attempt, previous_b, args)
+            restored = restore_snapshot(guard)
+            if restored:
+                log(slug, f'  pass B changed {", ".join(restored)}; restored')
             if code != 0:
-                report = [{'name': 'opencode', 'exit': code, 'seconds': 0, 'output': out}]
+                report = [{'name': 'opencode-b', 'exit': code, 'seconds': 0, 'output': out}]
             else:
                 check_protected(slug)
                 normalize_shots(slug)
-                report = gate_report(slug)
-
+                report = [gate_beats(slug, shots=True)]
+                if not failing(report):
+                    report += gate_shots(slug)
             failures = failing(report)
-            if not failures:
-                try:
-                    n = fix_shot_count(slug, comp_id)
-                    log(slug, f'  shotCount set to {n}')
-                except Exception as e:
-                    report.append({'name': 'shotCount', 'exit': 1, 'seconds': 0, 'output': str(e)})
-                    failures = failing(report)
+            if failures:
+                previous_b = report_for_prompt(report)
+                last_report = previous_b
+                save_failure(report, previous_b, attempt, model_used)
+                log(slug, f'  attempt {attempt} pass B failed: '
+                          f'{", ".join(r["name"] for r in failures)}')
+                stage = 'a' if needs_pass_a(report) else 'b'
+                attempt += 1
+                continue
+
+            try:
+                n = fix_shot_count(slug, comp_id)
+                log(slug, f'  shotCount set to {n}')
+            except Exception as e:
+                msg = f'shotCount fix failed: {e}'
+                log(slug, '! ' + msg)
+                gates = [{'name': r['name'], 'exit': r['exit'], 'seconds': r['seconds'],
+                          'output': redact(r.get('output') or '')[-2000:]} for r in report]
+                write_record(slug, state='needs_human', attempts=attempt, comp_id=comp_id,
+                             model=model_used or args.model, gates=gates, last_report=msg)
+                next_brief.update_item(slug, status='needs_human', attempts=attempt,
+                                       last_error=msg[-2000:])
+                return 1
 
             storyboard = None
-            if not failures:
-                try:
-                    storyboard = run_storyboard(slug, comp_id, args)
-                except Exception as e:
-                    storyboard = {'numeric_ok': False, 'vision': 'unavailable', 'error': str(e)}
-                if not storyboard.get('numeric_ok'):
-                    report.append({'name': 'storyboard', 'exit': 1, 'seconds': 0,
-                                   'output': json.dumps(storyboard, ensure_ascii=False)})
-                    failures = failing(report)
-                elif storyboard.get('vision') == 'ISSUES' and args.strict_storyboard:
-                    report.append({'name': 'storyboard-vision', 'exit': 1, 'seconds': 0,
-                                   'output': json.dumps(storyboard, ensure_ascii=False)})
-                    failures = failing(report)
+            try:
+                storyboard = run_storyboard(slug, comp_id, args)
+            except Exception as e:
+                storyboard = {'numeric_ok': False, 'vision': 'unavailable', 'error': str(e)}
+            if not storyboard.get('numeric_ok'):
+                report.append({'name': 'storyboard', 'exit': 1, 'seconds': 0,
+                               'output': json.dumps(storyboard, ensure_ascii=False)})
+            elif storyboard.get('vision') == 'ISSUES' and args.strict_storyboard:
+                report.append({'name': 'storyboard-vision', 'exit': 1, 'seconds': 0,
+                               'output': json.dumps(storyboard, ensure_ascii=False)})
+            failures = failing(report)
+            if failures:
+                previous_b = report_for_prompt(report)
+                last_report = previous_b
+                save_failure(report, previous_b, attempt, model_used)
+                log(slug, f'  attempt {attempt} storyboard failed')
+                stage = 'b'
+                attempt += 1
+                continue
 
             kit = None
-            if not failures and not args.no_publish:
+            if not args.no_publish:
                 try:
                     kit = publish_kit(slug)
                 except Exception as e:
                     kit = {'ok': False, 'exit': 1, 'output': str(e)}
                 if not kit.get('ok'):
                     log(slug, '! publish kit generator failed; this needs a human')
+                    gates = [{'name': r['name'], 'exit': r['exit'], 'seconds': r['seconds'],
+                              'output': redact(r.get('output') or '')[-2000:]} for r in report]
                     write_record(slug, state='needs_human', attempts=attempt, last_report=redact(kit.get('output') or ''),
-                                 gates=[], claims=[], storyboard=storyboard, publish_kit=kit)
+                                 gates=gates, claims=[], storyboard=storyboard, publish_kit=kit)
                     next_brief.update_item(slug, status='needs_human', attempts=attempt,
                                            last_error=redact(str(kit.get('output') or ''))[-2000:])
                     return 1
 
-            if not failures:
-                ep = read_json(ep_dir(slug) / 'episode.json', {}) or {}
-                claims = claims_report(ep)
-                gates = [{'name': r['name'], 'exit': r['exit'], 'seconds': r['seconds'],
-                          'output': redact(r.get('output') or '')[-2000:]} for r in report]
-                write_record(slug, state='ok', attempts=attempt, comp_id=comp_id,
-                             model=model_used or args.model,
-                             gates=gates, claims=claims, storyboard=storyboard, publish_kit=kit,
-                             last_report='')
-                next_brief.update_item(slug, status='rendering', attempts=attempt, last_error='')
-                review = sum(1 for c in claims if c['needs_review'])
-                log(slug, f'AUTHORING OK {slug} in {attempt} attempt(s); '
-                          f'{len(claims)} claim(s), {review} need review; queue=rendering')
-                return 0
-
-            previous = report_for_prompt(report)
+            ep = read_json(ep_dir(slug) / 'episode.json', {}) or {}
+            claims = claims_report(ep)
             gates = [{'name': r['name'], 'exit': r['exit'], 'seconds': r['seconds'],
                       'output': redact(r.get('output') or '')[-2000:]} for r in report]
-            write_record(slug, state='authoring', attempts=attempt, comp_id=comp_id,
+            write_record(slug, state='ok', attempts=attempt, comp_id=comp_id,
                          model=model_used or args.model,
-                         gates=gates, last_report=previous)
-            next_brief.update_item(slug, status='authoring', attempts=attempt, last_error=previous[-2000:])
-            log(slug, f'  attempt {attempt} failed: {", ".join(r["name"] for r in failures)}')
+                         gates=gates, claims=claims, storyboard=storyboard, publish_kit=kit,
+                         last_report='')
+            next_brief.update_item(slug, status='rendering', attempts=attempt, last_error='')
+            review = sum(1 for c in claims if c['needs_review'])
+            owner = '; storyboard needs owner review' if storyboard and storyboard.get('owner_review') else ''
+            log(slug, f'AUTHORING OK {slug} in {attempt} attempt(s); '
+                      f'{len(claims)} claim(s), {review} need review{owner}; queue=rendering')
+            return 0
 
-        msg = f'{max_attempts} attempt(s) failed; last errors: {previous[-1500:]}'
+        msg = f'{max_attempts} attempt(s) failed; last errors: {last_report[-1500:]}'
         if max_attempts >= MAX_ATTEMPTS:
-            write_record(slug, state='failed', attempts=max_attempts, last_report=previous)
+            write_record(slug, state='failed', attempts=max_attempts, last_report=last_report)
             next_brief.update_item(slug, status='needs_human', attempts=max_attempts, last_error=msg[-2000:])
             log(slug, f'! NEEDS HUMAN {slug}')
             return 1
-        write_record(slug, state='authoring', attempts=max_attempts, last_report=previous)
+        write_record(slug, state='authoring', attempts=max_attempts, last_report=last_report)
         next_brief.update_item(slug, status='authoring', attempts=max_attempts, last_error=msg[-2000:])
         log(slug, f'! attempt cap reached; rerun to continue ({max_attempts}/{MAX_ATTEMPTS} used)')
         return 1

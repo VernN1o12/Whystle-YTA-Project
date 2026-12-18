@@ -1,0 +1,888 @@
+{
+  "slug": "colors-had-sounds",
+  "title": "WHAT IF COLORS HAD SOUNDS?",
+  "format": "shorts",
+  "fps": 30,
+  "total": 1710,
+  "segments": [
+    {
+      "shot": "S1",
+      "a": 0,
+      "b": 90,
+      "t0": 0,
+      "t1": 90,
+      "line": "What if colors had sounds? About 4% of people have grapheme-color synesthesia, where letters and numbers trigger automatic color sensations."
+    },
+    {
+      "shot": "S2",
+      "a": 90,
+      "b": 240,
+      "t0": 0,
+      "t1": 150,
+      "line": "For them, the letter A might be vivid red while B is bright blue. It's cross-wiring between the brain's visual and language areas—not imagination."
+    },
+    {
+      "shot": "S3",
+      "a": 240,
+      "b": 600,
+      "t0": 0,
+      "t1": 360,
+      "line": "Some also hear music as moving colors or taste shapes with sweet flavors. Imagine reading a book where every word has a color soundtrack, or walking through a city where street signs announce their hues."
+    },
+    {
+      "shot": "S4",
+      "a": 600,
+      "b": 960,
+      "t0": 0,
+      "t1": 360,
+      "line": "Neuroimaging shows increased connectivity between the brain's color-processing V4 area and language regions. Each person's A is always their own specific red."
+    },
+    {
+      "shot": "S5",
+      "a": 960,
+      "b": 1350,
+      "t0": 0,
+      "t1": 390,
+      "line": "But there's a downside. Synesthetes can struggle with memory tasks because extra sensations overload working memory. Loud noises can trigger unexpected color flashes, making busy environments overwhelming."
+    },
+    {
+      "shot": "S6",
+      "a": 1350,
+      "b": 1710,
+      "t0": 0,
+      "t1": 360,
+      "line": "So when you see a red letter, ask yourself: is it really red, or is your brain adding a sound you can't hear?"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "close",
+      "key": 30,
+      "len": 90,
+      "first": 0,
+      "line": "What if colors had sounds? About 4% of people have grapheme-color synesthesia, where letters and numbers trigger automatic color sensations."
+    },
+    {
+      "id": "S2",
+      "size": "medium",
+      "key": 30,
+      "len": 150,
+      "first": 90,
+      "line": "For them, the letter A might be vivid red while B is bright blue. It's cross-wiring between the brain's visual and language areas—not imagination."
+    },
+    {
+      "id": "S3",
+      "size": "wide",
+      "key": 45,
+      "len": 360,
+      "first": 240,
+      "line": "Some also hear music as moving colors or taste shapes with sweet flavors. Imagine reading a book where every word has a color soundtrack, or walking through a city where street signs announce their hues."
+    },
+    {
+      "id": "S4",
+      "size": "medium",
+      "key": 30,
+      "len": 360,
+      "first": 600,
+      "line": "Neuroimaging shows increased connectivity between the brain's color-processing V4 area and language regions. Each person's A is always their own specific red."
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "key": 30,
+      "len": 390,
+      "first": 960,
+      "line": "But there's a downside. Synesthetes can struggle with memory tasks because extra sensations overload working memory. Loud noises can trigger unexpected color flashes, making busy environments overwhelming."
+    },
+    {
+      "id": "S6",
+      "size": "close",
+      "key": 30,
+      "len": 360,
+      "first": 1350,
+      "line": "So when you see a red letter, ask yourself: is it really red, or is your brain adding a sound you can't hear?"
+    }
+  ],
+  "fx": [],
+  "audio": {
+    "voiceVol": 0.8,
+    "sfxVol": 0.25,
+    "musicVol": 0.07,
+    "voice": "colors-had-sounds/voice.wav",
+    "sfx": "colors-had-sounds/sfx.wav",
+    "music": "colors-had-sounds/music.wav"
+  },
+  "captions": [
+    {
+      "a": 6,
+      "b": 13,
+      "text": "What if"
+    },
+    {
+      "a": 13,
+      "b": 21,
+      "text": "you could"
+    },
+    {
+      "a": 21,
+      "b": 36,
+      "text": "colors"
+    },
+    {
+      "a": 36,
+      "b": 55,
+      "text": "have"
+    },
+    {
+      "a": 55,
+      "b": 75,
+      "text": "sounds"
+    },
+    {
+      "a": 75,
+      "b": 95,
+      "text": "about"
+    },
+    {
+      "a": 95,
+      "b": 108,
+      "text": "4%"
+    },
+    {
+      "a": 108,
+      "b": 120,
+      "text": "of"
+    },
+    {
+      "a": 120,
+      "b": 128,
+      "text": "people"
+    },
+    {
+      "a": 128,
+      "b": 136,
+      "text": "have"
+    },
+    {
+      "a": 136,
+      "b": 145,
+      "text": "grapheme"
+    },
+    {
+      "a": 145,
+      "b": 153,
+      "text": "color"
+    },
+    {
+      "a": 153,
+      "b": 162,
+      "text": "synesthesia"
+    },
+    {
+      "a": 162,
+      "b": 173,
+      "text": "where"
+    },
+    {
+      "a": 173,
+      "b": 182,
+      "text": "letters"
+    },
+    {
+      "a": 182,
+      "b": 202,
+      "text": "and"
+    },
+    {
+      "a": 202,
+      "b": 212,
+      "text": "numbers"
+    },
+    {
+      "a": 212,
+      "b": 222,
+      "text": "trigger"
+    },
+    {
+      "a": 222,
+      "b": 233,
+      "text": "automatic"
+    },
+    {
+      "a": 233,
+      "b": 253,
+      "text": "color"
+    },
+    {
+      "a": 253,
+      "b": 275,
+      "text": "sensations"
+    },
+    {
+      "a": 275,
+      "b": 295,
+      "text": "For"
+    },
+    {
+      "a": 295,
+      "b": 315,
+      "text": "them"
+    },
+    {
+      "a": 315,
+      "b": 335,
+      "text": "the"
+    },
+    {
+      "a": 335,
+      "b": 355,
+      "text": "letter"
+    },
+    {
+      "a": 355,
+      "b": 375,
+      "text": "A"
+    },
+    {
+      "a": 375,
+      "b": 395,
+      "text": "might"
+    },
+    {
+      "a": 395,
+      "b": 415,
+      "text": "be"
+    },
+    {
+      "a": 415,
+      "b": 435,
+      "text": "vivid"
+    },
+    {
+      "a": 435,
+      "b": 455,
+      "text": "red"
+    },
+    {
+      "a": 455,
+      "b": 475,
+      "text": "while"
+    },
+    {
+      "a": 475,
+      "b": 495,
+      "text": "B"
+    },
+    {
+      "a": 495,
+      "b": 515,
+      "text": "is"
+    },
+    {
+      "a": 515,
+      "b": 535,
+      "text": "bright"
+    },
+    {
+      "a": 535,
+      "b": 555,
+      "text": "blue"
+    },
+    {
+      "a": 555,
+      "b": 575,
+      "text": "It"
+    },
+    {
+      "a": 575,
+      "b": 595,
+      "text": "cross-wiring"
+    },
+    {
+      "a": 595,
+      "b": 615,
+      "text": "between"
+    },
+    {
+      "a": 615,
+      "b": 635,
+      "text": "the"
+    },
+    {
+      "a": 635,
+      "b": 655,
+      "text": "brain's"
+    },
+    {
+      "a": 655,
+      "b": 675,
+      "text": "visual"
+    },
+    {
+      "a": 675,
+      "b": 695,
+      "text": "and"
+    },
+    {
+      "a": 695,
+      "b": 715,
+      "text": "language"
+    },
+    {
+      "a": 715,
+      "b": 735,
+      "text": "areas—not"
+    },
+    {
+      "a": 735,
+      "b": 755,
+      "text": "imagination"
+    },
+    {
+      "a": 755,
+      "b": 775,
+      "text": "Some"
+    },
+    {
+      "a": 775,
+      "b": 795,
+      "text": "also"
+    },
+    {
+      "a": 795,
+      "b": 815,
+      "text": "hear"
+    },
+    {
+      "a": 815,
+      "b": 835,
+      "text": "music"
+    },
+    {
+      "a": 835,
+      "b": 855,
+      "text": "as"
+    },
+    {
+      "a": 855,
+      "b": 875,
+      "text": "moving"
+    },
+    {
+      "a": 875,
+      "b": 895,
+      "text": "colors"
+    },
+    {
+      "a": 895,
+      "b": 915,
+      "text": "or"
+    },
+    {
+      "a": 915,
+      "b": 935,
+      "text": "taste"
+    },
+    {
+      "a": 935,
+      "b": 955,
+      "text": "shapes"
+    },
+    {
+      "a": 955,
+      "b": 975,
+      "text": "with"
+    },
+    {
+      "a": 975,
+      "b": 995,
+      "text": "sweet"
+    },
+    {
+      "a": 995,
+      "b": 1015,
+      "text": "flavors"
+    },
+    {
+      "a": 1015,
+      "b": 1035,
+      "text": "Imagine"
+    },
+    {
+      "a": 1035,
+      "b": 1055,
+      "text": "reading"
+    },
+    {
+      "a": 1055,
+      "b": 1075,
+      "text": "a"
+    },
+    {
+      "a": 1075,
+      "b": 1095,
+      "text": "book"
+    },
+    {
+      "a": 1095,
+      "b": 1115,
+      "text": "where"
+    },
+    {
+      "a": 1115,
+      "b": 1135,
+      "text": "every"
+    },
+    {
+      "a": 1135,
+      "b": 1155,
+      "text": "word"
+    },
+    {
+      "a": 1155,
+      "b": 1175,
+      "text": "has"
+    },
+    {
+      "a": 1175,
+      "b": 1195,
+      "text": "a"
+    },
+    {
+      "a": 1195,
+      "b": 1215,
+      "text": "color"
+    },
+    {
+      "a": 1215,
+      "b": 1235,
+      "text": "soundtrack"
+    },
+    {
+      "a": 1235,
+      "b": 1255,
+      "text": "or"
+    },
+    {
+      "a": 1255,
+      "b": 1275,
+      "text": "walking"
+    },
+    {
+      "a": 1275,
+      "b": 1295,
+      "text": "through"
+    },
+    {
+      "a": 1295,
+      "b": 1315,
+      "text": "a"
+    },
+    {
+      "a": 1315,
+      "b": 1335,
+      "text": "city"
+    },
+    {
+      "a": 1335,
+      "b": 1355,
+      "text": "where"
+    },
+    {
+      "a": 1355,
+      "b": 1375,
+      "text": "street"
+    },
+    {
+      "a": 1375,
+      "b": 1395,
+      "text": "signs"
+    },
+    {
+      "a": 1395,
+      "b": 1415,
+      "text": "announce"
+    },
+    {
+      "a": 1415,
+      "b": 1435,
+      "text": "their"
+    },
+    {
+      "a": 1435,
+      "b": 1455,
+      "text": "hues"
+    },
+    {
+      "a": 1455,
+      "b": 1475,
+      "text": "Neuroimaging"
+    },
+    {
+      "a": 1475,
+      "b": 1495,
+      "text": "shows"
+    },
+    {
+      "a": 1495,
+      "b": 1515,
+      "text": "increased"
+    },
+    {
+      "a": 1515,
+      "b": 1535,
+      "text": "connectivity"
+    },
+    {
+      "a": 1535,
+      "b": 1555,
+      "text": "between"
+    },
+    {
+      "a": 1555,
+      "b": 1575,
+      "text": "the"
+    },
+    {
+      "a": 1575,
+      "b": 1595,
+      "text": "brain's"
+    },
+    {
+      "a": 1595,
+      "b": 1615,
+      "text": "color-processing"
+    },
+    {
+      "a": 1615,
+      "b": 1635,
+      "text": "V4"
+    },
+    {
+      "a": 1635,
+      "b": 1655,
+      "text": "area"
+    },
+    {
+      "a": 1655,
+      "b": 1675,
+      "text": "and"
+    },
+    {
+      "a": 1675,
+      "b": 1695,
+      "text": "language"
+    },
+    {
+      "a": 1695,
+      "b": 1715,
+      "text": "regions"
+    },
+    {
+      "a": 1715,
+      "b": 1735,
+      "text": "Each"
+    },
+    {
+      "a": 1735,
+      "b": 1755,
+      "text": "person's"
+    },
+    {
+      "a": 1755,
+      "b": 1775,
+      "text": "A"
+    },
+    {
+      "a": 1775,
+      "b": 1795,
+      "text": "is"
+    },
+    {
+      "a": 1795,
+      "b": 1815,
+      "text": "always"
+    },
+    {
+      "a": 1815,
+      "b": 1835,
+      "text": "their"
+    },
+    {
+      "a": 1835,
+      "b": 1855,
+      "text": "own"
+    },
+    {
+      "a": 1855,
+      "b": 1875,
+      "text": "specific"
+    },
+    {
+      "a": 1875,
+      "b": 1895,
+      "text": "red"
+    },
+    {
+      "a": 1895,
+      "b": 1915,
+      "text": "But"
+    },
+    {
+      "a": 1915,
+      "b": 1935,
+      "text": "there's"
+    },
+    {
+      "a": 1935,
+      "b": 1955,
+      "text": "a"
+    },
+    {
+      "a": 1955,
+      "b": 1975,
+      "text": "downside"
+    },
+    {
+      "a": 1975,
+      "b": 1995,
+      "text": "Synesthetes"
+    },
+    {
+      "a": 1995,
+      "b": 2015,
+      "text": "can"
+    },
+    {
+      "a": 2015,
+      "b": 2035,
+      "text": "struggle"
+    },
+    {
+      "a": 2035,
+      "b": 2055,
+      "text": "with"
+    },
+    {
+      "a": 2055,
+      "b": 2075,
+      "text": "memory"
+    },
+    {
+      "a": 2075,
+      "b": 2095,
+      "text": "tasks"
+    },
+    {
+      "a": 2095,
+      "b": 2115,
+      "text": "because"
+    },
+    {
+      "a": 2115,
+      "b": 2135,
+      "text": "extra"
+    },
+    {
+      "a": 2135,
+      "b": 2155,
+      "text": "sensations"
+    },
+    {
+      "a": 2155,
+      "b": 2175,
+      "text": "overload"
+    },
+    {
+      "a": 2175,
+      "b": 2195,
+      "text": "working"
+    },
+    {
+      "a": 2195,
+      "b": 2215,
+      "text": "memory"
+    },
+    {
+      "a": 2215,
+      "b": 2235,
+      "text": "Loud"
+    },
+    {
+      "a": 2235,
+      "b": 2255,
+      "text": "noises"
+    },
+    {
+      "a": 2255,
+      "b": 2275,
+      "text": "can"
+    },
+    {
+      "a": 2275,
+      "b": 2295,
+      "text": "also"
+    },
+    {
+      "a": 2295,
+      "b": 2315,
+      "text": "trigger"
+    },
+    {
+      "a": 2315,
+      "b": 2335,
+      "text": "unexpected"
+    },
+    {
+      "a": 2335,
+      "b": 2355,
+      "text": "color"
+    },
+    {
+      "a": 2355,
+      "b": 2375,
+      "text": "flashes"
+    },
+    {
+      "a": 2375,
+      "b": 2395,
+      "text": "making"
+    },
+    {
+      "a": 2395,
+      "b": 2415,
+      "text": "busy"
+    },
+    {
+      "a": 2415,
+      "b": 2435,
+      "text": "environments"
+    },
+    {
+      "a": 2435,
+      "b": 2455,
+      "text": "overwhelming"
+    },
+    {
+      "a": 2455,
+      "b": 2475,
+      "text": "So"
+    },
+    {
+      "a": 2475,
+      "b": 2495,
+      "text": "when"
+    },
+    {
+      "a": 2495,
+      "b": 2515,
+      "text": "you"
+    },
+    {
+      "a": 2515,
+      "b": 2535,
+      "text": "see"
+    },
+    {
+      "a": 2535,
+      "b": 2555,
+      "text": "a"
+    },
+    {
+      "a": 2555,
+      "b": 2575,
+      "text": "red"
+    },
+    {
+      "a": 2575,
+      "b": 2595,
+      "text": "letter,"
+    },
+    {
+      "a": 2595,
+      "b": 2615,
+      "text": "ask"
+    },
+    {
+      "a": 2615,
+      "b": 2635,
+      "text": "yourself"
+    },
+    {
+      "a": 2635,
+      "b": 2655,
+      "text": ":"
+    },
+    {
+      "a": 2655,
+      "b": 2675,
+      "text": "is"
+    },
+    {
+      "a": 2675,
+      "b": 2695,
+      "text": "it"
+    },
+    {
+      "a": 2695,
+      "b": 2715,
+      "text": "really"
+    },
+    {
+      "a": 2715,
+      "b": 2735,
+      "text": "red"
+    },
+    {
+      "a": 2735,
+      "b": 2755,
+      "text": "or"
+    },
+    {
+      "a": 2755,
+      "b": 2775,
+      "text": "is"
+    },
+    {
+      "a": 2775,
+      "b": 2795,
+      "text": "your"
+    },
+    {
+      "a": 2795,
+      "b": 2815,
+      "text": "brain"
+    },
+    {
+      "a": 2815,
+      "b": 2835,
+      "text": "adding"
+    },
+    {
+      "a": 2835,
+      "b": 2855,
+      "text": "a"
+    },
+    {
+      "a": 2855,
+      "b": 2875,
+      "text": "sound"
+    },
+    {
+      "a": 2875,
+      "b": 2895,
+      "text": "you"
+    },
+    {
+      "a": 2895,
+      "b": 2915,
+      "text": "can't"
+    },
+    {
+      "a": 2915,
+      "b": 2935,
+      "text": "hear"
+    }
+  ]
+}

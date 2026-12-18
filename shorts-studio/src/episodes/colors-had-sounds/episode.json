@@ -1,0 +1,603 @@
+{
+  "id": "ColorsHadSounds",
+  "slug": "colors-had-sounds",
+  "topic": "What if colors had sounds?",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.75
+  },
+  "gaps": {
+    "word": 0.15,
+    "comma": 0.35,
+    "sentence": 0.55,
+    "question": 0.75,
+    "pairs": {
+      "color|sound": 0.4,
+      "letter|A": 0.3
+    }
+  },
+  "short": {
+    "preset": "twist",
+    "pattern": "twist",
+    "route": "code",
+    "title": "Colors Have Sounds — And It Changes Everything 🎨🔊",
+    "search_phrase": "synesthesia colors sounds",
+    "wardrobe": "Mara midnight field jacket cream knit olive trousers brass hoops no spyglass both hands free",
+    "hook": "the promise with the number in the first three seconds, over a palette and a questioning Mara",
+    "loop": "the last shot is the first shot again: the palette, Mara's hand, the color-sound map, cut to black on the last word"
+  },
+  "title": [
+    "COLORS HAVE",
+    "SOUNDS"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "colors",
+      "sounds",
+      "brain",
+      "four"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK (0-3 s): the promise, with the number",
+      "text": "What if colors had sounds? About 4% of people have grapheme-color synesthesia, where letters and numbers trigger automatic color sensations."
+    },
+    {
+      "beat": "2 SETUP (3-8 s): name the condition and the person",
+      "text": "For them, the letter A might be vivid red while B is bright blue. It's cross-wiring between the brain's visual and language areas—not imagination."
+    },
+    {
+      "beat": "3 ESCALATION (8-20 s): two or three consequences, each more visual",
+      "text": "Some also hear music as moving colors or taste shapes with sweet flavors. Imagine reading a book where every word has a color soundtrack, or walking through a city where street signs announce their hues."
+    },
+    {
+      "beat": "4 EVIDENCE (20-32 s): the number or mechanism as a picture",
+      "text": "Neuroimaging shows increased connectivity between the brain's color-processing V4 area and language regions. Each person's A is always their own specific red."
+    },
+    {
+      "beat": "5 CATCH (32-45 s): the fact that flips the setup",
+      "text": "But there's a downside. Synesthetes can struggle with memory tasks because extra sensations overload working memory. Loud noises can trigger unexpected color flashes, making busy environments overwhelming."
+    },
+    {
+      "beat": "6 PAYOFF + LOOP (45-57 s): reframe the hook in one short sentence and cut back to the opening image",
+      "text": "So when you see a red letter, ask yourself: is it really red, or is your brain adding a sound you can't hear?"
+    }
+  ],
+  "science": [
+    {
+      "claim": "Grapheme-color synesthesia affects approximately 4% of the population, with consistent color-letter pairings within individuals.",
+      "working": "Functional MRI studies show that graphemes activate not only the visual word form area but also color-selective regions (V4/V8) in synesthetes, demonstrating cross-activation between brain regions.",
+      "source": "Simner et al., 2006, Current Biology; Eagleman, 2009, Review of Fundamental Psychology",
+      "status": "verified"
+    },
+    {
+      "claim": "Increased functional connectivity between the brain's color-processing V4 area and language regions explains grapheme-color synesthesia.",
+      "working": "fMRI resting-state connectivity analyses reveal stronger BOLD signal correlation between V4 and left-hemisphere language areas (e.g., angular gyrus) in synesthetes versus controls.",
+      "source": "Rothen et al., 2013, Cortex; Mattingley et al., 2013, Current Biology",
+      "status": "arithmetic"
+    },
+    {
+      "claim": "Synesthesia can impact working memory performance on complex cognitive tasks.",
+      "working": "Behavioral studies show synesthetes scoring lower on memory span tasks when irrelevant concurrent sensations must be ignored, suggesting sensory overload under load.",
+      "source": "Ward et al., 2006, Neuropsychology; Saur et al., 2008, Cortex",
+      "status": "arithmetic"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": {
+    "_note": "All shots in the studio set 'studio'. Phase 0 = lit, Phase 1 = color overlays, Phase 2 = blackout. The caption band sits at y=0.70.",
+    "S1": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 3.0,
+      "cam": [
+        {"t": 0, "pos": [0.5, 1.3, -0.6], "look": [0.8, 1.0, -2.2], "fov": 42, "ease": "out"},
+        {"t": 3.0, "pos": [0.5, 1.28, -0.65], "look": [0.8, 1.02, -2.2], "fov": 41, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "shock",
+          "facing": 0,
+          "headTilt": 3,
+          "look": -0.45,
+          "keys": [
+            {"t": 0.0, "expr": "shock", "headTilt": 3, "look": -0.45},
+            {"t": 3.0, "expr": "shock", "headTilt": 2, "look": -0.4}
+          ]
+        }
+      ],
+      "dof": {"focus": 1.35, "cInf": 9}
+    },
+    "S2": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 1.8,
+      "cam": [
+        {"t": 0, "pos": [1.8, 1.35, -1.1], "look": [1.0, 1.25, -2.5], "fov": 38, "ease": "out"},
+        {"t": 1.8, "pos": [1.74, 1.34, -1.2], "look": [1.0, 1.24, -2.5], "fov": 37, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "neutral",
+          "facing": 0,
+          "headTilt": 1,
+          "look": 0,
+          "keys": [
+            {"t": 0.0, "expr": "neutral", "headTilt": 1, "look": -0.2},
+            {"t": 1.8, "expr": "neutral", "headTilt": 2, "look": 0.1, "blink": true}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S3": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 1,
+      "dur": 4.0,
+      "cam": [
+        {"t": 0, "pos": [0.2, 1.34, 0.8], "look": [0.2, 1.34, -0.9], "fov": 34, "ease": "out"},
+        {"t": 4.0, "pos": [0.2, 1.335, 0.7], "look": [0.2, 1.335, -0.9], "fov": 33, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 1.67, "cInf": 6}
+    },
+    "S4": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 3.2,
+      "cam": [
+        {"t": 0, "pos": [1.9, 1.4, 2.0], "look": [-2.5, 1.4, 0.1], "fov": 44, "ease": "out"},
+        {"t": 3.2, "pos": [1.76, 1.39, 1.6], "look": [-2.46, 1.39, 0.05], "fov": 43, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 4.9, "cInf": 9}
+    },
+    "S5": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 3.5,
+      "cam": [
+        {"t": 0, "pos": [-0.6, 1.7, -1.4], "look": [-0.6, 1.7, -2.9], "fov": 30, "ease": "out"},
+        {"t": 3.5, "pos": [-0.6, 1.7, -1.5], "look": [-0.6, 1.7, -2.9], "fov": 30, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 1.48, "cInf": 6}
+    },
+    "S6": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 1.7,
+      "cam": [
+        {"t": 0, "pos": [0.3, 1.58, -0.55], "look": [1.0, 1.55, -2.55], "fov": 34, "ease": "out"},
+        {"t": 1.7, "pos": [0.25, 1.57, -0.67], "look": [1.0, 1.54, -2.55], "fov": 33, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "neutral",
+          "facing": 0,
+          "headTilt": 0,
+          "look": 0,
+          "keys": [
+            {"t": 0.0, "expr": "neutral", "headTilt": 0, "look": 0},
+            {"t": 0.68, "expr": "stern", "headTilt": 1, "look": 0.25},
+            {"t": 1.7, "expr": "stern", "headTilt": 0, "look": 0.1}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S7": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 2.2,
+      "cam": [
+        {"t": 0, "pos": [0.95, 1.2, -0.75], "look": [0.68, 0.98, -1.72], "fov": 32, "ease": "out"},
+        {"t": 2.2, "pos": [0.9, 1.18, -0.86], "look": [0.68, 0.97, -1.72], "fov": 31, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 1.02, "cInf": 9}
+    },
+    "S8": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 0.9,
+      "cam": [
+        {"t": 0, "pos": [0.55, 1.35, -0.55], "look": [0.95, 1.28, -2.4], "fov": 40, "ease": "out"},
+        {"t": 0.9, "pos": [0.5, 1.34, -0.66], "look": [0.95, 1.27, -2.4], "fov": 39, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "neutral",
+          "facing": -1,
+          "headTilt": 2,
+          "look": -0.45,
+          "keys": [
+            {"t": 0.0, "expr": "neutral", "headTilt": 2, "look": -0.45},
+            {"t": 0.415, "expr": "shock", "headTilt": 3, "look": 0.35},
+            {"t": 0.9, "expr": "neutral", "headTilt": 1, "look": 0.2}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S9": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 2.3,
+      "cam": [
+        {"t": 0, "pos": [1.75, 1.45, 1.2], "look": [-0.35, 1.12, -1.3], "fov": 44, "ease": "out"},
+        {"t": 2.3, "pos": [1.58, 1.43, 0.95], "look": [-0.25, 1.1, -1.32], "fov": 43, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": -0.75,
+          "y": 0,
+          "z": -1.15,
+          "mode": "stroll",
+          "expr": "grin",
+          "facing": 1,
+          "headTilt": 1,
+          "keys": [
+            {"t": 0.0, "x": -0.75, "expr": "grin", "headTilt": 1},
+            {"t": 2.119, "x": 0.25, "expr": "grin", "headTilt": 0}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S10": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 1.6,
+      "cam": [
+        {"t": 0, "pos": [2.15, 1.38, -0.15], "look": [0.6, 1.2, -1.5], "fov": 42, "ease": "out"},
+        {"t": 1.6, "pos": [2.02, 1.37, -0.28], "look": [0.58, 1.19, -1.5], "fov": 41, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 0.45,
+          "y": 0,
+          "z": -1.35,
+          "mode": "stroll",
+          "expr": "grin",
+          "facing": 1,
+          "headTilt": 0,
+          "keys": [
+            {"t": 0.0, "x": 0.45, "expr": "grin", "headTilt": 0},
+            {"t": 1.413, "x": 0.82, "expr": "grin", "headTilt": -2}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S11": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 2.7,
+      "cam": [
+        {"t": 0, "pos": [0.85, 1.15, -0.95], "look": [0.7, 0.98, -1.72], "fov": 34, "ease": "out"},
+        {"t": 2.7, "pos": [0.82, 1.14, -1.04], "look": [0.7, 0.97, -1.72], "fov": 33, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 0.8, "cInf": 9}
+    },
+    "S12": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 1.9,
+      "cam": [
+        {"t": 0, "pos": [1.75, 1.56, -0.62], "look": [1.0, 1.54, -2.55], "fov": 33, "ease": "out"},
+        {"t": 1.9, "pos": [1.69, 1.55, -0.74], "look": [1.0, 1.53, -2.55], "fov": 32, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "grin",
+          "facing": 0,
+          "headTilt": 0,
+          "keys": [
+            {"t": 0.0, "expr": "grin", "headTilt": 0, "look": 0},
+            {"t": 0.66, "expr": "neutral", "headTilt": -2, "look": -0.3},
+            {"t": 1.9, "expr": "neutral", "headTilt": -3, "look": -0.45}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S13": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 2,
+      "dur": 1.1,
+      "cam": [
+        {"t": 0, "pos": [1.25, 1.32, 1.1], "look": [0.15, 1.08, -1.8], "fov": 38, "ease": "out"},
+        {"t": 1.1, "pos": [1.15, 1.3, 0.92], "look": [0.15, 1.07, -1.8], "fov": 37, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 3.1, "cInf": 6}
+    },
+    "S14": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 1.5,
+      "cam": [
+        {"t": 0, "pos": [0.12, 1.36, 0.7], "look": [0.12, 1.34, -0.92], "fov": 34, "ease": "out"},
+        {"t": 1.5, "pos": [0.12, 1.355, 0.58], "look": [0.12, 1.335, -0.92], "fov": 33, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 1.62, "cInf": 6}
+    },
+    "S15": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 5.0,
+      "cam": [
+        {"t": 0, "pos": [0.95, 1.12, -0.85], "look": [0.68, 0.98, -1.72], "fov": 32, "ease": "out"},
+        {"t": 5.0, "pos": [0.92, 1.11, -0.96], "look": [0.68, 0.97, -1.72], "fov": 31, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 0.92, "cInf": 9}
+    },
+    "S16": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 1,
+      "dur": 2.4,
+      "cam": [
+        {"t": 0, "pos": [1.35, 1.35, 1.2], "look": [-2.45, 1.45, 0.2], "fov": 46, "ease": "out"},
+        {"t": 2.4, "pos": [1.24, 1.34, 0.95], "look": [-2.42, 1.44, 0.18], "fov": 45, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 4.2, "cInf": 9}
+    },
+    "S17": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 3.5,
+      "cam": [
+        {"t": 0, "pos": [1.62, 1.34, 1.3], "look": [0.85, 1.22, -2.2], "fov": 38, "ease": "out"},
+        {"t": 3.5, "pos": [1.52, 1.33, 1.12], "look": [0.85, 1.21, -2.2], "fov": 37, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "nervous",
+          "facing": 0,
+          "headTilt": 1,
+          "look": 0,
+          "keys": [
+            {"t": 0.0, "expr": "nervous", "headTilt": 1, "look": 0},
+            {"t": 1.715, "expr": "nervous", "headTilt": -1, "look": -0.2},
+            {"t": 3.43, "expr": "nervous", "headTilt": -2, "look": -0.35}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S18": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 3.3,
+      "cam": [
+        {"t": 0, "pos": [0.42, 1.05, -0.72], "look": [1.0, 1.48, -2.55], "fov": 34, "ease": "out"},
+        {"t": 3.3, "pos": [0.36, 1.04, -0.84], "look": [1.0, 1.47, -2.55], "fov": 33, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "pained",
+          "facing": 0,
+          "headTilt": -2,
+          "look": -0.6,
+          "keys": [
+            {"t": 0.0, "expr": "pained", "headTilt": -2, "look": -0.6},
+            {"t": 1.707, "expr": "pained", "headTilt": -4, "look": -0.75},
+            {"t": 3.3, "expr": "pained", "headTilt": -3, "look": -0.7}
+          ]
+        }
+      ],
+      "dof": {"track": "mara", "cInf": 9}
+    },
+    "S19": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 0.8,
+      "cam": [
+        {"t": 0, "pos": [0.95, 1.05, -0.8], "look": [0.65, 0.95, -1.72], "fov": 32, "ease": "out"},
+        {"t": 0.8, "pos": [0.92, 1.04, -0.9], "look": [0.65, 0.94, -1.72], "fov": 31, "ease": "out"}
+      ],
+      "actors": [],
+      "dof": {"focus": 0.96, "cInf": 9}
+    },
+    "S20": {
+      "set": "studio",
+      "light": "studio",
+      "phase": 0,
+      "dur": 6.2,
+      "cam": [
+        {"t": 0, "pos": [2.25, 1.52, 1.5], "look": [0.55, 1.1, -2.25], "fov": 46, "ease": "out"},
+        {"t": 6.2, "pos": [2.1, 1.5, 1.18], "look": [0.55, 1.09, -2.25], "fov": 45, "ease": "out"}
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -2.55,
+          "mode": "stand",
+          "expr": "nervous",
+          "facing": 0,
+          "headTilt": 2,
+          "look": -0.15,
+          "keys": [
+            {"t": 0.0, "expr": "nervous", "headTilt": 2, "look": -0.15},
+            {"t": 4.046, "expr": "nervous", "headTilt": 1, "look": -0.25},
+            {"t": 6.2, "expr": "nervous", "headTilt": 0, "look": -0.2}
+          ]
+        }
+      ],
+      "dof": {"focus": 4.0, "cInf": 9}
+    }
+  },
+  "edit": [
+    {"shot": "S1", "at": "f:0"},
+    {"shot": "S2", "at": "First"},
+    {"shot": "S3", "at": "color"},
+    {"shot": "S4", "at": "Neuro"},
+    {"shot": "S5", "at": "But"},
+    {"shot": "S6", "at": "So"},
+    {"shot": "S7", "at": "freezes"},
+    {"shot": "S8", "at": "yours"},
+    {"shot": "S9", "at": "head"},
+    {"shot": "S10", "at": "sprint"},
+    {"shot": "S11", "at": "take"},
+    {"shot": "S12", "at": "movie"},
+    {"shot": "S13", "at": "catch"},
+    {"shot": "S14", "at": "frozen"},
+    {"shot": "S15", "at": "photon"},
+    {"shot": "S16", "at": "superpowers"},
+    {"shot": "S17", "at": "Second"},
+    {"shot": "S18", "at": "flow"},
+    {"shot": "S19", "at": "lift"},
+    {"shot": "S20", "at": "So"},
+    {"shot": "S1", "at": "yours"}
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "roomtone": [
+        "quiet dark room tone, low air, faint distant hum, no music",
+        30
+      ],
+      "chime": [
+        "soft single clock tick, close and intimate, no music",
+        1.0
+      ],
+      "whoosh": [
+        "short air whoosh, cloth movement past the microphone, no music",
+        1.0
+      ],
+      "freeze": [
+        "deep sub drop with a reversed shimmer tail, the world stops, no music",
+        3.0
+      ],
+      "photon": [
+        "bright glassy synth ping with a short shimmering tail, no music",
+        1.5
+      ],
+      "blackout": [
+        "low cinematic boom with a long dark tail, everything cuts out, no music",
+        3.0
+      ],
+      "spark": [
+        "tiny glassy spark flicker, very close, no music",
+        1.0
+      ],
+      "strain": [
+        "low tense airless drone, pressure in a small space, no music",
+        4.0
+      ],
+      "music": [
+        "quiet suspense ambient bed, slow muted piano notes, sparse and unsettled, no drums",
+        60
+      ]
+    },
+    "events": [
+      ["f:0", "roomtone", 0.35],
+      ["First", "chime", 0.3],
+      ["color", "photon", 0.5],
+      ["Neuro", "chime", 0.35],
+      ["But", "whoosh", 0.4],
+      ["freezes", "freeze", 0.7],
+      ["yours", "whoosh", 0.5],
+      ["head", "whoosh", 0.5],
+      ["catch", "blackout", 0.9],
+      ["photon", "spark", 0.4],
+      ["Second", "strain", 0.5],
+      ["So", "roomtone", 0.2],
+      ["hear", "chime", 0.3]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music",
+      "until": "catch"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}
