@@ -1,0 +1,103 @@
+{
+  "id": "MoonFingernailsV2",
+  "slug": "moon-fingernails-v2",
+  "topic": "The Moon is leaving at fingernail speed",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": { "engine": "kokoro", "id": "am_liam", "speed": 0.8 },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "The Moon is leaving at fingernail speed",
+    "search_phrase": "moon leaving fingernail speed",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "the Moon is leaving at about the speed your fingernails grow, stated as fact over the frozen study",
+    "loop": "the last words play over S1 again: Mara in the frozen study, the opening image, now smiling at the lens"
+  },
+  "title": ["THE MOON IS", "LEAVING"],
+  "captions": { "on": true, "maxWords": 2, "accent": ["moon", "fingernails", "38", "spin"], "size": 104, "y": 0.7 },
+  "cards": [
+    { "at": "S3", "dur": 2.6, "kind": "number", "title": "THE MOON DRIFTS", "value": "3.8", "unit": "cm", "note": "farther from Earth every year" },
+    { "at": "S5", "dur": 1.6, "kind": "ruler", "title": "ONE YEAR OF DRIFT", "value": "3.8 cm", "ticks": [{ "at": 0, "label": "0" }, { "at": 0.5, "label": "2 cm" }, { "at": 1, "label": "4 cm" }], "valueAt": 0.95, "note": "fingernails: about 3.5 cm a year" },
+    { "at": "S7", "dur": 1.8, "kind": "versus", "title": "WHO STEALS THE SPIN?", "left": { "label": "MOON'S ORBIT", "value": "HIGHER" }, "right": { "label": "EARTH'S SPIN", "value": "SLOWER" }, "note": "the bulge pulls the Moon forward" },
+    { "at": "S10", "dur": 2.3, "kind": "timeline", "title": "OUR DAY IS GETTING LONGER", "value": "+1.8 ms / century", "ticks": [{ "at": 0, "label": "NOW" }, { "at": 0.5, "label": "+1 CENTURY" }, { "at": 1, "label": "FAR FUTURE" }], "valueAt": 0.04, "note": "about 1.8 ms slower every century" }
+  ],
+  "script": [
+    { "beat": "1 HOOK: the promise", "text": "The Moon is leaving you at about" },
+    { "beat": "2 HOOK: the comparison", "text": "the speed your fingernails grow." },
+    { "beat": "3 NUMBER: the drift", "text": "Every year, it drifts three point eight centimeters farther out." },
+    { "beat": "4 SETUP: the drag", "text": "Earth's spin drags its ocean" },
+    { "beat": "5 SETUP: the bulge", "text": "bulge ahead of the Moon." },
+    { "beat": "6 TURN: the tug", "text": "That bulge tugs the Moon forward, lifting its" },
+    { "beat": "7 TURN: slowing the day", "text": "orbit and slowing our day." },
+    { "beat": "8 TURN: not escaping", "text": "It isn't escaping." },
+    { "beat": "9 PAYOFF: stealing spin", "text": "It's stealing Earth's spin." },
+    { "beat": "10 PAYOFF: longer day", "text": "Our day is getting longer too." },
+    { "beat": "11 LOOP SETUP: trim your nails", "text": "So every time you trim your nails," },
+    { "beat": "12 LOOP: farther away", "text": "the Moon is a little farther away." }
+  ],
+  "science": [
+    { "claim": "The Moon recedes from Earth by about 3.8 cm per year.", "working": "Lunar laser ranging measures the Moon's recession at about 3.8 cm per year. The lasers reflect off retroreflector arrays left by Apollo and Lunokhod.", "source": "NASA lunar laser ranging", "status": "verified" },
+    { "claim": "Tidal friction transfers Earth's spin angular momentum to the Moon's orbit, raising the orbit and slowing our day.", "working": "Earth's rotation drags the tidal bulge slightly ahead of the Moon. That bulge's gravity tugs the Moon forward, adding energy to its orbit, while the drag slows Earth's spin.", "source": "NASA tidal mechanics and lunar laser ranging", "status": "verified" },
+    { "claim": "Human fingernails grow at roughly the same rate, about 3.5 cm per year.", "working": "Fingernails average about 3.5 mm per month, or roughly 4.2 cm per year; the comparison is an order-of-magnitude rate, not a measured ratio.", "source": "dermatology reference for nail growth rate", "status": "arithmetic" },
+    { "claim": "The length of Earth's day is increasing as the Moon recedes.", "working": "The day lengthens by roughly 1.8 milliseconds per century on average, as the same tidal torque that lifts the Moon's orbit steals Earth's spin.", "source": "NASA tidal mechanics and lunar laser ranging", "status": "verified" }
+  ],
+  "cast": ["mara"],
+  "shots": [
+    { "id": "S1", "size": "medium", "set": "stillroom", "key": 27, "note": "hook and loop: Mara at the desk in the frozen study" },
+    { "id": "S2", "size": "close", "set": "stillroom", "key": 30, "note": "close on Mara glancing down at her fingernails" },
+    { "id": "S3", "size": "insert", "set": "studio", "key": 55, "note": "desk insert: tiny paper stack, ruler and moon globe; number card 3.8 cm" },
+    { "id": "S4", "size": "medium", "set": "studio", "key": 27, "note": "Mara in the studio explains the drag; 0.84 m stack on the desk" },
+    { "id": "S5", "size": "insert", "set": "studio", "key": 25, "note": "insert: moon globe and 0.84 m stack; ruler card" },
+    { "id": "S6", "size": "insert", "set": "studio", "key": 40, "note": "insert: the 4 m paper stack tower lifts up the wall" },
+    { "id": "S7", "size": "insert", "set": "stillroom", "key": 30, "note": "insert: stillroom blackout, one spark left" },
+    { "id": "S8", "size": "close", "set": "studio", "key": 20, "note": "close on Mara, wry: it isn't escaping" },
+    { "id": "S9", "size": "insert", "set": "void", "key": 30, "note": "void phase 4 insert: paper column rising to the yellow Moon orb; versus card" },
+    { "id": "S10", "size": "insert", "set": "stillroom", "key": 38, "note": "insert: photon streak across the dark stillroom; timeline card" },
+    { "id": "S11", "size": "insert", "set": "stillroom", "key": 30, "note": "insert: single spark in the near-dark stillroom" },
+    { "id": "S12", "size": "medium", "set": "studio", "key": 21, "note": "Mara strolls across the studio; cuts back to S1 for the last words" }
+  ],
+  "edit": [
+    { "shot": "S1", "at": "f:0" },
+    { "shot": "S2", "at": "speed" },
+    { "shot": "S3", "at": "Every" },
+    { "shot": "S4", "at": "Earth's" },
+    { "shot": "S5", "at": "bulge" },
+    { "shot": "S6", "at": "That" },
+    { "shot": "S7", "at": "orbit" },
+    { "shot": "S8", "at": "It" },
+    { "shot": "S9", "at": "It's" },
+    { "shot": "S10", "at": "Our" },
+    { "shot": "S11", "at": "So" },
+    { "shot": "S12", "at": "the" },
+    { "shot": "S1", "at": "away" }
+  ],
+  "fx": [],
+  "sound": {
+    "clips": {
+      "night": { "engine": "freesound", "id": 877973, "search": "low wind ambience empty quiet", "seconds": 30 },
+      "whoosh": { "engine": "freesound", "id": 60007, "search": "single soft whoosh air", "seconds": 1.0 },
+      "glint": { "engine": "freesound", "id": 879786, "search": "glass ping notification", "seconds": 1.5 },
+      "drone": { "engine": "freesound", "id": 541029, "search": "very low frequency impact", "seconds": 2.5 },
+      "music": { "engine": "freesound", "id": 834036, "search": "synth ambient pad", "seconds": 30 }
+    },
+    "events": [
+      ["f:0", "night", 0.3],
+      ["speed", "whoosh", 0.45],
+      ["Every", "whoosh", 0.55],
+      ["Earth's", "whoosh", 0.5],
+      ["bulge", "glint", 0.6],
+      ["That", "whoosh", 0.5],
+      ["orbit", "whoosh", 0.55],
+      ["stealing", "drone", 0.7],
+      ["longer", "whoosh", 0.45],
+      ["trim", "whoosh", 0.4]
+    ],
+    "repeats": [],
+    "music": { "clip": "music", "until": "trim#1" },
+    "levels": { "sfx_lu": -5.0, "music_lu": -10.5 }
+  }
+}

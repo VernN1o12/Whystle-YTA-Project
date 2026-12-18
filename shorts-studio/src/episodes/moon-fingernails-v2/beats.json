@@ -1,0 +1,112 @@
+{
+  "beats": [
+    {
+      "beat": "1 HOOK: the promise",
+      "caption": "The Moon is leaving you at about",
+      "see": "Mara at the desk in the frozen study, the warm window shaft crossing the stopped room",
+      "set": "stillroom", "framing": "medium", "shots": ["S1"], "phase": 0,
+      "action": "Mara lifts her eyes from the stopped clock toward the lens while the camera settles",
+      "device": "stillroom phase 0 frozen room: mug mid-fall, dust in the shaft, stopped wall clock",
+      "proof": "Opening hook picture; the stopped room sets up the day-length payoff and returns as the loop."
+    },
+    {
+      "beat": "2 HOOK: the comparison",
+      "caption": "the speed your fingernails grow.",
+      "see": "Close on Mara's face as she glances down at her fingernails",
+      "set": "stillroom", "framing": "close", "shots": ["S2"], "phase": 0,
+      "action": "Her eyes drop to her hand and a grin starts at the corner of her mouth",
+      "device": "stillroom close-up with expression keys neutral to smile to grin",
+      "proof": "Names the fingernail comparison in the first 4 s, before the number card arrives."
+    },
+    {
+      "beat": "3 NUMBER: the drift",
+      "caption": "Every year, it drifts three point eight centimeters farther out.",
+      "see": "Insert: a tiny paper stack on the studio desk between the ruler and the moon globe",
+      "set": "studio", "framing": "insert", "shots": ["S3"], "phase": 1,
+      "action": "The camera eases in over the desk while the number card slides down over the top third",
+      "device": "studio phase 1 insert (stack of 1.3 cm, ruler, moon globe) with a number card on S3",
+      "proof": "Number card on S3 shows 3.8 cm; the ruler and the little paper stack stage the yearly scale."
+    },
+    {
+      "beat": "4 SETUP: the drag",
+      "caption": "Earth's spin drags its ocean",
+      "see": "Mara in the warm studio, three-quarter medium, holding her note",
+      "set": "studio", "framing": "medium", "shots": ["S4"], "phase": 2,
+      "action": "Mara turns her note toward the desk and sweeps her free hand along the paper stack",
+      "device": "studio phase 2 desk with the 0.84 m paper stack behind Mara, paper prop",
+      "proof": "Mara explains the drag in her own words; the growing stack keeps the drift on screen."
+    },
+    {
+      "beat": "5 SETUP: the bulge",
+      "caption": "bulge ahead of the Moon.",
+      "see": "Insert: the moon globe, ruler and the 0.84 m paper stack on the desk",
+      "set": "studio", "framing": "insert", "shots": ["S5"], "phase": 2,
+      "action": "Slow push in on the moon globe while the ruler card marks the year's drift",
+      "device": "studio phase 2 desk insert with a ruler card on S5",
+      "proof": "Ruler card on S5 marks 3.8 cm on a 0 to 4 cm axis, so the number and unit stay one caption."
+    },
+    {
+      "beat": "6 TURN: the tug",
+      "caption": "That bulge tugs the Moon forward, lifting its",
+      "see": "Insert: the 4 m paper stack towering up the studio wall toward the shelf",
+      "set": "studio", "framing": "insert", "shots": ["S6"], "phase": 3,
+      "action": "The camera tilts up the tall paper stack as it rises out of the desk",
+      "device": "studio phase 3 four-metre paper stack insert",
+      "proof": "The exaggerated stack visualises the orbit lifting; no number is spoken on this beat."
+    },
+    {
+      "beat": "7 TURN: slowing the day",
+      "caption": "orbit and slowing our day.",
+      "see": "Insert: the stillroom light drains away into a near-black frame",
+      "set": "stillroom", "framing": "insert", "shots": ["S7"], "phase": 1,
+      "action": "The lamp glow and window beam fade out, leaving only faint dust in the dark",
+      "device": "stillroom phase 1 blackout insert with a versus card on S7",
+      "proof": "Versus card on S7 sets the Moon's higher orbit against Earth's slower spin."
+    },
+    {
+      "beat": "8 TURN: not escaping",
+      "caption": "It isn't escaping.",
+      "see": "Close on Mara in the bright studio, flat and wry, note held low",
+      "set": "studio", "framing": "close", "shots": ["S8"], "phase": 0,
+      "action": "She tilts her head, glances aside, then gives a small knowing smile",
+      "device": "studio phase 0 close-up with head-tilt and expression keys",
+      "proof": "The turn lands on Mara's face; no number is spoken on this beat."
+    },
+    {
+      "beat": "9 PAYOFF: stealing spin",
+      "caption": "It's stealing Earth's spin.",
+      "see": "Insert: in the void, the paper column rises to the great yellow Moon orb",
+      "set": "void", "framing": "insert", "shots": ["S9"],
+      "action": "Slow drift toward the yellow orb above the pale paper column",
+      "device": "void phase 4 paper column insert",
+      "proof": "The paper column runs from the void floor to the bottom of the yellow orb, the Moon itself."
+    },
+    {
+      "beat": "10 PAYOFF: longer day",
+      "caption": "Our day is getting longer too.",
+      "see": "Insert: a bright photon streak crossing the lit stillroom",
+      "set": "stillroom", "framing": "insert", "shots": ["S10"], "phase": 2,
+      "action": "The streak creeps left across the bright frame as the camera pushes in",
+      "device": "stillroom phase 2 photon streak insert with a timeline card on S10",
+      "proof": "Timeline card on S10 carries +1.8 ms per century, proving the day lengthens."
+    },
+    {
+      "beat": "11 LOOP SETUP: trim your nails",
+      "caption": "So every time you trim your nails,",
+      "see": "Insert: a single spark glowing in the near-dark stillroom",
+      "set": "stillroom", "framing": "insert", "shots": ["S11"], "phase": 3,
+      "action": "The lone spark holds steady while the dark room barely shows around it",
+      "device": "stillroom phase 3 single spark insert",
+      "proof": "Quiet picture before the closing line; no number is spoken on this beat."
+    },
+    {
+      "beat": "12 LOOP: farther away",
+      "caption": "the Moon is a little farther away.",
+      "see": "Mara strolls across the warm studio floor toward the desk, then turns to the lens",
+      "set": "studio", "framing": "medium", "shots": ["S12"], "phase": 0,
+      "action": "Mara walks left to right across the studio; the last words cut back to S1",
+      "device": "studio phase 0 stroll body-action shot, then loop back to S1",
+      "proof": "Body-action shot; the film cuts to S1 for the final words, so the opening image returns."
+    }
+  ]
+}

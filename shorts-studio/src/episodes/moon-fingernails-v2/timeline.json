@@ -1,0 +1,496 @@
+{
+ "slug": "moon-fingernails-v2",
+ "title": "THE MOON IS LEAVING",
+ "format": "shorts",
+ "fps": 30,
+ "total": 790,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 54,
+   "t0": 0,
+   "t1": 54,
+   "line": "The Moon is leaving you at about"
+  },
+  {
+   "shot": "S2",
+   "a": 54,
+   "b": 115,
+   "t0": 0,
+   "t1": 61,
+   "line": "the speed your fingernails grow."
+  },
+  {
+   "shot": "S3",
+   "a": 115,
+   "b": 224,
+   "t0": 0,
+   "t1": 109,
+   "line": "Every year, it drifts three point eight centimeters farther out."
+  },
+  {
+   "shot": "S4",
+   "a": 224,
+   "b": 278,
+   "t0": 0,
+   "t1": 54,
+   "line": "Earth's spin drags its ocean"
+  },
+  {
+   "shot": "S5",
+   "a": 278,
+   "b": 328,
+   "t0": 0,
+   "t1": 50,
+   "line": "bulge ahead of the Moon."
+  },
+  {
+   "shot": "S6",
+   "a": 328,
+   "b": 407,
+   "t0": 0,
+   "t1": 79,
+   "line": "That bulge tugs the Moon forward, lifting its"
+  },
+  {
+   "shot": "S7",
+   "a": 407,
+   "b": 464,
+   "t0": 0,
+   "t1": 57,
+   "line": "orbit and slowing our day."
+  },
+  {
+   "shot": "S8",
+   "a": 464,
+   "b": 507,
+   "t0": 0,
+   "t1": 43,
+   "line": "It isn't escaping."
+  },
+  {
+   "shot": "S9",
+   "a": 507,
+   "b": 566,
+   "t0": 0,
+   "t1": 59,
+   "line": "It's stealing Earth's spin."
+  },
+  {
+   "shot": "S10",
+   "a": 566,
+   "b": 642,
+   "t0": 0,
+   "t1": 76,
+   "line": "Our day is getting longer too."
+  },
+  {
+   "shot": "S11",
+   "a": 642,
+   "b": 704,
+   "t0": 0,
+   "t1": 62,
+   "line": "So every time you trim your nails,"
+  },
+  {
+   "shot": "S12",
+   "a": 704,
+   "b": 746,
+   "t0": 0,
+   "t1": 42,
+   "line": "the Moon is a little farther"
+  },
+  {
+   "shot": "S1",
+   "a": 746,
+   "b": 790,
+   "t0": 0,
+   "t1": 44,
+   "line": "away."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium",
+   "key": 27,
+   "len": 54,
+   "first": 0,
+   "line": "The Moon is leaving you at about",
+   "note": "hook and loop: Mara at the desk in the frozen study"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 30,
+   "len": 61,
+   "first": 54,
+   "line": "the speed your fingernails grow.",
+   "note": "close on Mara glancing down at her fingernails"
+  },
+  {
+   "id": "S3",
+   "size": "insert",
+   "key": 55,
+   "len": 109,
+   "first": 115,
+   "line": "Every year, it drifts three point eight centimeters farther out.",
+   "note": "desk insert: tiny paper stack, ruler and moon globe; number card 3.8 cm"
+  },
+  {
+   "id": "S4",
+   "size": "medium",
+   "key": 27,
+   "len": 54,
+   "first": 224,
+   "line": "Earth's spin drags its ocean",
+   "note": "Mara in the studio explains the drag; 0.84 m stack on the desk"
+  },
+  {
+   "id": "S5",
+   "size": "insert",
+   "key": 25,
+   "len": 50,
+   "first": 278,
+   "line": "bulge ahead of the Moon.",
+   "note": "insert: moon globe and 0.84 m stack; ruler card"
+  },
+  {
+   "id": "S6",
+   "size": "insert",
+   "key": 40,
+   "len": 79,
+   "first": 328,
+   "line": "That bulge tugs the Moon forward, lifting its",
+   "note": "insert: the 4 m paper stack tower lifts up the wall"
+  },
+  {
+   "id": "S7",
+   "size": "insert",
+   "key": 30,
+   "len": 57,
+   "first": 407,
+   "line": "orbit and slowing our day.",
+   "note": "insert: stillroom blackout, one spark left"
+  },
+  {
+   "id": "S8",
+   "size": "close",
+   "key": 20,
+   "len": 43,
+   "first": 464,
+   "line": "It isn't escaping.",
+   "note": "close on Mara, wry: it isn't escaping"
+  },
+  {
+   "id": "S9",
+   "size": "insert",
+   "key": 30,
+   "len": 59,
+   "first": 507,
+   "line": "It's stealing Earth's spin.",
+   "note": "void phase 4 insert: paper column rising to the yellow Moon orb; versus card"
+  },
+  {
+   "id": "S10",
+   "size": "insert",
+   "key": 38,
+   "len": 76,
+   "first": 566,
+   "line": "Our day is getting longer too.",
+   "note": "insert: photon streak across the dark stillroom; timeline card"
+  },
+  {
+   "id": "S11",
+   "size": "insert",
+   "key": 30,
+   "len": 62,
+   "first": 642,
+   "line": "So every time you trim your nails,",
+   "note": "insert: single spark in the near-dark stillroom"
+  },
+  {
+   "id": "S12",
+   "size": "medium",
+   "key": 21,
+   "len": 42,
+   "first": 704,
+   "line": "the Moon is a little farther",
+   "note": "Mara strolls across the studio; cuts back to S1 for the last words"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "moon-fingernails-v2/voice.wav"
+ },
+ "captions": [
+  {
+   "a": 7,
+   "b": 19,
+   "text": "The Moon"
+  },
+  {
+   "a": 19,
+   "b": 34,
+   "text": "is leaving"
+  },
+  {
+   "a": 34,
+   "b": 45,
+   "text": "you at"
+  },
+  {
+   "a": 45,
+   "b": 56,
+   "text": "about the"
+  },
+  {
+   "a": 56,
+   "b": 72,
+   "text": "speed your"
+  },
+  {
+   "a": 72,
+   "b": 117,
+   "text": "fingernails grow"
+  },
+  {
+   "a": 117,
+   "b": 135,
+   "text": "Every year"
+  },
+  {
+   "a": 135,
+   "b": 151,
+   "text": "it drifts"
+  },
+  {
+   "a": 151,
+   "b": 192,
+   "text": "3.8 cm"
+  },
+  {
+   "a": 192,
+   "b": 226,
+   "text": "farther out"
+  },
+  {
+   "a": 226,
+   "b": 249,
+   "text": "Earth's spin"
+  },
+  {
+   "a": 249,
+   "b": 266,
+   "text": "drags its"
+  },
+  {
+   "a": 266,
+   "b": 291,
+   "text": "ocean bulge"
+  },
+  {
+   "a": 291,
+   "b": 301,
+   "text": "ahead of"
+  },
+  {
+   "a": 301,
+   "b": 330,
+   "text": "the Moon"
+  },
+  {
+   "a": 330,
+   "b": 351,
+   "text": "That bulge"
+  },
+  {
+   "a": 351,
+   "b": 366,
+   "text": "tugs the"
+  },
+  {
+   "a": 366,
+   "b": 392,
+   "text": "Moon forward"
+  },
+  {
+   "a": 392,
+   "b": 409,
+   "text": "lifting its"
+  },
+  {
+   "a": 409,
+   "b": 426,
+   "text": "orbit and"
+  },
+  {
+   "a": 426,
+   "b": 443,
+   "text": "slowing our"
+  },
+  {
+   "a": 443,
+   "b": 466,
+   "text": "day"
+  },
+  {
+   "a": 466,
+   "b": 477,
+   "text": "It isn't"
+  },
+  {
+   "a": 477,
+   "b": 509,
+   "text": "escaping"
+  },
+  {
+   "a": 509,
+   "b": 532,
+   "text": "It's stealing"
+  },
+  {
+   "a": 532,
+   "b": 568,
+   "text": "Earth's spin"
+  },
+  {
+   "a": 568,
+   "b": 582,
+   "text": "Our day"
+  },
+  {
+   "a": 582,
+   "b": 598,
+   "text": "is getting"
+  },
+  {
+   "a": 598,
+   "b": 644,
+   "text": "longer too"
+  },
+  {
+   "a": 644,
+   "b": 660,
+   "text": "So every"
+  },
+  {
+   "a": 660,
+   "b": 675,
+   "text": "time you"
+  },
+  {
+   "a": 675,
+   "b": 687,
+   "text": "trim your"
+  },
+  {
+   "a": 687,
+   "b": 706,
+   "text": "nails"
+  },
+  {
+   "a": 706,
+   "b": 722,
+   "text": "the Moon"
+  },
+  {
+   "a": 722,
+   "b": 727,
+   "text": "is a"
+  },
+  {
+   "a": 727,
+   "b": 748,
+   "text": "little farther"
+  },
+  {
+   "a": 748,
+   "b": 784,
+   "text": "away"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "moon",
+   "fingernails",
+   "38",
+   "spin"
+  ]
+ },
+ "cards": [
+  {
+   "a": 115,
+   "b": 193,
+   "kind": "number",
+   "title": "THE MOON DRIFTS",
+   "value": "3.8",
+   "unit": "cm",
+   "note": "farther from Earth every year"
+  },
+  {
+   "a": 278,
+   "b": 326,
+   "kind": "ruler",
+   "title": "ONE YEAR OF DRIFT",
+   "value": "3.8 cm",
+   "ticks": [
+    {
+     "at": 0,
+     "label": "0"
+    },
+    {
+     "at": 0.5,
+     "label": "2 cm"
+    },
+    {
+     "at": 1,
+     "label": "4 cm"
+    }
+   ],
+   "valueAt": 0.95,
+   "note": "fingernails: about 3.5 cm a year"
+  },
+  {
+   "a": 407,
+   "b": 461,
+   "kind": "versus",
+   "title": "WHO STEALS THE SPIN?",
+   "left": {
+    "label": "MOON'S ORBIT",
+    "value": "HIGHER"
+   },
+   "right": {
+    "label": "EARTH'S SPIN",
+    "value": "SLOWER"
+   },
+   "note": "the bulge pulls the Moon forward"
+  },
+  {
+   "a": 566,
+   "b": 635,
+   "kind": "timeline",
+   "title": "OUR DAY IS GETTING LONGER",
+   "value": "+1.8 ms / century",
+   "ticks": [
+    {
+     "at": 0,
+     "label": "NOW"
+    },
+    {
+     "at": 0.5,
+     "label": "+1 CENTURY"
+    },
+    {
+     "at": 1,
+     "label": "FAR FUTURE"
+    }
+   ],
+   "valueAt": 0.04,
+   "note": "about 1.8 ms slower every century"
+  }
+ ]
+}
