@@ -55,3 +55,15 @@ Format: date — options — choice — why — how to undo.
   engine and the authoring contract that those episodes would be built against. Re-authoring twice
   wastes render time on a $0 budget.
 - Undo: set the statuses back in `queue.json`.
+
+## 2026-12-18 / 2026-12-22 — V5 `moon-fingernails-v2`
+- Options: edit v1 in place; snapshot v1 and build `moon-fingernails-v2` as a new episode.
+- Choice: kept v1 source untouched and authored v2 by hand through the beat-sheet contract
+  (`beats.json` -> `shots.json` -> `timeline.json`), reusing v1 script text, cached voice, sfx and
+  4 science claims; added loop to S1, 3 sets, 4 cards (S3/S5/S7/S10) and 7 inserts; reframed
+  S4/S8/S10/S12 after board review and moved the versus card out of the void look.
+- Why: task 5 requires a new episode while preserving old work; reusing audio keeps cost at $0 and
+  makes the before/after comparison about visuals only. Storyboard review fixed composition before
+  the long render.
+- Undo: `git revert 38bd289` plus the V5 commits (`bc8999e`, `fd13a78`, `7648af1`, `8e6795c`); v1
+  snapshot stays in ignored `out/moon-fingernails-v1/`.

@@ -4,43 +4,37 @@ Updated: 2026-12-22
 Branch: `automation-v1`
 
 ## Current task
-Task 5 (V5): build `moon-fingernails-v2` as a NEW episode (keep v1). Authoring, gates, stills and
-the first full render are done; the run stopped at publish-kit because `out/<slug>/publish.json`
-was missing. The publish kit is now authored and passes `shortscheck --publish`; the next run
-re-renders the same source end to end to leave a clean `status.json`, then writes `v5.md`.
+Task 5 (V5) complete. Next: infra + task 6 (Phase 6 nightly job). Need `scripts/resume_agent.py`
+(lock file, 2-hour max, log `out/automation/resume.log`, quiet exit on limit error), Windows Task
+Scheduler task `WhystleAgentResume` every 3 h 08:00-23:00 with wake, project-level `opencode.json`
+deny rules (only ADD; never loosen), and the nightly job (next brief -> author -> render -> verify ->
+private upload -> notify) with wake/lid-closed test. Until `out/automation/OWNER_APPROVED_V2` exists:
+nightly scheduler stays unregistered and at most 3 episodes/week, only passing-gate briefs, private
+uploads only.
 
 ## Last finished step
-Task 5 step 4b (first full render):
-- `run_episode.py moon-fingernails-v2 --from gates` ran gates, voice, plan, stills, sound, render,
-  master, verify, look-variety, thumbnail; all passed.
-- Final master: `out/moon-fingernails-v2/moon-fingernails-v2-final.mp4`, 26.8 s, 1080x1920,
-  -14.0 LUFS, -1.5 dBTP, 27.3 cuts/min, 13 segments, 0 credits. `verify.py` ok.
-- Render: 3 chunks (0-287, 288-575, 576-789) at concurrency 2: 70.4 + 74.2 + 58.1 = 202.7 s.
-  Stills 148.0 s, master 8.9 s, verify 2.5 s, look-variety 2.1 s, thumbnail 11.9 s.
-- `look_variety.py`: 26.8 s, 23 shots detected (49 cuts/min), 9 distinct looks, 21% near-static;
-  target 6 looks for snap: PASS.
-- publish-kit failed only because `out/moon-fingernails-v2/publish.json` did not exist (not a gate
-  or render failure). Authored it now (3 titles, one recommended; description 3 lines; 10 tags;
-  first tag exact search phrase). `shortscheck.py moon-fingernails-v2 --publish`: 0 errors,
-  0 warnings.
-- Commits this task: `bc8999e`, `fd13a78`, `7648af1`, `8e6795c`, `8b8df1f`.
+Task 5 complete:
+- Clean rerun `python -X utf8 ../scripts/run_episode.py moon-fingernails-v2 --from gates` finished
+  2026-12-22 06:36:23: state `ok`, all 12 stages exit 0, `publish-kit` passed.
+- `out/automation/v5.md` written (`38bd289`): before/after table + stage timings + preservation check.
+- v1 source hashes match snapshot; v1 artifacts untouched. No upload attempted.
+- Earlier V5 commits: `bc8999e`, `fd13a78`, `7648af1`, `8e6795c`, `8b8df1f`, `d7d6979`.
 
 ## Next step
-1. From `shorts-studio` re-run the pipeline for a clean final status:
-   `python -X utf8 ../scripts/run_episode.py moon-fingernails-v2 --from gates`
-   (about 7 min: stills ~148 s, render ~203 s, master/verify/look/thumbnail/publish ~30 s).
-2. Then write `out/automation/v5.md` with before/after numbers. v1 snapshot in
-   `out/moon-fingernails-v1/`: 26.8 s, -14.0 LUFS, -1.5 dBTP, 10 shots, 20.5 cuts/min,
-   visual_check FAIL on 6 rules (looks 1, inserts 0%, bucket 100%, cards 0, devices 1,
-   body-action 0). v2: 12 shots + loop, 27.3 cuts/min, looks 10, inserts 58%, bucket 17%,
-   cards 4, devices 12, body-action 1, visual_check PASS.
-3. Confirm `src/episodes/moon-fingernails/`, `out/moon-fingernails/`, `public/moon-fingernails/`
-   unchanged vs their snapshot; commit v5.md and update AGENT_STATE/HANDOFF/DECISIONS.
+1. Inspect existing automation scripts (`run_episode.py`, `author_episode.py`, `next_brief.py`,
+   `upload_youtube.py`, `notify.py`), `out/automation/phase2.md`, `phase3.md`, `phase4.md`, `phase5.md`,
+   `baseline.md`, and `opencode run --help` / opencode config docs.
+2. Add `scripts/resume_agent.py`; test lock/limit/log behavior; register `WhystleAgentResume`.
+3. Add project-level `opencode.json` deny rules only (git push --force*, .secrets/**, .env files).
+4. Implement/test nightly job with 3/week cap, gate-only selection, private upload, notifications;
+   keep daily task unregistered while `OWNER_APPROVED_V2` missing. Run a lid-closed/wake check if
+   possible in normal shell; record any owner-only block in `NEEDS_OWNER.md`.
+5. Update HANDOFF/DECISIONS/state, commit after each step. Then task 7 (V6 3 fresh briefs), task 8
+   (swangle spike), task 9 (Phase 7 hardening).
 
 ## Half-done files
-`out/moon-fingernails-v2/` (ignored) has the final mp4, thumbnail, publish.json, board/, frames/,
-run.log, status.json. No source file is half-edited. Next task after V5 is task 6 (nightly job +
-`scripts/resume_agent.py` + `opencode.json` deny rules), then 7-9.
+None. `out/moon-fingernails-v2/` (ignored) holds final mp4, thumbnail, publish.json, board/, frames/,
+chunks/, run.log, status.json. `out/moon-fingernails-v1/` holds v1 snapshot. No source edits pending.
 
 ## Resume command
 ```
