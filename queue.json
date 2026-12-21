@@ -139,6 +139,123 @@
       "last_error": "needs re-authoring: visual_check fails static looks (4<5), cards (0<2), staging devices (4<5)",
       "video": "",
       "youtube_id": ""
+    },
+    {
+      "slug": "longer-days",
+      "status": "ready",
+      "preset": "snap",
+      "niche": "earth science",
+      "brief": {
+        "hook": "Earth once kept a nineteen-hour day for a billion years.",
+        "premise": "The Moon's tides pull on Earth's oceans, slow its spin and push the Moon farther away. Most models expect days to grow steadily longer across deep time. Instead, geological records of ancient rotation show a long pause.",
+        "twist": "During the mid-Proterozoic, roughly two billion to one billion years ago, the Sun's atmospheric tide pushed back. Sunlight heats the atmosphere and raises a thermal tide whose torque speeds Earth up; near a nineteen-hour day it balanced the Moon's braking. When the balance broke, the day resumed its slow stretch: about 1.8 milliseconds per century today.",
+        "loop": "The last shot returns to the same studio window and clock on the wall as the first shot.",
+        "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+        "claims": [
+          {
+            "claim": "A compilation of Precambrian length-of-day records shows the day stalled at about 19 hours for roughly 1 billion years during the mid-Proterozoic, between about 2 and 1 billion years ago.",
+            "source": "Mitchell & Kirscher, 2023, Nature Geoscience 16, 567-569, 'Mid-Proterozoic day length stalled by tidal resonance'",
+            "status": "verified"
+          },
+          {
+            "claim": "During that stall, the accelerative torque of atmospheric thermal tides from solar heating balanced the decelerative torque of lunar oceanic tides.",
+            "source": "Mitchell & Kirscher, 2023, Nature Geoscience 16, 567-569",
+            "status": "supported"
+          },
+          {
+            "claim": "Lunar oceanic tides transfer angular momentum from Earth to the Moon, slowing Earth's rotation and pushing the Moon to a farther orbit.",
+            "source": "NASA Science, Earth's Moon; Mitchell & Kirscher, 2023, Nature Geoscience",
+            "status": "verified"
+          },
+          {
+            "claim": "The length of the mean solar day increases at an average rate of about 1.8 milliseconds per century.",
+            "source": "Stephenson, Morrison & Hohenkerk, 2016, Proceedings of the Royal Society A 472:20160404, 'Measurement of the Earth's rotation: 720 BC to AD 2015'",
+            "status": "verified"
+          }
+        ]
+      },
+      "attempts": 0,
+      "last_error": "",
+      "video": "",
+      "youtube_id": ""
+    },
+    {
+      "slug": "lightning-heat",
+      "status": "ready",
+      "preset": "snap",
+      "niche": "weather physics",
+      "brief": {
+        "hook": "A lightning bolt is five times hotter than the Sun.",
+        "premise": "A lightning stroke forces a narrow channel of air to about thirty thousand degrees Celsius in a fraction of a second. The visible surface of the Sun is about fifty-five hundred degrees Celsius.",
+        "twist": "The bolt is not a solid line of fire. The air itself glows white-hot for a few millionths of a second, then expands explosively and sends a shock wave outward that we hear as thunder.",
+        "loop": "Mara watches the same storm flash through the studio window in the last shot as in the first.",
+        "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+        "claims": [
+          {
+            "claim": "Lightning can heat the air around its channel to about 30,000 degrees Celsius (54,000 degrees Fahrenheit).",
+            "source": "NOAA National Weather Service, JetStream: The Sound of Thunder",
+            "status": "verified"
+          },
+          {
+            "claim": "30,000 degrees Celsius is about five times hotter than the surface of the Sun, about 5,500 degrees Celsius (about 5,800 kelvin).",
+            "source": "NOAA National Weather Service JetStream; NASA Science, Sun Facts",
+            "status": "verified"
+          },
+          {
+            "claim": "Lightning heats air in a fraction of a second, and the rapid expansion of that heated air produces thunder.",
+            "source": "NOAA National Weather Service, Understanding Lightning: Thunder",
+            "status": "verified"
+          },
+          {
+            "claim": "Light travels at about 300,000 km/s while sound travels at about 343 m/s in air at 20 degrees Celsius, so a flash is seen before its thunder is heard.",
+            "source": "NASA Science; NOAA National Weather Service",
+            "status": "verified"
+          }
+        ]
+      },
+      "attempts": 0,
+      "last_error": "",
+      "video": "",
+      "youtube_id": ""
+    },
+    {
+      "slug": "closest-to-space",
+      "status": "ready",
+      "preset": "snap",
+      "niche": "geography",
+      "brief": {
+        "hook": "Mount Everest is not the closest place to space.",
+        "premise": "Everest is the highest mountain above sea level at eight thousand eight hundred forty-nine metres. But Earth is not a perfect sphere: it bulges at the equator and flattens at the poles.",
+        "twist": "Chimborazo in Ecuador is only six thousand two hundred sixty-three metres high, yet because it sits near the equatorial bulge its summit is about two kilometres farther from Earth's centre than Everest's. That makes Chimborazo's peak the farthest point on land from Earth's centre, and the closest to space.",
+        "loop": "The last shot returns to Mara at the same studio window, looking up at the same patch of sky as the first shot.",
+        "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+        "claims": [
+          {
+            "claim": "Mount Everest's summit is 8,849 metres above sea level.",
+            "source": "Nepal Department of Survey and China's Ministry of Natural Resources, joint announcement, December 2020",
+            "status": "verified"
+          },
+          {
+            "claim": "Chimborazo's summit is 6,263 metres above sea level and about 6,384.4 kilometres from Earth's centre, about 2.1 kilometres farther than Everest's summit at about 6,382.3 kilometres from Earth's centre.",
+            "source": "Encyclopaedia Britannica (Chimborazo, Mount Everest); 2016 Geoazur geodetic measurement of Chimborazo at 6,384,416 metres from Earth's centre",
+            "status": "verified"
+          },
+          {
+            "claim": "Earth's equatorial radius is about 6,378.1 kilometres and its polar radius about 6,356.8 kilometres, a difference of about 21 kilometres.",
+            "source": "NASA Earth Fact Sheet",
+            "status": "verified"
+          },
+          {
+            "claim": "Because of Earth's equatorial bulge, the summit of Chimborazo is the farthest point on Earth's surface from Earth's centre.",
+            "source": "Encyclopaedia Britannica; 2016 Geoazur geodetic measurement",
+            "status": "verified"
+          }
+        ]
+      },
+      "attempts": 0,
+      "last_error": "",
+      "video": "",
+      "youtube_id": ""
     }
   ]
 }

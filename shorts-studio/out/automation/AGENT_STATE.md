@@ -4,27 +4,28 @@ Updated: 2026-12-22
 Branch: `automation-v1`
 
 ## Current task
-Task 6 (Phase 6 nightly job) COMPLETE (commit of this state = task 6 closeout).
-Task 7 (V6: 3 fresh briefs end to end) is next.
+Task 7 (V6: 3 fresh briefs end to end). Step 7a done: 3 fresh `ready` briefs appended to `queue.json`
+(`longer-days`, `lightning-heat`, `closest-to-space`; all preset `snap`, pattern twist; facts checked
+against Mitchell & Kirscher 2023 Nature Geoscience, NOAA NWS JetStream, NASA Sun/Chandra/Chimborazo
+geodesy via 2016 Geoazur). Existing 4 items stay `needs_human`.
 
 ## Last finished step
-Step 6c: wake-from-sleep probe + deliberate alert test + `out/automation/phase6.md` + `HANDOFF.md`
-overwritten. Probe task fired 06:57:10 during Modern Standby (06:56:47 entry), removed after test;
-alert test `notify: log=ok toast=ok telegram=skipped`, redaction verified. `WhystleNightly` NOT
-registered (marker missing); `WhystleAgentResume` Ready.
+Step 7a (queue briefs). `next_brief.py --peek --json` returns `longer-days`.
 
 ## Next step
-Task 7 (V6): read `queue.json` schema; append 3 fresh ready briefs (new slugs, distinct hooks/niches,
-wardrobe lock text, 3+ science claims each with sources); for each slug:
-`python -X utf8 scripts/author_episode.py <slug>` -> `python -X utf8 scripts/run_episode.py <slug>`
--> confirm gates -> try `python -X utf8 scripts/upload_youtube.py <slug>` (expected `needs_reauth`);
-record pass rate, repairs, render time, `needs_human` items in `out/automation/v6.md`.
-Before any long render: write state + commit. Refresh `out/automation/agent_active.lock` after each
-step (resume task at 08:00 skips while heartbeat < 12 min old).
+Author + render each fresh brief in order, one at a time:
+1. `python -X utf8 scripts/author_episode.py longer-days` (free model, 2 passes A/B, up to 3 attempts)
+2. `python -X utf8 scripts/run_episode.py longer-days --max-minutes 240`
+3. confirm all gates (verify, shortscheck --publish, visual_check, look_variety, check_beats);
+   try `python -X utf8 scripts/upload_youtube.py longer-days` -> expected `needs_reauth` (owner block).
+Then repeat for `lightning-heat` and `closest-to-space`. Record attempts/repairs, render stage
+timings, pass rate and `needs_human` items in `out/automation/v6.md`. If a free model reports
+rate-limit/quota errors that cannot be resolved by the free fallback chain: write `paused: limit`
+here, save state, stop cleanly (never switch to a paid model). Refresh
+`out/automation/agent_active.lock` after each step so the 08:00 resume tick skips.
 
 ## Half-done files
-None. `out/automation/nightly.log`, `alerts.jsonl` test line, `nightly_runs.json` (not created yet),
-`agent_active.lock` (ignored heartbeat).
+`queue.json`: 3 ready items, not yet authored. Nothing rendering.
 
 ## Resume command
 ```
