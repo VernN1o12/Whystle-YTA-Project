@@ -4,31 +4,27 @@ Updated: 2026-12-22
 Branch: `automation-v1`
 
 ## Current task
-Task 5 complete. Working on infra + task 6 (Phase 6 nightly job):
-1) `resume_agent.py` DONE (`8b65a3d`); Windows task `WhystleAgentResume` registered (daily,
-   every 3 h 08:00-23:00 via 08:00 start + 15 h repetition, WakeToRun, StartWhenAvailable,
-   battery-friendly, IgnoreNew, 2 h 5 min execution limit; next run 08:00 today). Tested dry-run,
-   limit detection (exit 0 quiet), timeout (kill tree, exit 124), live-lock refusal (exit 2).
-2) NEXT: project `opencode.json` deny rules only (`git push --force*`, read `.secrets/**` and
-   `.env` files).
-3) Then nightly job (`scripts/nightly.py`): next brief -> author -> render -> verify -> private
+Task 5 complete. Infra+task 6 progress:
+1) `resume_agent.py` DONE (`8b65a3d`); task `WhystleAgentResume` registered (daily 08:00 + 3 h
+   repetition for 15 h, WakeToRun; next run 08:00 today). Tests: dry-run, limit quiet exit, timeout,
+   live-lock refusal passed.
+2) Project `opencode.json` DONE (`fa3490b`): 5 deny-only V2 permission rules (`shell
+   git push --force*`, `read *.env`, `*.env.*`, `.secrets/**`, `*/.secrets/**`). JSON valid.
+3) NEXT: nightly job (`scripts/nightly.py`): next brief -> author -> render -> verify -> private
    upload -> notify, with 3/week cap, passing-gates-only, wake/lid-closed checks. Keep nightly
    scheduler UNREGISTERED until `out/automation/OWNER_APPROVED_V2` exists. Uploads remain blocked
    (`needs_reauth`, `NEEDS_OWNER.md`).
 
 ## Last finished step
-Infra step 1 (`8b65a3d`): added `scripts/resume_agent.py` (PID lock `out/automation/resume.lock`,
-2 h max, log `out/automation/resume.log`, quiet exit 0 on limit errors, no paid fallback); ignored
-generated automation logs/locks; documented in `SKILL.md` section 14; registered task
-`WhystleAgentResume` (next run 2026-12-22 08:00 +08). `resume.log` shows timeout and limit tests.
+Infra step 2 (`fa3490b`): added project-level `opencode.json` deny rules only; documented in
+`SKILL.md` section 14; JSON validation passed. No permission loosened.
 
 ## Next step
-Add project-level `opencode.json` with ONLY deny rules (no allow/ask changes):
-- shell `git push --force*` deny
-- read `.secrets/**` deny (including absolute-path pattern)
-- read `.env` / `.env.*` deny
-Validate JSON; check opencode config parsing if possible without printing secrets. Commit, update
-state/decisions. Then build/test nightly job; inspect `out/automation/phase*` docs as needed.
+Build/test nightly job and its wake/lid-closed checks; inspect `powercfg` settings (AC sleep never,
+wake timers currently disabled=0, laptop ASUS TUF F15, Modern Standby S0, lid setting hidden).
+Check whether `powercfg /setacvalueindex ... RTCWAKE 1` works from normal shell; if not, owner block.
+Then notifications, weekly cap tests, state updates. After task 6 -> task 7 fresh briefs, task 8
+swangle spike, task 9 hardening.
 
 ## Half-done files
 None. `out/moon-fingernails-v2/` (ignored) holds final mp4, thumbnail, publish.json, board/, frames/,

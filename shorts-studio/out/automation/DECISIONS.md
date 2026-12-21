@@ -78,3 +78,7 @@ Format: date — options — choice — why — how to undo.
   itself can be tested without firing a model call. Log/lock files are git-ignored.
 - Undo: `Disable-ScheduledTask -TaskName WhystleAgentResume` (or unregister it) and
   `git revert 8b65a3d`.
+- Project config: added `opencode.json` with 5 deny-only rules in the V2 `permissions` array
+  (`shell git push --force*`, `read` for `*.env`, `*.env.*`, `.secrets/**`, `*/.secrets/**`).
+  No allow/ask rule and no other setting is present; the global config had no permissions.
+- Undo config: `git revert fa3490b` (delete `opencode.json`).
