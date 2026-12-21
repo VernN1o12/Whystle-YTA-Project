@@ -67,3 +67,14 @@ Format: date — options — choice — why — how to undo.
   the long render.
 - Undo: `git revert 38bd289` plus the V5 commits (`bc8999e`, `fd13a78`, `7648af1`, `8e6795c`); v1
   snapshot stays in ignored `out/moon-fingernails-v1/`.
+
+## 2026-12-22 — resume job and project deny rules
+- Options for the resume job: Task Scheduler calling a PowerShell wrapper; tiny Python script with
+  its own PID lock and process-tree timeout.
+- Choice: `scripts/resume_agent.py` (lock `out/automation/resume.lock`, child killed at 2 h, lifecycle
+  log `out/automation/resume.log`, limit regex exits 0 quietly) run by `pythonw.exe` under task
+  `WhystleAgentResume` daily 08:00 + 3 h repetition for 15 h, `WakeToRun`.
+- Why: one file owns the lock/timeout/limit behavior, no console window, no paid path; the script
+  itself can be tested without firing a model call. Log/lock files are git-ignored.
+- Undo: `Disable-ScheduledTask -TaskName WhystleAgentResume` (or unregister it) and
+  `git revert 8b65a3d`.
