@@ -107,6 +107,11 @@ Format: date — options — choice — why — how to undo.
   RTCWAKE 1` then `powercfg /setactive SCHEME_CURRENT` from a normal shell (exit 0, no UAC). AC
   now: wake timers enabled, sleep never, lid close = do nothing (already 0); battery values left
   unchanged (sleep after 180 s, lid close = sleep, wake timers off).
+- Wake/lid verification: wake probe task (`WhystleWakeProbe`, identical principal/settings, one-off,
+  removed after) fired 06:57:10 while system was in Modern Standby (entered 06:56:47; exited 06:57:48
+  on input, no timer wake event — task ran during standby). Physical lid-close test is owner-only; AC
+  policy verified (LIDACTION=0, STANDBYIDLE=0, RTCWAKE=1), manual steps in `phase6.md`. Undo of the
+  power change is documented above.
 - Undo: `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 0 && powercfg /setactive
   SCHEME_CURRENT`; `git revert <nightly commit>` (the task is not registered yet; if registered
   later, run `python scripts/nightly.py --unregister-task`).
