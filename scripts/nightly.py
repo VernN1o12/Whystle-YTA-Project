@@ -1015,7 +1015,7 @@ def self_test():
           and res['ledger']['runs'][-1].get('video_id') == 'VID123', str(res['ledger']['runs'][-1]))
     check('success: queue uploaded', res['queue']['items'][0]['status'] == 'uploaded',
           str(res['queue']['items'][0]))
-    check('success: weekly count now 1', weekly_state(res['ledger'], base, False)['count'] == 1)
+    check('success: weekly count now 1', weekly_state(res['ledger'], aware_now(), False)['count'] == 1)
 
     # D: authoring failure -> notify + counted + queue needs_human.
     def author_fail(args, p):
