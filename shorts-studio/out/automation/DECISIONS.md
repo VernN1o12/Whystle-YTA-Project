@@ -82,3 +82,31 @@ Format: date — options — choice — why — how to undo.
   (`shell git push --force*`, `read` for `*.env`, `*.env.*`, `.secrets/**`, `*/.secrets/**`).
   No allow/ask rule and no other setting is present; the global config had no permissions.
 - Undo config: `git revert fa3490b` (delete `opencode.json`).
+
+## 2026-12-22 — nightly job design (task 6)
+- Options for the nightly orchestrator: put the chain in Task Scheduler XML as a PowerShell
+  one-liner; or a Python script (`scripts/nightly.py`) that owns locks, cap, gates, upload,
+  notifications and its own `--register-task`/`--unregister-task`.
+- Choice: `scripts/nightly.py`. Rolling 7-day cap of 3 authored episodes while
+  `out/automation/OWNER_APPROVED_V2` is missing (ledger `out/automation/nightly_runs.json`),
+  marker lifts the cap; `--register-task` refuses while the marker is missing; uploads always
+  private and verified from `upload.json`. Flow: cap -> pending rendered/needs_reauth upload first
+  -> `upload_youtube.py --check` (stop + one notify on reauth, no wasted authoring) -> no brief
+  exits 0 -> `author_episode.py` -> `run_episode.py` -> independent gate confirmation -> private
+  upload -> notify. Ledger counts an episode when authoring starts, so failures count toward the
+  weekly cap. Keep-awake uses `SetThreadExecutionState` for the run.
+- Why: one file, testable with `--self-test` (42 isolated checks), fewest moving parts, no paid
+  path, quiet skips when there is nothing useful to do. Upload failures other than reauth leave
+  the queue item `rendering`; the next nightly run finds it as a pending upload because
+  `status.json` is ok and the final master exists.
+- Resume guard: `resume_agent.py` now skips (exit 0) while `nightly.lock`/`run.lock` is live or
+  `agent_active.lock` was updated in the last 12 minutes; the active agent refreshes that
+  heartbeat after each step. Why: the 08:00 tick must not start a second agent while the current
+  session or a render is still running, yet must resume within one tick after a session dies.
+- Power settings (task 6 wake-from-sleep): ran `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP
+  RTCWAKE 1` then `powercfg /setactive SCHEME_CURRENT` from a normal shell (exit 0, no UAC). AC
+  now: wake timers enabled, sleep never, lid close = do nothing (already 0); battery values left
+  unchanged (sleep after 180 s, lid close = sleep, wake timers off).
+- Undo: `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 0 && powercfg /setactive
+  SCHEME_CURRENT`; `git revert <nightly commit>` (the task is not registered yet; if registered
+  later, run `python scripts/nightly.py --unregister-task`).

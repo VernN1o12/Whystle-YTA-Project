@@ -24,6 +24,8 @@ shorts-studio/out/automation/resume.lock
 shorts-studio/out/automation/resume-out-*.log
 shorts-studio/out/automation/nightly.log
 shorts-studio/out/automation/nightly.lock
+shorts-studio/out/automation/nightly_runs.json
+shorts-studio/out/automation/agent_active.lock
 
 # Python cache
 __pycache__/

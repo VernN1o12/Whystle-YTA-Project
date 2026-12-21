@@ -319,6 +319,7 @@ python ../scripts/resume_agent.py [--dry-run] [--max-seconds 7200]
 ```
 
 - `out/automation/resume.lock` stores the PID; a second live instance exits 2 and a stale lock is cleared.
+- It quietly skips (exit 0) when `out/automation/nightly.lock` or `out/automation/run.lock` belongs to a live process, or when `out/automation/agent_active.lock` shows an interactive agent session updated it within the last 12 minutes. The active agent writes the current timestamp to `agent_active.lock` after every step; if the session ends, the heartbeat goes stale and the next scheduled tick resumes.
 - The child process tree is killed after 2 hours by default; lifecycle lines go to `out/automation/resume.log` (never the full transcript or secrets).
 - Output is scanned for free-tier rate/quota errors (`FreeUsageLimitError`, `rate limit`, `429`, `quota exceeded`, ...); on a match it logs the pause and exits 0 quietly so the scheduler does not hammer a limited model. The agent records `paused: limit` in `AGENT_STATE.md`.
 - It only runs the built-in free OpenCode models; no paid provider or API is selected.
@@ -326,6 +327,27 @@ python ../scripts/resume_agent.py [--dry-run] [--max-seconds 7200]
 Windows Task Scheduler task `WhystleAgentResume` runs `pythonw.exe scripts/resume_agent.py` daily with a 3-hour repetition from 08:00 for 15 hours (08:00, 11:00, 14:00, 17:00, 20:00, 23:00), `WakeToRun`, `StartWhenAvailable`, battery-friendly, `IgnoreNew`, 2 h 5 min execution limit. When all tasks are done, disable it (`Disable-ScheduledTask -TaskName WhystleAgentResume`) and write `out/automation/DONE.md`.
 
 Project-level `opencode.json` adds deny-only permission rules (no allow/ask rules): shell `git push --force*` is blocked, and reads matching `*.env`, `*.env.*`, `.secrets/**` and `*/.secrets/**` are blocked. Keep it deny-only; never loosen another permission there.
+
+### 15. Nightly job (Phase 6)
+
+`nightly.py` runs one episode end to end: next ready brief -> `author_episode.py` -> `run_episode.py` -> independent gate confirmation -> private `upload_youtube.py` -> `notify.py`.
+
+```bash
+python ../scripts/nightly.py --dry-run          # show approval, weekly count, next brief/pending upload; no side effects
+python ../scripts/nightly.py --status           # approval, weekly window, queue, last runs, task state
+python ../scripts/nightly.py --self-test        # isolated checks in temp folders (42 checks)
+python ../scripts/nightly.py                    # one real run
+python ../scripts/nightly.py --register-task    # refused until out/automation/OWNER_APPROVED_V2 exists
+python ../scripts/nightly.py --unregister-task
+```
+
+- Locks: `out/automation/nightly.lock` stores the PID; a second nightly run exits 2, and a live `resume.lock` or `run.lock` also makes it exit 2. A Windows keep-awake (`SetThreadExecutionState`) is held for the whole run.
+- Approval and cadence: until `out/automation/OWNER_APPROVED_V2` exists, at most **3 authored episodes per rolling 7 days** (ledger `out/automation/nightly_runs.json`), and `--register-task` refuses so the Task Scheduler entry stays unregistered. After the marker exists the cap is lifted. Uploads are always `private` and are confirmed from `upload.json` (`state=uploaded`, `privacy=private`).
+- Gates: only episodes that pass every gate are uploaded: authoring gates (`beats.json`, script, shots, storyboard), all `run_episode.py` stages, plus an independent check of `verify.py`, `shortscheck.py --publish`, `shortscheck.py`, `check_episode.py --require-timeline`, `visual_check.py` and `check_beats.py`.
+- Pending first: a queue item in `rendering`/`rendered`/`needs_reauth` whose `status.json` is `ok` with a final master is uploaded before authoring a new brief. Before any authoring, `upload_youtube.py --check` runs; `needs_reauth` stops the run (exit 4), sends one re-login notification and starts no episode.
+- Alerts: `notify.py --source nightly` on success (title, duration, attempts, claims needing review, private video id, Studio link, "pin the comment", weekly count) and on failure (stage + redacted error). An upload-side `needs_reauth` is alerted by `upload_youtube.py` itself.
+- Scheduled task (only after `OWNER_APPROVED_V2` exists): `--register-task` creates `WhystleNightly`, daily at 02:00, `WakeToRun`, `StartWhenAvailable`, battery-friendly, `IgnoreNew`, 6 h limit, running `pythonw.exe scripts/nightly.py` from the skill root. On AC power the laptop is configured for wake-from-sleep: wake timers enabled (RTCWAKE=1), sleep never (STANDBYIDLE=0), lid close = do nothing (LIDACTION=0). On battery those settings are unchanged (sleep after 180 s, lid close = sleep, wake timers off), so overnight runs need AC power.
+- Exit codes: 0 uploaded or clean skip (cap reached, no brief), 1 failure, 2 lock refused, 4 needs re-login.
 
 ## The data contract in one screen
 

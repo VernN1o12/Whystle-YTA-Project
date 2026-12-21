@@ -8,6 +8,9 @@ Runs, from the skill root:
 Safety:
 - out/automation/resume.lock holds the PID; a second live instance exits 2 and does nothing.
   A stale lock (dead PID) is cleared.
+- It quietly skips (exit 0) when out/automation/nightly.lock or out/automation/run.lock belongs
+  to a live process, or when out/automation/agent_active.lock shows an interactive agent session
+  updated it within the last 12 minutes (the agent refreshes that heartbeat after every step).
 - The child is killed with its process tree after --max-seconds (default 7200 = 2 hours).
 - Lifecycle lines are appended to out/automation/resume.log (never the child's full transcript).
 - Rate-limit/quota errors are detected in the child output; the script logs the pause and exits 0
@@ -27,7 +30,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -36,6 +39,10 @@ STUDIO = ROOT / 'shorts-studio'
 AUTOMATION = STUDIO / 'out' / 'automation'
 LOCK = AUTOMATION / 'resume.lock'
 LOG = AUTOMATION / 'resume.log'
+NIGHTLY_LOCK = AUTOMATION / 'nightly.lock'
+RUN_LOCK = AUTOMATION / 'run.lock'
+ACTIVE_LOCK = AUTOMATION / 'agent_active.lock'
+ACTIVE_MINUTES = 12
 PROMPT = ('Read shorts-studio/out/automation/AUTONOMY.md and AGENT_STATE.md, '
           'then continue the work.')
 MAX_SECONDS = 2 * 60 * 60
@@ -78,6 +85,29 @@ def pid_alive(pid):
         return True
     except OSError:
         return False
+
+
+def other_active():
+    """Why a resume run should skip: live nightly/episode lock, or a fresh agent heartbeat."""
+    for label, path in (('nightly job', NIGHTLY_LOCK), ('episode run', RUN_LOCK)):
+        try:
+            data = json.loads(path.read_text(encoding='utf-8-sig'))
+        except Exception:
+            continue
+        pid = data.get('pid')
+        if isinstance(pid, int) and pid != os.getpid() and pid_alive(pid):
+            return f'{label} active (pid {pid}, {path.name})'
+    try:
+        data = json.loads(ACTIVE_LOCK.read_text(encoding='utf-8-sig'))
+        updated = datetime.fromisoformat(str(data.get('updated')).replace('Z', '+00:00'))
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=datetime.now().astimezone().tzinfo)
+        age = (datetime.now().astimezone() - updated).total_seconds()
+        if -300 <= age < ACTIVE_MINUTES * 60:
+            return f'an interactive agent session updated agent_active.lock {int(max(0, age))}s ago'
+    except Exception:
+        pass
+    return None
 
 
 def acquire_lock():
@@ -199,6 +229,10 @@ def main(argv=None):
     if args.dry_run:
         print(f'cwd: {ROOT}')
         print(' '.join(cmd))
+        return 0
+    busy = other_active()
+    if busy:
+        log(f'skip: {busy} (exit 0)')
         return 0
     if not acquire_lock():
         return 2
