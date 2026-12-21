@@ -18,6 +18,13 @@ shorts-studio/out/*
 shorts-studio/out-old*/
 shorts-studio/legacy/
 
+# Generated automation logs/locks stay on disk, never committed
+shorts-studio/out/automation/resume.log
+shorts-studio/out/automation/resume.lock
+shorts-studio/out/automation/resume-out-*.log
+shorts-studio/out/automation/nightly.log
+shorts-studio/out/automation/nightly.lock
+
 # Python cache
 __pycache__/
 **/__pycache__/

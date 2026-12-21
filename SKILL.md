@@ -309,6 +309,22 @@ python ../scripts/notify.py --title "Whystle" --message "Text" [--no-toast] [--n
 
 Exit codes: 0 uploaded/healthy/not due, 1 kit or upload failure, 4 needs_reauth, 10 day-6 reminder due, 11 no token.
 
+### 14. Resume agent and scheduling
+
+`resume_agent.py` is the unattended resume job for the automation work itself. It runs one bounded headless session from the skill root:
+
+```bash
+python ../scripts/resume_agent.py [--dry-run] [--max-seconds 7200]
+# runs: opencode run --auto "Read shorts-studio/out/automation/AUTONOMY.md and AGENT_STATE.md, then continue the work."
+```
+
+- `out/automation/resume.lock` stores the PID; a second live instance exits 2 and a stale lock is cleared.
+- The child process tree is killed after 2 hours by default; lifecycle lines go to `out/automation/resume.log` (never the full transcript or secrets).
+- Output is scanned for free-tier rate/quota errors (`FreeUsageLimitError`, `rate limit`, `429`, `quota exceeded`, ...); on a match it logs the pause and exits 0 quietly so the scheduler does not hammer a limited model. The agent records `paused: limit` in `AGENT_STATE.md`.
+- It only runs the built-in free OpenCode models; no paid provider or API is selected.
+
+Windows Task Scheduler task `WhystleAgentResume` runs `pythonw.exe scripts/resume_agent.py` daily with a 3-hour repetition from 08:00 for 15 hours (08:00, 11:00, 14:00, 17:00, 20:00, 23:00), `WakeToRun`, `StartWhenAvailable`, battery-friendly, `IgnoreNew`, 2 h 5 min execution limit. When all tasks are done, disable it (`Disable-ScheduledTask -TaskName WhystleAgentResume`) and write `out/automation/DONE.md`.
+
 ## The data contract in one screen
 
 ```
