@@ -14,8 +14,10 @@ returned unavailable (free VL endpoint 503) -> `owner_review: true`; numeric + m
 Remaining fresh briefs: `lightning-heat`, `closest-to-space`.
 
 ## Last finished step
-Step 7b-1: `longer-days` authoring + publish kit committed; queue item `rendering`; hand-repaired
-`shots.json` / storyboard; state committed before long render.
+Step 7b-1: `longer-days` authoring + publish kit committed (`0e006cc`); queue item `rendering`.
+First render attempt failed in `plan`: caption 41 split `About one` / `point eight` because `plan.py`
+lacked millisecond abbreviations, so `visual_check` failed on the number+unit rule. Fixed in `6bc162a`
+(`UNIT_ABBR` gains `millisecond(s): ms`; caption is now `1.8 ms`, 47 chunks; `visual_check` PASS).
 
 ## Next step
 1. Run `python -X utf8 ..\scripts\run_episode.py longer-days --max-minutes 240` from `shorts-studio`
