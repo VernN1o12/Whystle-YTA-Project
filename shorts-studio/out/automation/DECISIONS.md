@@ -115,3 +115,26 @@ Format: date — options — choice — why — how to undo.
 - Undo: `powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP RTCWAKE 0 && powercfg /setactive
   SCHEME_CURRENT`; `git revert <nightly commit>` (the task is not registered yet; if registered
   later, run `python scripts/nightly.py --unregister-task`).
+
+## 2026-12-22 ? longer-days recovery, storyboard repair and caption units (task 7)
+- Orphaned fallback output: at 07:30 pass B switched from `opencode/deepseek-v4.1-flash-free`
+  (HTTP 429 `provider.free-limit`) to free `opencode/nemotron-3.5-lightning-free`; the outer wrapper
+  timeout killed the parent at ~07:42 while the free fallback kept writing and finished ~07:45.
+  Options: rerun authoring from pass A; or treat the written pass-B files as attempt 1 and run the
+  post-B tail. Choice: recovery tail (normalize_shots, fix_shot_count, gates, storyboard, publish kit,
+  write_record state=ok, queue=rendering) because the episode data already passed every static gate.
+  Undo: `git revert 0e006cc` (and reset queue item to ready/attempts 0 if re-authoring).
+- Storyboard cameras: hand-edited `src/episodes/longer-days/shots.json` only (no checks or thresholds):
+  S1 Mara at the studio window, S2 at the desk, S3/S4 desk/shelf inserts, S5 clock + desk, S6 stillroom
+  window shaft, S8/S9 void orbs (S8 failed `score_frame` edge=0.349; now 1.046), S10 stroll in front
+  of the desk, S11 close echo at the window; S9 fov 51 -> 50. All 11 numeric checks pass and the
+  board was inspected frame by frame.
+- Vision storyboard review: `opencode/nemotron-3.5-super-vl-free` returned HTTP 503 endpoint
+  unavailable after 11 retries; non-strict authoring records `vision=unavailable`, `owner_review=true`.
+  No paid vision model was tried. The storyboard is left in `out/longer-days/storyboard.jpg` for the
+  owner; no check was bypassed (numeric gate still enforced).
+- Caption unit fix: first `run_episode` attempt failed in plan with `visual_check` hard rule
+  `41: 'About one' / 'point eight'` because `plan.py` `UNIT_ABBR` lacked milliseconds, so
+  "one point eight milliseconds" was not folded into one atomic caption unit. Choice: add
+  `millisecond(s): ms` to `UNIT_ABBR` (caption becomes `1.8 ms`; 47 chunks; check untouched).
+  Undo: `git revert 6bc162a`.
