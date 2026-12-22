@@ -150,7 +150,8 @@ BIG_NUM = {'thousand': 1000, 'million': 1000000, 'billion': 1000000000, 'trillio
 DIGIT_TEXT = {w: str(v) for w, v in SMALL_NUM.items() if v < 10}
 NUM_WORDS = set(SMALL_NUM) | set(BIG_NUM) | {'hundred', 'point', 'and'}
 UNIT_ABBR = {
-    'second': 's', 'seconds': 's', 'minute': 'min', 'minutes': 'min', 'hour': 'h', 'hours': 'h',
+    'second': 's', 'seconds': 's', 'millisecond': 'ms', 'milliseconds': 'ms',
+    'minute': 'min', 'minutes': 'min', 'hour': 'h', 'hours': 'h',
     'meter': 'm', 'meters': 'm', 'metre': 'm', 'metres': 'm', 'centimeter': 'cm', 'centimeters': 'cm',
     'centimetre': 'cm', 'centimetres': 'cm', 'millimeter': 'mm', 'millimeters': 'mm',
     'kilometer': 'km', 'kilometers': 'km', 'kilometre': 'km', 'kilometres': 'km', 'mile': 'mi',
