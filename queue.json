@@ -142,7 +142,7 @@
     },
     {
       "slug": "longer-days",
-      "status": "rendering",
+      "status": "needs_reauth",
       "preset": "snap",
       "niche": "earth science",
       "brief": {
@@ -175,9 +175,11 @@
         ]
       },
       "attempts": 1,
-      "last_error": "",
+      "last_error": "YouTube refresh token expired or revoked: invalid_grant: Token has been expired or revoked. Run upload_youtube.py --login.",
       "video": "",
-      "youtube_id": ""
+      "youtube_id": "",
+      "reauth_required": true,
+      "status_before_reauth": "rendering"
     },
     {
       "slug": "lightning-heat",

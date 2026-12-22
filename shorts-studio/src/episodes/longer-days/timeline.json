@@ -205,7 +205,12 @@
  ],
  "fx": [],
  "audio": {
-  "voice": "longer-days/voice.wav"
+  "voice": "longer-days/voice.wav",
+  "sfx": "longer-days/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.171,
+  "music": "longer-days/music.wav",
+  "musicVol": 0.044
  },
  "captions": [
   {
