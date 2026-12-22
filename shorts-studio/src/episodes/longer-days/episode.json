@@ -1,0 +1,330 @@
+{
+  "id": "LongerDays",
+  "slug": "longer-days",
+  "topic": "Earth once kept a nineteen-hour day for a billion years.",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.9
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "Earth once kept a nineteen-hour day for a billion years.",
+    "search_phrase": "why earth days got longer",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "the promise of a nineteen-hour day in the first three seconds, over Mara at the warm studio window",
+    "loop": "the last shot is the first shot again: Mara at the studio window and desk, the warm studio light holding on her as the film loops"
+  },
+  "title": [
+    "EARTH KEPT 19 HOURS",
+    "FOR A BILLION YEARS"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "hours",
+      "billion",
+      "milliseconds",
+      "balance"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK",
+      "text": "Earth once kept a nineteen-hour day for a whole billion years."
+    },
+    {
+      "beat": "2 SETUP",
+      "text": "Imagine the Moon steadily dragging on our oceans. That drag slows the spin and pushes the Moon outward. So the day should stretch, forever."
+    },
+    {
+      "beat": "3 STALL",
+      "text": "Two billion years ago, sunlight heated the air. It raised a second tide, and pushed back the other way. Near nineteen hours, the two tides held the day still."
+    },
+    {
+      "beat": "4 BREAK",
+      "text": "Then the balance broke. The stretch resumed, very slowly. About one point eight milliseconds a century."
+    },
+    {
+      "beat": "5 LOOP",
+      "text": "Nineteen hours, for a billion years, nearly still."
+    }
+  ],
+  "science": [
+    {
+      "claim": "Precambrian length-of-day records show Earth's day stalled at about 19 hours for roughly 1 billion years during the mid-Proterozoic, about 2 to 1 billion years ago.",
+      "working": "A compilation of ancient tidal rhythmite and other length-of-day proxy records shows a plateau near 19 hours between about 2.0 and 1.0 billion years ago, rather than a steady increase across the Proterozoic.",
+      "source": "Mitchell & Kirscher, 2023, Nature Geoscience 16, 567-569, 'Mid-Proterozoic day length stalled by tidal resonance'",
+      "status": "verified"
+    },
+    {
+      "claim": "During the stall, the accelerative torque of atmospheric thermal tides raised by solar heating balanced the decelerative torque of lunar oceanic tides.",
+      "working": "Sunlight heats the atmosphere and raises a thermal tide; near a 19-hour day, its torque on Earth could balance the Moon's oceanic tidal braking, holding the day length nearly constant.",
+      "source": "Mitchell & Kirscher, 2023, Nature Geoscience 16, 567-569, 'Mid-Proterozoic day length stalled by tidal resonance'",
+      "status": "supported"
+    },
+    {
+      "claim": "Lunar oceanic tides transfer angular momentum from Earth to the Moon, slowing Earth's rotation and pushing the Moon into a farther orbit.",
+      "working": "The Moon's gravity raises oceanic tides; friction with the rotating Earth drags the tidal bulge ahead of the Moon, and the bulge's pull transfers angular momentum to the Moon while braking Earth's spin.",
+      "source": "NASA Science, Earth's Moon; Mitchell & Kirscher, 2023, Nature Geoscience 16, 567-569",
+      "status": "verified"
+    },
+    {
+      "claim": "The length of the mean solar day currently increases at an average rate of about 1.8 milliseconds per century.",
+      "working": "Analysis of eclipse and occultation records from 720 BC to AD 2015 gives a mean rate of about +1.8 ms per century in the length of day, after removing shorter-term variations.",
+      "source": "Stephenson, Morrison & Hohenkerk, 2016, Proceedings of the Royal Society A 472:20160404, 'Measurement of the Earth's rotation: 720 BC to AD 2015'",
+      "status": "verified"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "hook: Mara at the warm studio window, one hand on the desk beside the red mug"
+    },
+    {
+      "id": "S2",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "hook: Mara at the desk with the paper sheet and blue glass jar, lifting her eyes to the lens"
+    },
+    {
+      "id": "S3",
+      "size": "close",
+      "set": "studio",
+      "key": 45,
+      "note": "insert: the studio desk with red mug, blue glass jar and paper sheet, window light sliding across them"
+    },
+    {
+      "id": "S4",
+      "size": "close",
+      "set": "studio",
+      "key": 30,
+      "note": "insert: the paper sheet and blue jar on the desk, window light climbing toward the shelf"
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "insert: the stopped wall clock above the frozen mug, droplets hanging in the warm shaft"
+    },
+    {
+      "id": "S6",
+      "size": "wide",
+      "set": "stillroom",
+      "key": 45,
+      "note": "insert: the stillroom in its hard window shaft, dust and droplets suspended across the room"
+    },
+    {
+      "id": "S7",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "insert: the stopped wall clock and hanging dust; number card 19 hours"
+    },
+    {
+      "id": "S8",
+      "size": "wide",
+      "set": "void",
+      "key": 30,
+      "note": "insert: the yellow Moon orb and blue Earth orb in the dark void, the gap opening"
+    },
+    {
+      "id": "S9",
+      "size": "close",
+      "set": "void",
+      "key": 45,
+      "note": "insert: the blue Earth orb with the yellow Moon orb receding; number card 1.8 ms per century"
+    },
+    {
+      "id": "S10",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "loop: Mara strolls left across the studio floor past the desk"
+    },
+    {
+      "id": "S11",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "loop: Mara turns from the desk back toward the window, the first image returning"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    },
+    {
+      "shot": "S2",
+      "at": "s:1.9"
+    },
+    {
+      "shot": "S3",
+      "at": "s:3.7"
+    },
+    {
+      "shot": "S4",
+      "at": "s:6.8"
+    },
+    {
+      "shot": "S5",
+      "at": "s:11.4"
+    },
+    {
+      "shot": "S6",
+      "at": "s:14.6"
+    },
+    {
+      "shot": "S7",
+      "at": "s:17.6"
+    },
+    {
+      "shot": "S8",
+      "at": "s:20.7"
+    },
+    {
+      "shot": "S9",
+      "at": "s:23.9"
+    },
+    {
+      "shot": "S10",
+      "at": "s:26.7"
+    },
+    {
+      "shot": "S11",
+      "at": "s:27.6"
+    },
+    {
+      "shot": "S1",
+      "at": "s:28.5"
+    }
+  ],
+  "fx": [],
+  "cards": [
+    {
+      "at": "S7",
+      "dur": 2.6,
+      "kind": "number",
+      "title": "THE DAY STALLED",
+      "value": "19",
+      "unit": "hours",
+      "note": "for about a billion years, 2 to 1 billion years ago"
+    },
+    {
+      "at": "S9",
+      "dur": 2.4,
+      "kind": "number",
+      "title": "THE STRETCH RESUMES",
+      "value": "1.8",
+      "unit": "ms per century",
+      "note": "the average rate today"
+    }
+  ],
+  "sound": {
+    "clips": {
+      "night": {
+        "engine": "freesound",
+        "id": 877973,
+        "search": "low wind ambience empty quiet",
+        "seconds": 30
+      },
+      "whoosh": {
+        "engine": "freesound",
+        "id": 60007,
+        "search": "single soft whoosh air",
+        "seconds": 1.0
+      },
+      "glint": {
+        "engine": "freesound",
+        "id": 879786,
+        "search": "glass ping notification",
+        "seconds": 1.5
+      },
+      "drone": {
+        "engine": "freesound",
+        "id": 541029,
+        "search": "very low frequency impact",
+        "seconds": 2.5
+      },
+      "music": {
+        "engine": "freesound",
+        "id": 834036,
+        "search": "synth ambient pad",
+        "seconds": 30
+      }
+    },
+    "events": [
+      [
+        "f:0",
+        "night",
+        0.35
+      ],
+      [
+        "s:3.7",
+        "whoosh",
+        0.35
+      ],
+      [
+        "s:6.8",
+        "whoosh",
+        0.25
+      ],
+      [
+        "s:11.4",
+        "drone",
+        0.5
+      ],
+      [
+        "s:17.6",
+        "glint",
+        0.4
+      ],
+      [
+        "s:20.7",
+        "drone",
+        0.55
+      ],
+      [
+        "s:23.9",
+        "glint",
+        0.45
+      ],
+      [
+        "s:26.7",
+        "whoosh",
+        0.35
+      ],
+      [
+        "s:28.5",
+        "glint",
+        0.3
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "beats": [
+    {
+      "beat": "1 HOOK",
+      "caption": "Earth once kept a nineteen-hour day for a whole billion years.",
+      "see": "Mara at the warm studio window, one hand on the desk beside the red mug, turns from the glass to the lens as the hook lands.",
+      "set": "studio",
+      "framing": "medium",
+      "shots": [
+        "S1",
+        "S2"
+      ],
+      "action": "Mara turns from the window toward the desk and lifts her eyes to the lens while the camera settles.",
+      "device": "studio actor shots at the window and desk with the red mug, blue glass jar and paper sheet.",
+      "proof": "Hook claim; proven by the stillroom insert S7 and the 19-hour number card on S7, showing the billion-year stall."
+    },
+    {
+      "beat": "2 SETUP",
+      "caption": "Imagine the Moon steadily dragging on our oceans. That drag slows the spin and pushes the Moon outward. So the day should stretch, forever.",
+      "see": "Insert: the warm studio desk with its red mug, blue glass jar and paper sheet, window light sliding across them.",
+      "set": "studio",
+      "framing": "insert",
+      "shots": [
+        "S3",
+        "S4"
+      ],
+      "action": "The camera glides across the desk from the mug and jar to the paper sheet as the window light shifts.",
+      "device": "studio desk inserts with window light, red mug, blue glass jar and paper sheet; no card.",
+      "proof": "The tide-like drag is staged by the window light sliding across the desk on inserts S3 and S4; no number is spoken on this beat."
+    },
+    {
+      "beat": "3 STALL",
+      "caption": "Two billion years ago, sunlight heated the air. It raised a second tide, and pushed back the other way. Near nineteen hours, the two tides held the day still.",
+      "see": "Insert: the stopped wall clock above the frozen mug in the stillroom, dust hanging in the hard warm window shaft.",
+      "set": "stillroom",
+      "framing": "insert",
+      "shots": [
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "phase": 0,
+      "action": "The camera drifts from the stopped clock and frozen mug into the dust of the window shaft as a second beam crosses it.",
+      "device": "stillroom phase 0 inserts with stopped wall clock, frozen mug, hanging dust and a number card on S7.",
+      "proof": "Number card on S7 shows 19 hours held for about a billion years, from 2 to 1 billion years ago; stillroom inserts S5-S7 stage the stalled day."
+    },
+    {
+      "beat": "4 BREAK",
+      "caption": "Then the balance broke. The stretch resumed, very slowly. About one point eight milliseconds a century.",
+      "see": "Insert: the yellow Moon orb and blue Earth orb hanging in the dark void, the Moon pulling away from Earth.",
+      "set": "void",
+      "framing": "insert",
+      "shots": [
+        "S8",
+        "S9"
+      ],
+      "action": "The camera pushes between the blue Earth orb and the yellow Moon orb as the space between them widens.",
+      "device": "void orb inserts; number card on S9.",
+      "proof": "Number card on S9 shows 1.8 ms per century, the average stretch today, over void insert S9; S8 shows the balance breaking."
+    },
+    {
+      "beat": "5 LOOP",
+      "caption": "Nineteen hours, for a billion years, nearly still.",
+      "see": "Mara strolls left across the warm studio floor toward the desk, then turns back toward the window as the final cut returns to S1.",
+      "set": "studio",
+      "framing": "medium",
+      "shots": [
+        "S10",
+        "S11"
+      ],
+      "action": "Mara walks left across the studio past the red mug and paper sheet, turns toward the window, and the film cuts to S1 for the last words.",
+      "device": "studio stroll body-action shot, actor turn, then loop back to S1.",
+      "proof": "The opening claim returns: the 19-hour card on S7 and stillroom inserts S5-S7 proved it, and the final cut restores S1 for the loop."
+    }
+  ]
+}

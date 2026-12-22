@@ -1,0 +1,482 @@
+{
+  "slug": "longer-days",
+  "title": "EARTH KEPT 19 HOURS FOR A BILLION YEARS",
+  "format": "shorts",
+  "fps": 30,
+  "total": 868,
+  "segments": [
+    {
+      "shot": "S1",
+      "a": 0,
+      "b": 57,
+      "t0": 0,
+      "t1": 57,
+      "line": "Earth once kept a nineteen-hour day"
+    },
+    {
+      "shot": "S2",
+      "a": 57,
+      "b": 111,
+      "t0": 0,
+      "t1": 54,
+      "line": "for a whole billion years."
+    },
+    {
+      "shot": "S3",
+      "a": 111,
+      "b": 204,
+      "t0": 0,
+      "t1": 93,
+      "line": "Imagine the Moon steadily dragging on our oceans. That drag"
+    },
+    {
+      "shot": "S4",
+      "a": 204,
+      "b": 342,
+      "t0": 0,
+      "t1": 138,
+      "line": "slows the spin and pushes the Moon outward. So the day should stretch, forever. Two billion years"
+    },
+    {
+      "shot": "S5",
+      "a": 342,
+      "b": 438,
+      "t0": 0,
+      "t1": 96,
+      "line": "ago, sunlight heated the air. It raised a second tide, and pushed"
+    },
+    {
+      "shot": "S6",
+      "a": 438,
+      "b": 528,
+      "t0": 0,
+      "t1": 90,
+      "line": "back the other way. Near nineteen hours, the two tides"
+    },
+    {
+      "shot": "S7",
+      "a": 528,
+      "b": 621,
+      "t0": 0,
+      "t1": 93,
+      "line": "held the day still. Then the balance broke."
+    },
+    {
+      "shot": "S8",
+      "a": 621,
+      "b": 717,
+      "t0": 0,
+      "t1": 96,
+      "line": "The stretch resumed, very slowly. About one point eight"
+    },
+    {
+      "shot": "S9",
+      "a": 717,
+      "b": 801,
+      "t0": 0,
+      "t1": 84,
+      "line": "milliseconds a century. Nineteen hours, for a billion"
+    },
+    {
+      "shot": "S10",
+      "a": 801,
+      "b": 828,
+      "t0": 0,
+      "t1": 27,
+      "line": "years, nearly"
+    },
+    {
+      "shot": "S11",
+      "a": 828,
+      "b": 855,
+      "t0": 0,
+      "t1": 27,
+      "line": "still."
+    },
+    {
+      "shot": "S1",
+      "a": 855,
+      "b": 868,
+      "t0": 0,
+      "t1": 13,
+      "line": ""
+    }
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "medium",
+      "key": 30,
+      "len": 57,
+      "first": 0,
+      "line": "Earth once kept a nineteen-hour day",
+      "note": "hook: Mara at the warm studio window, one hand on the desk beside the red mug"
+    },
+    {
+      "id": "S2",
+      "size": "medium",
+      "key": 30,
+      "len": 54,
+      "first": 57,
+      "line": "for a whole billion years.",
+      "note": "hook: Mara at the desk with the paper sheet and blue glass jar, lifting her eyes to the lens"
+    },
+    {
+      "id": "S3",
+      "size": "close",
+      "key": 45,
+      "len": 93,
+      "first": 111,
+      "line": "Imagine the Moon steadily dragging on our oceans. That drag",
+      "note": "insert: the studio desk with red mug, blue glass jar and paper sheet, window light sliding across them"
+    },
+    {
+      "id": "S4",
+      "size": "close",
+      "key": 30,
+      "len": 138,
+      "first": 204,
+      "line": "slows the spin and pushes the Moon outward. So the day should stretch, forever. Two billion years",
+      "note": "insert: the paper sheet and blue jar on the desk, window light climbing toward the shelf"
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "key": 30,
+      "len": 96,
+      "first": 342,
+      "line": "ago, sunlight heated the air. It raised a second tide, and pushed",
+      "note": "insert: the stopped wall clock above the frozen mug, droplets hanging in the warm shaft"
+    },
+    {
+      "id": "S6",
+      "size": "wide",
+      "key": 45,
+      "len": 90,
+      "first": 438,
+      "line": "back the other way. Near nineteen hours, the two tides",
+      "note": "insert: the stillroom in its hard window shaft, dust and droplets suspended across the room"
+    },
+    {
+      "id": "S7",
+      "size": "close",
+      "key": 30,
+      "len": 93,
+      "first": 528,
+      "line": "held the day still. Then the balance broke.",
+      "note": "insert: the stopped wall clock and hanging dust; number card 19 hours"
+    },
+    {
+      "id": "S8",
+      "size": "wide",
+      "key": 30,
+      "len": 96,
+      "first": 621,
+      "line": "The stretch resumed, very slowly. About one point eight",
+      "note": "insert: the yellow Moon orb and blue Earth orb in the dark void, the gap opening"
+    },
+    {
+      "id": "S9",
+      "size": "close",
+      "key": 45,
+      "len": 84,
+      "first": 717,
+      "line": "milliseconds a century. Nineteen hours, for a billion",
+      "note": "insert: the blue Earth orb with the yellow Moon orb receding; number card 1.8 ms per century"
+    },
+    {
+      "id": "S10",
+      "size": "medium",
+      "key": 30,
+      "len": 27,
+      "first": 801,
+      "line": "years, nearly",
+      "note": "loop: Mara strolls left across the studio floor past the desk"
+    },
+    {
+      "id": "S11",
+      "size": "medium",
+      "key": 30,
+      "len": 27,
+      "first": 828,
+      "line": "still.",
+      "note": "loop: Mara turns from the desk back toward the window, the first image returning"
+    }
+  ],
+  "fx": [],
+  "audio": {
+    "voice": "longer-days/voice.wav"
+  },
+  "captions": [
+    {
+      "a": 7,
+      "b": 22,
+      "text": "Earth once"
+    },
+    {
+      "a": 22,
+      "b": 31,
+      "text": "kept a"
+    },
+    {
+      "a": 31,
+      "b": 59,
+      "text": "nineteen-hour day"
+    },
+    {
+      "a": 59,
+      "b": 65,
+      "text": "for a"
+    },
+    {
+      "a": 65,
+      "b": 73,
+      "text": "whole"
+    },
+    {
+      "a": 73,
+      "b": 110,
+      "text": "billion years"
+    },
+    {
+      "a": 110,
+      "b": 127,
+      "text": "Imagine the"
+    },
+    {
+      "a": 127,
+      "b": 147,
+      "text": "Moon steadily"
+    },
+    {
+      "a": 147,
+      "b": 162,
+      "text": "dragging on"
+    },
+    {
+      "a": 162,
+      "b": 190,
+      "text": "our oceans"
+    },
+    {
+      "a": 190,
+      "b": 207,
+      "text": "That drag"
+    },
+    {
+      "a": 207,
+      "b": 220,
+      "text": "slows the"
+    },
+    {
+      "a": 220,
+      "b": 232,
+      "text": "spin and"
+    },
+    {
+      "a": 232,
+      "b": 245,
+      "text": "pushes the"
+    },
+    {
+      "a": 245,
+      "b": 269,
+      "text": "Moon outward"
+    },
+    {
+      "a": 269,
+      "b": 275,
+      "text": "So the"
+    },
+    {
+      "a": 275,
+      "b": 288,
+      "text": "day should"
+    },
+    {
+      "a": 288,
+      "b": 299,
+      "text": "stretch"
+    },
+    {
+      "a": 299,
+      "b": 318,
+      "text": "forever"
+    },
+    {
+      "a": 318,
+      "b": 342,
+      "text": "2,000,000,000 years"
+    },
+    {
+      "a": 342,
+      "b": 351,
+      "text": "ago"
+    },
+    {
+      "a": 351,
+      "b": 373,
+      "text": "sunlight heated"
+    },
+    {
+      "a": 373,
+      "b": 392,
+      "text": "the air"
+    },
+    {
+      "a": 392,
+      "b": 406,
+      "text": "It raised"
+    },
+    {
+      "a": 406,
+      "b": 418,
+      "text": "a second"
+    },
+    {
+      "a": 418,
+      "b": 428,
+      "text": "tide"
+    },
+    {
+      "a": 428,
+      "b": 440,
+      "text": "and pushed"
+    },
+    {
+      "a": 440,
+      "b": 450,
+      "text": "back the"
+    },
+    {
+      "a": 450,
+      "b": 476,
+      "text": "other way"
+    },
+    {
+      "a": 476,
+      "b": 483,
+      "text": "Near"
+    },
+    {
+      "a": 483,
+      "b": 509,
+      "text": "nineteen hours"
+    },
+    {
+      "a": 509,
+      "b": 518,
+      "text": "the two"
+    },
+    {
+      "a": 518,
+      "b": 537,
+      "text": "tides held"
+    },
+    {
+      "a": 537,
+      "b": 548,
+      "text": "the day"
+    },
+    {
+      "a": 548,
+      "b": 569,
+      "text": "still"
+    },
+    {
+      "a": 569,
+      "b": 578,
+      "text": "Then the"
+    },
+    {
+      "a": 578,
+      "b": 619,
+      "text": "balance broke"
+    },
+    {
+      "a": 620,
+      "b": 633,
+      "text": "The stretch"
+    },
+    {
+      "a": 633,
+      "b": 650,
+      "text": "resumed"
+    },
+    {
+      "a": 650,
+      "b": 685,
+      "text": "very slowly"
+    },
+    {
+      "a": 685,
+      "b": 701,
+      "text": "About one point eight"
+    },
+    {
+      "a": 701,
+      "b": 716,
+      "text": "milliseconds a"
+    },
+    {
+      "a": 716,
+      "b": 736,
+      "text": "milliseconds a"
+    },
+    {
+      "a": 736,
+      "b": 763,
+      "text": "century"
+    },
+    {
+      "a": 763,
+      "b": 790,
+      "text": "Nineteen hours"
+    },
+    {
+      "a": 790,
+      "b": 797,
+      "text": "for a"
+    },
+    {
+      "a": 797,
+      "b": 821,
+      "text": "billion years"
+    },
+    {
+      "a": 821,
+      "b": 863,
+      "text": "nearly still"
+    }
+  ],
+  "captionStyle": {
+    "size": 104,
+    "y": 0.7,
+    "accent": [
+      "hours",
+      "billion",
+      "milliseconds",
+      "balance"
+    ]
+  },
+  "cards": [
+    {
+      "a": 528,
+      "b": 606,
+      "kind": "number",
+      "title": "THE DAY STALLED",
+      "value": "19",
+      "unit": "hours",
+      "note": "for about a billion years, 2 to 1 billion years ago"
+    },
+    {
+      "a": 717,
+      "b": 789,
+      "kind": "number",
+      "title": "THE STRETCH RESUMES",
+      "value": "1.8",
+      "unit": "ms per century",
+      "note": "the average rate today"
+    }
+  ]
+}

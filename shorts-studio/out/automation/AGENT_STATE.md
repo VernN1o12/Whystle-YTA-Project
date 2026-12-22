@@ -1,31 +1,35 @@
 # Agent state
 
-Updated: 2026-12-22
+Updated: 2026-12-22 18:24 (+08:00)
 Branch: `automation-v1`
 
 ## Current task
-Task 7 (V6: 3 fresh briefs end to end). Step 7a done: 3 fresh `ready` briefs appended to `queue.json`
-(`longer-days`, `lightning-heat`, `closest-to-space`; all preset `snap`, pattern twist; facts checked
-against Mitchell & Kirscher 2023 Nature Geoscience, NOAA NWS JetStream, NASA Sun/Chandra/Chimborazo
-geodesy via 2016 Geoazur). Existing 4 items stay `needs_human`.
+Task 7 (V6: 3 fresh briefs end to end). `longer-days` authored (attempt 1: pass A deepseek-v4.1-flash-free;
+pass B fell back to `opencode/nemotron-3.5-lightning-free` after deepseek `provider.free-limit` 429 at
+07:30; wrapper timeout orphaned the fallback files, recovery tail completed post-B at 18:22).
+Record: `out/longer-days/authoring.json` state=ok, queue=rendering, attempts=1, 4 claims / 0 need review,
+publish kit OK. `shots.json` cameras repaired by hand: all 11 storyboard frames numeric OK (S8 fixed,
+S1 window / S2 desk / S10 stroll / S11 window echo, S9 fov 50 in range). Vision storyboard review
+returned unavailable (free VL endpoint 503) -> `owner_review: true`; numeric + manual board check OK.
+Remaining fresh briefs: `lightning-heat`, `closest-to-space`.
 
 ## Last finished step
-Step 7a (queue briefs). `next_brief.py --peek --json` returns `longer-days`.
+Step 7b-1: `longer-days` authoring + publish kit committed; queue item `rendering`; hand-repaired
+`shots.json` / storyboard; state committed before long render.
 
 ## Next step
-Author + render each fresh brief in order, one at a time:
-1. `python -X utf8 scripts/author_episode.py longer-days` (free model, 2 passes A/B, up to 3 attempts)
-2. `python -X utf8 scripts/run_episode.py longer-days --max-minutes 240`
-3. confirm all gates (verify, shortscheck --publish, visual_check, look_variety, check_beats);
-   try `python -X utf8 scripts/upload_youtube.py longer-days` -> expected `needs_reauth` (owner block).
-Then repeat for `lightning-heat` and `closest-to-space`. Record attempts/repairs, render stage
-timings, pass rate and `needs_human` items in `out/automation/v6.md`. If a free model reports
-rate-limit/quota errors that cannot be resolved by the free fallback chain: write `paused: limit`
-here, save state, stop cleanly (never switch to a paid model). Refresh
-`out/automation/agent_active.lock` after each step so the 08:00 resume tick skips.
+1. Run `python -X utf8 ..\scripts\run_episode.py longer-days --max-minutes 240` from `shorts-studio`
+   in a background shell with a >2400 s timeout; wait for completion (do not start another render).
+2. Verify: `verify.py out/longer-days/final.mp4`, `shortscheck.py longer-days --publish`,
+   `shortscheck.py longer-days`, `check_episode.py longer-days --require-timeline`, `visual_check.py`,
+   `check_beats.py`, `look_variety.py`, QA frames (`qa_frames.py`).
+3. Try `python -X utf8 ..\scripts\upload_youtube.py longer-days` -> expected `needs_reauth` exit 4 (owner block).
+   Record timings/QA in `out/automation/v6.md`; commit, refresh state + heartbeat.
+Then author/render `lightning-heat` and `closest-to-space` one at a time.
 
 ## Half-done files
-`queue.json`: 3 ready items, not yet authored. Nothing rendering.
+- `shorts-studio/out/longer-days/`: authoring.json, publish.json, board/ (ignored; no video yet).
+- `queue.json`: `longer-days` = rendering, attempts 1; `lightning-heat`, `closest-to-space` = ready.
 
 ## Resume command
 ```

@@ -6,6 +6,7 @@ import { GlassRain, GlassRainBoard, TOTAL as GLASS_RAIN_TOTAL } from './glass-ra
 import { ColdSun, ColdSunBoard, TOTAL as COLD_SUN_TOTAL } from './cold-sun';
 import { VenusYear, VenusYearBoard, TOTAL as VENUS_YEAR_TOTAL } from './venus-year';
 import { MoonFingernailsV2, MoonFingernailsV2Board, TOTAL as MOON_FINGERNAILS_V2_TOTAL } from './moon-fingernails-v2';
+import { LongerDays, LongerDaysBoard, TOTAL as LONGER_DAYS_TOTAL } from './longer-days';
 import type React from 'react';
 
 // The live catalogue. Each entry is created by scripts/new_episode.py --register.
@@ -99,4 +100,14 @@ export const MoonFingernailsV2Episode = {
   Board: MoonFingernailsV2Board,
 };
 
-export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode, MoonFingernailsV2Episode];
+
+export const LongerDaysEpisode = {
+  id: 'LongerDays',
+  format: 'shorts' as const,
+  total: LONGER_DAYS_TOTAL,
+  shotCount: 11,
+  Main: LongerDays,
+  Board: LongerDaysBoard,
+};
+
+export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode, MoonFingernailsV2Episode, LongerDaysEpisode];

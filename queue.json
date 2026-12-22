@@ -142,7 +142,7 @@
     },
     {
       "slug": "longer-days",
-      "status": "ready",
+      "status": "rendering",
       "preset": "snap",
       "niche": "earth science",
       "brief": {
@@ -174,7 +174,7 @@
           }
         ]
       },
-      "attempts": 0,
+      "attempts": 1,
       "last_error": "",
       "video": "",
       "youtube_id": ""

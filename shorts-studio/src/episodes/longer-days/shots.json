@@ -1,0 +1,582 @@
+{
+  "shots": {
+    "S1": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 1.9,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.72,
+            1.58,
+            2.78
+          ],
+          "look": [
+            -3.28,
+            1.4,
+            0.42
+          ],
+          "fov": 45,
+          "ease": "out"
+        },
+        {
+          "t": 1.9,
+          "pos": [
+            0.62,
+            1.57,
+            2.58
+          ],
+          "look": [
+            -3.26,
+            1.41,
+            0.44
+          ],
+          "fov": 44,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": -2.55,
+          "y": 0,
+          "z": 0.55,
+          "mode": "stand",
+          "expr": "neutral",
+          "headTilt": 0,
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "neutral",
+              "headTilt": 0,
+              "look": 0
+            },
+            {
+              "t": 1.9,
+              "expr": "smile",
+              "headTilt": 1,
+              "look": 0
+            }
+          ],
+          "facing": 0
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 10
+      },
+      "phase": 0
+    },
+    "S2": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 1.8,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.92,
+            1.52,
+            1.18
+          ],
+          "look": [
+            1.88,
+            1.2,
+            -2.1
+          ],
+          "fov": 50,
+          "ease": "out"
+        },
+        {
+          "t": 1.8,
+          "pos": [
+            0.96,
+            1.51,
+            1.02
+          ],
+          "look": [
+            1.86,
+            1.2,
+            -2.1
+          ],
+          "fov": 49,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.35,
+          "y": 0,
+          "z": -1.35,
+          "mode": "stand",
+          "expr": "stern",
+          "headTilt": 1,
+          "look": -0.1,
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "stern",
+              "headTilt": 1,
+              "look": -0.1
+            },
+            {
+              "t": 1.8,
+              "expr": "stern",
+              "headTilt": 0,
+              "look": 0.1
+            }
+          ],
+          "facing": 0
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 10
+      },
+      "phase": 0
+    },
+    "S3": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 3.1,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            2.05,
+            1.38,
+            0.55
+          ],
+          "look": [
+            2.0,
+            0.9,
+            -2.45
+          ],
+          "fov": 44,
+          "ease": "out"
+        },
+        {
+          "t": 3.1,
+          "pos": [
+            1.95,
+            1.36,
+            0.35
+          ],
+          "look": [
+            1.98,
+            0.9,
+            -2.45
+          ],
+          "fov": 43,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.67,
+        "cInf": 6
+      },
+      "phase": 0
+    },
+    "S4": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 4.6,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            1.25,
+            1.15,
+            0.05
+          ],
+          "look": [
+            1.9,
+            0.94,
+            -2.45
+          ],
+          "fov": 42,
+          "ease": "out"
+        },
+        {
+          "t": 4.6,
+          "pos": [
+            1.18,
+            1.13,
+            -0.08
+          ],
+          "look": [
+            1.88,
+            0.94,
+            -2.45
+          ],
+          "fov": 41,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.8,
+        "cInf": 6
+      },
+      "phase": 0
+    },
+    "S5": {
+      "set": "stillroom",
+      "light": "still",
+      "dur": 3.2,
+      "phase": 0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.85,
+            1.55,
+            2.0
+          ],
+          "look": [
+            1.5,
+            1.72,
+            -2.86
+          ],
+          "fov": 40,
+          "ease": "out"
+        },
+        {
+          "t": 3.2,
+          "pos": [
+            0.82,
+            1.54,
+            1.75
+          ],
+          "look": [
+            1.48,
+            1.72,
+            -2.86
+          ],
+          "fov": 39,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.35,
+        "cInf": 9
+      }
+    },
+    "S6": {
+      "set": "stillroom",
+      "light": "still",
+      "dur": 3.0,
+      "phase": 0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            1.75,
+            1.42,
+            1.8
+          ],
+          "look": [
+            -2.47,
+            1.45,
+            0.1
+          ],
+          "fov": 45,
+          "ease": "out"
+        },
+        {
+          "t": 3.0,
+          "pos": [
+            1.68,
+            1.41,
+            1.6
+          ],
+          "look": [
+            -2.46,
+            1.45,
+            0.12
+          ],
+          "fov": 44,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.67,
+        "cInf": 6
+      }
+    },
+    "S7": {
+      "set": "stillroom",
+      "light": "still",
+      "dur": 3.1,
+      "phase": 0,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.95,
+            1.2,
+            -0.75
+          ],
+          "look": [
+            0.68,
+            0.98,
+            -1.72
+          ],
+          "fov": 32,
+          "ease": "out"
+        },
+        {
+          "t": 3.1,
+          "pos": [
+            0.9,
+            1.18,
+            -0.86
+          ],
+          "look": [
+            0.68,
+            0.97,
+            -1.72
+          ],
+          "fov": 31,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.02,
+        "cInf": 9
+      }
+    },
+    "S8": {
+      "set": "void",
+      "light": "void",
+      "dur": 3.2,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            1.3,
+            1.65,
+            6.4
+          ],
+          "look": [
+            1.25,
+            1.9,
+            -3.0
+          ],
+          "fov": 49,
+          "ease": "out"
+        },
+        {
+          "t": 3.2,
+          "pos": [
+            1.24,
+            1.64,
+            6.15
+          ],
+          "look": [
+            1.25,
+            1.9,
+            -3.0
+          ],
+          "fov": 49,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.8,
+        "cInf": 6
+      },
+      "phase": 0
+    },
+    "S9": {
+      "set": "void",
+      "light": "void",
+      "dur": 2.8,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            1.4,
+            1.65,
+            5.9
+          ],
+          "look": [
+            1.4,
+            1.95,
+            -3.0
+          ],
+          "fov": 50,
+          "ease": "out"
+        },
+        {
+          "t": 2.8,
+          "pos": [
+            1.38,
+            1.64,
+            5.7
+          ],
+          "look": [
+            1.4,
+            1.95,
+            -3.0
+          ],
+          "fov": 49,
+          "ease": "out"
+        }
+      ],
+      "actors": [],
+      "dof": {
+        "focus": 1.8,
+        "cInf": 6
+      },
+      "phase": 0
+    },
+    "S10": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 0.9,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            0.55,
+            1.5,
+            2.55
+          ],
+          "look": [
+            1.06,
+            1.17,
+            -0.95
+          ],
+          "fov": 47,
+          "ease": "out"
+        },
+        {
+          "t": 0.9,
+          "pos": [
+            0.52,
+            1.49,
+            2.4
+          ],
+          "look": [
+            1.02,
+            1.18,
+            -0.95
+          ],
+          "fov": 46,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": 1.0,
+          "y": 0,
+          "z": -0.95,
+          "mode": "stroll",
+          "expr": "grin",
+          "facing": 1,
+          "headTilt": 1,
+          "keys": [
+            {
+              "t": 0.0,
+              "x": 1.0,
+              "expr": "grin",
+              "headTilt": 1
+            },
+            {
+              "t": 0.9,
+              "x": 0.45,
+              "expr": "grin",
+              "headTilt": 0
+            }
+          ]
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 10
+      },
+      "phase": 0
+    },
+    "S11": {
+      "set": "studio",
+      "light": "studio",
+      "dur": 0.9,
+      "cam": [
+        {
+          "t": 0.0,
+          "pos": [
+            -0.95,
+            1.48,
+            1.42
+          ],
+          "look": [
+            -3.32,
+            1.38,
+            0.48
+          ],
+          "fov": 42,
+          "ease": "out"
+        },
+        {
+          "t": 0.9,
+          "pos": [
+            -1.02,
+            1.47,
+            1.3
+          ],
+          "look": [
+            -3.31,
+            1.39,
+            0.5
+          ],
+          "fov": 41,
+          "ease": "out"
+        }
+      ],
+      "actors": [
+        {
+          "name": "mara",
+          "cast": "mara",
+          "x": -2.55,
+          "y": 0,
+          "z": 0.55,
+          "mode": "stand",
+          "expr": "neutral",
+          "facing": 0,
+          "headTilt": 0,
+          "keys": [
+            {
+              "t": 0.0,
+              "expr": "neutral",
+              "headTilt": 0,
+              "look": 0
+            },
+            {
+              "t": 0.9,
+              "expr": "neutral",
+              "headTilt": 0,
+              "look": 0
+            }
+          ]
+        }
+      ],
+      "dof": {
+        "track": "mara",
+        "cInf": 10
+      },
+      "phase": 0
+    }
+  }
+}
