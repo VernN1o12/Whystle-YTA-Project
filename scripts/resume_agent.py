@@ -32,7 +32,15 @@ import tempfile
 import time
 from datetime import datetime, timedelta
 
-sys.stdout.reconfigure(encoding='utf-8')
+# pythonw.exe (Task Scheduler) has no console: sys.stdout/stderr are None.
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, 'w', encoding='utf-8')
+else:
+    sys.stdout.reconfigure(encoding='utf-8')
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, 'w', encoding='utf-8')
+else:
+    sys.stderr.reconfigure(encoding='utf-8')
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STUDIO = ROOT / 'shorts-studio'
