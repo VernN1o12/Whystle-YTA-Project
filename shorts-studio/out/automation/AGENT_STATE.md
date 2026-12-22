@@ -1,41 +1,51 @@
 # Agent state
 
-Updated: 2026-12-22 18:38 (+08:00)
+Updated: 2026-12-22 18:48 (+08:00)
 Branch: `automation-v1`
 
 ## Current task
-Task 7 (V6: 3 fresh briefs end to end). 1 of 3 done:
-- `longer-days`: authored attempt 1 (pass A deepseek-v4.1-flash-free; pass B fell back to
-  `opencode/nemotron-3.5-lightning-free` after the 07:30 free-limit 429; recovery tail completed
-  at 18:22), rendered 18:24:40-18:33:35 (535.2 s stages, 29.4 s master, -14.0 LUFS / -1.44 dBTP),
-  all gates PASS, QA 20/0 failed, look_variety PASS (5 looks, 27 cuts/min). Upload attempt exit 4
-  `needs_reauth` (owner re-login); queue item = `needs_reauth`. Details in `out/automation/v6.md`.
-- `lightning-heat`, `closest-to-space`: still `ready` (attempts 0).
-Commits: `0e006cc` (longer-days data), `6bc162a` (plan.py ms captions), `8164655` (decisions).
+Task 7 (V6: 3 fresh briefs end to end). 1 of 3 done (`longer-days`: authored, rendered, all gates PASS,
+upload `needs_reauth` exit 4; see `out/automation/v6.md`, commits `0e006cc`, `6bc162a`, `20c0546`).
+Now on `lightning-heat`:
+- Attempt 1 pass A (`opencode/deepseek-v4.1-flash-free`, 18:35:44-18:40:34): exit 0 but `check_beats`
+  failed (6 framing/set mismatches between shots and beats); recorded in `authoring.json`.
+- Attempt 2 pass A (same free model, 18:40:35-18:44:15): exit 0, `beats` + `voice` (55.4 s) + `plan`
+  passed (18:44:15); pass B started 18:45:14 on deepseek-v4.1-flash-free.
+- At ~18:46 the OpenCode server restarted and cancelled the background command; pid 20004 was dead,
+  no opencode/node child remained, stale `out/automation/run.lock` removed. Waited 2 min: no orphan
+  pass-B output was written (shots.json still the scaffold).
+- Recovery: `resume_author_b.py` (in temp dir) acquires `run.lock`, runs pass B attempt 2 with the
+  model fallback chain (free only), then normalize_shots, fix_shot_count, beats-shots + gate_shots,
+  storyboard, publish_kit, write_record(state=ok, attempts=2), queue -> rendering. Running in
+  background shell `sh_29d5d96a50014Z86gZ1aWLuI1N` since ~18:47; log `out/lightning-heat/recovery.log`.
 
 ## Last finished step
-Step 7b-2: `longer-days` rendered, verified, gated, upload attempted (`needs_reauth`), documented.
+Step 7c-1: `lightning-heat` attempt 2 pass A passed all pass-A gates; pass B recovery launched.
 
 ## Next step
-Author + render `lightning-heat`:
-1. `python -X utf8 scripts/author_episode.py lightning-heat` from the repo root, in a background
-   shell with a long timeout (>2400 s; the wrapper timeout must not kill a running fallback), free
-   models only. If all free models hit quota: write `paused: limit` in AGENT_STATE, commit, stop.
-2. Check `out/lightning-heat/authoring.json` state=ok, queue=rendering; fix storyboard frames/cameras
-   in `src/episodes/lightning-heat/shots.json` if numeric or visual checks fail, then complete
-   storyboard/publish tail as done for `longer-days` if the fallback was orphaned.
-3. Commit authored episode + queue; update this file; run
-   `python -X utf8 ..\scripts\run_episode.py lightning-heat --max-minutes 240` from `shorts-studio`
-   in a background shell.
-4. Confirm all gates (verify, shortscheck --publish, check_episode --require-timeline,
-   visual_check, check_beats, look_variety, qa_frames) and try `upload_youtube.py lightning-heat`
-   -> expected exit 4 `needs_reauth`. Append numbers to `out/automation/v6.md`, commit, update state.
-5. Repeat for `closest-to-space`.
+1. When pass B recovery finishes: read `out/lightning-heat/recovery.log` and
+   `out/lightning-heat/authoring.json`. If storyboard numeric fails (or frames look wrong), repair
+   cameras in `src/episodes/lightning-heat/shots.json` (see `longer-days` repairs), re-render stills
+   with `node ..\scripts\stills.mjs lightning-heat --scale 0.5` from `shorts-studio`, run
+   `board.py`, verify all numeric + manual look, then re-run the storyboard/publish tail and
+   `write_record` (state=ok, attempts=2, comp_id=LightningHeat).
+2. Commit `queue.json`, `shorts-studio/src/episodes/index.ts`, `src/episodes/lightning-heat/`;
+   update this file + heartbeat.
+3. Render: `python -X utf8 ..\scripts\run_episode.py lightning-heat --max-minutes 240` from
+   `shorts-studio` in a background shell; confirm all gates (verify, shortscheck --publish,
+   check_episode --require-timeline, visual_check, check_beats, look_variety, qa_frames) and try
+   `upload_youtube.py lightning-heat` -> expect exit 4 `needs_reauth` (owner block). Append numbers
+   to `out/automation/v6.md`, commit.
+4. Author + render `closest-to-space` the same way (attempts counter currently 0).
 
 ## Half-done files
-- `shorts-studio/out/longer-days/`: kept (ignored): final mp4, thumbnail, storyboard, chunks, QA.
-- `queue.json`: `longer-days` = needs_reauth attempts 1; `lightning-heat` and `closest-to-space`
-  ready attempts 0; 4 old items needs_human. Nothing rendering.
+- `queue.json`: `lightning-heat` = authoring attempts 2; `closest-to-space` = ready attempts 0;
+  `longer-days` = needs_reauth attempts 1.
+- `shorts-studio/src/episodes/index.ts` + `src/episodes/lightning-heat/`: uncommitted attempt 2
+  pass-A outputs (beats.json, episode.json, timeline.json, words.json, index.tsx) + scaffold
+  shots.json; pass B running.
+- `shorts-studio/out/lightning-heat/`: ignored working files + recovery.log.
+- `out/automation/run.lock`: held by the recovery script until it exits.
 
 ## Resume command
 ```
