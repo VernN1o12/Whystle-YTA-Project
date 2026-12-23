@@ -168,8 +168,10 @@ per-chunk QA. The default global limit is 240 minutes.
 
 Preflight starts Docker Desktop if needed, starts the `kokoro` container if it is stopped (override the name with
 `KOKORO_CONTAINER`), waits for `http://localhost:7860/tts/voices`, checks `ffmpeg`, `ffprobe`, `node` and at least
-10 GB free, refuses an `elevenlabs` voice or sound engine without `--allow-paid`, and takes
-`out/automation/run.lock` so two runs cannot overlap. A stale lock is cleared when its PID is gone.
+10 GB free (a low-disk warning is logged and added to `status.json.warnings` below 15 GB), refuses an `elevenlabs`
+voice or sound engine without `--allow-paid`, and takes `out/automation/run.lock` so two runs cannot overlap. A
+stale lock is cleared when its PID is gone. After `verify.py` prints `verify OK`, the runner deletes only
+`out/<slug>/chunks/` (never any other file) and logs the MB freed; the raw cut, master, frames and logs stay.
 
 The render stage cuts `timeline.json` into 288-frame ranges and renders each with
 `npx remotion render src/index.ts <Id> ... --concurrency=2 --gl=angle`. A failed chunk is retried once at
@@ -301,7 +303,9 @@ refresh raises `RefreshError` (`invalid_grant`, revoked token, and similar), the
 `--login` and retry.
 
 `notify.py` is the free alerter: it appends to `out/automation/alerts.jsonl`, shows a Windows toast, and sends
-Telegram only when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. It never prints secrets. Manual alert:
+Telegram only when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. The Telegram HTTP call retries with
+exponential backoff (3 tries, 2 s then 4 s) on HTTP 429/5xx and network/timeout errors; other 4xx errors fail at
+once. It never prints secrets. Manual alert:
 
 ```bash
 python ../scripts/notify.py --title "Whystle" --message "Text" [--no-toast] [--no-telegram]
@@ -328,14 +332,15 @@ Windows Task Scheduler task `WhystleAgentResume` runs `pythonw.exe scripts/resum
 
 Project-level `opencode.json` adds deny-only permission rules (no allow/ask rules): shell `git push --force*` is blocked, and reads matching `*.env`, `*.env.*`, `.secrets/**` and `*/.secrets/**` are blocked. Keep it deny-only; never loosen another permission there.
 
-### 15. Nightly job (Phase 6)
+### 15. Nightly job (Phase 6/7)
 
 `nightly.py` runs one episode end to end: next ready brief -> `author_episode.py` -> `run_episode.py` -> independent gate confirmation -> private `upload_youtube.py` -> `notify.py`.
 
 ```bash
 python ../scripts/nightly.py --dry-run          # show approval, weekly count, next brief/pending upload; no side effects
 python ../scripts/nightly.py --status           # approval, weekly window, queue, last runs, task state
-python ../scripts/nightly.py --self-test        # isolated checks in temp folders (42 checks)
+python ../scripts/nightly.py --weekly-summary   # rolling 7-day summary JSON + refresh out/automation/weekly_summary.md
+python ../scripts/nightly.py --self-test        # isolated checks in temp folders (53 checks)
 python ../scripts/nightly.py                    # one real run
 python ../scripts/nightly.py --register-task    # refused until out/automation/OWNER_APPROVED_V2 exists
 python ../scripts/nightly.py --unregister-task
@@ -347,6 +352,7 @@ python ../scripts/nightly.py --unregister-task
 - Pending first: a queue item in `rendering`/`rendered`/`needs_reauth` whose `status.json` is `ok` with a final master is uploaded before authoring a new brief. Before any authoring, `upload_youtube.py --check` runs; `needs_reauth` stops the run (exit 4), sends one re-login notification and starts no episode.
 - Alerts: `notify.py --source nightly` on success (title, duration, attempts, claims needing review, private video id, Studio link, "pin the comment", weekly count) and on failure (stage + redacted error). An upload-side `needs_reauth` is alerted by `upload_youtube.py` itself.
 - Scheduled task (only after `OWNER_APPROVED_V2` exists): `--register-task` creates `WhystleNightly`, daily at 02:00, `WakeToRun`, `StartWhenAvailable`, battery-friendly, `IgnoreNew`, 6 h limit, running `pythonw.exe scripts/nightly.py` from the skill root. On AC power the laptop is configured for wake-from-sleep: wake timers enabled (RTCWAKE=1), sleep never (STANDBYIDLE=0), lid close = do nothing (LIDACTION=0). On battery those settings are unchanged (sleep after 180 s, lid close = sleep, wake timers off), so overnight runs need AC power.
+- Phase 7 hardening: the free private upload, the `upload_youtube.py --check` call and the notifier process retry with exponential backoff (3 tries, 5 s then 10 s). `needs_reauth` exits (4/11) are never retried, and paid actions are never retried (the pipeline has no paid path). `upload_youtube.py` skips a duplicate if `upload.json` already records the video id. Chunk cleanup and the low-disk warning live in `run_episode.py` (section 10). Every nightly run rewrites `out/automation/weekly_summary.md` with rolling 7-day episodes made/uploaded, failures by stage, average run time, results, and free disk.
 - Exit codes: 0 uploaded or clean skip (cap reached, no brief), 1 failure, 2 lock refused, 4 needs re-login.
 
 ## The data contract in one screen

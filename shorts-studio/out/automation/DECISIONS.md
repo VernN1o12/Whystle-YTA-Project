@@ -174,3 +174,23 @@ Format: date — options — choice — why — how to undo.
   all stages exit 0; independent gates + `nightly.confirm_gates` clean; `upload_youtube.py` exit 4
   `needs_reauth` (expected owner block, no login attempted). Undo: none (queue item stays
   `needs_reauth` until owner re-login; delete nothing).
+
+## 2026-12-23 — Phase 7 hardening (task 9)
+- Retry location: options were retrying whole processes in nightly vs retrying inside each tool.
+  Choice: `nightly.py` retries only the free private upload, upload `--check` and a crashed notifier
+  process with exponential backoff (3 tries, 5 s / 10 s), never reauth exits 4/11 and never paid
+  actions (the pipeline has no paid path; authoring/rendering are not wrapped). `upload_youtube.py`
+  already retries 5xx/network inside its resumable loop and refuses duplicates via `upload.json`.
+  `notify.py` retries only the Telegram HTTP call (429/5xx/network, 3 tries, 2 s / 4 s; other 4xx
+  fail at once). Why: keeps ownership of network semantics in the script that knows the protocol.
+  Undo: `git revert <task 9 commit>`.
+- Chunk cleanup: options were deleting chunks from nightly vs from `run_episode.py`. Choice:
+  `run_episode.py` `cleanup_chunks()` right after `verify.py` prints `verify OK` (only
+  `<out>/<slug>/chunks`, refuses symlinks/non-dirs/other paths), because manual runs benefit too and
+  the verify gate is right there. Low-disk warning added at 15 GB (status.json warnings); existing
+  10 GB hard stop unchanged. Old episodes' chunks were not touched. Undo: `git revert <commit>`.
+- Weekly summary: rolling 7-day window computed from `nightly_runs.json`; average run time excludes
+  clean skips (`no_brief`, `cap_reached`); written to `out/automation/weekly_summary.md` on every
+  nightly run and via `--weekly-summary`. Undo: delete the generated md / revert commit.
+- Phase 7 plan items "weekly backup" and "owner production review" were not in the AUTONOMY task 9
+  list, so they were left out rather than invented as extra work.

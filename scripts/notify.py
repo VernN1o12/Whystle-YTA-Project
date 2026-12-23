@@ -17,6 +17,7 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,6 +26,8 @@ from datetime import datetime
 SKILL = pathlib.Path(__file__).resolve().parents[1]
 STUDIO = SKILL / 'shorts-studio'
 ALERTS = STUDIO / 'out' / 'automation' / 'alerts.jsonl'
+TELEGRAM_ATTEMPTS = 3       # total tries for the free Telegram sendMessage call
+TELEGRAM_BACKOFF = 2.0      # seconds before retry 2; doubled before retry 3 (2 s, 4 s)
 
 TOAST_PS1 = r"""
 $ErrorActionPreference = 'Stop'
@@ -79,28 +82,46 @@ def show_toast(title, message):
     return True, None
 
 
-def send_telegram(title, message):
+def send_telegram(title, message, attempts=None, backoff=None, sleep=None):
+    """Send to Telegram (free bot API) with exponential backoff on transient failures.
+
+    Retries HTTP 429/5xx and network/timeout errors only; other 4xx errors (bad token or chat id)
+    fail at once. The bot token is never included in an error string.
+    """
     token = os.environ.get('TELEGRAM_BOT_TOKEN')
     chat = os.environ.get('TELEGRAM_CHAT_ID')
     if not token or not chat:
         return None, 'no TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID'
+    attempts = TELEGRAM_ATTEMPTS if attempts is None else max(1, int(attempts))
+    backoff = TELEGRAM_BACKOFF if backoff is None else max(0.0, float(backoff))
+    sleep = time.sleep if sleep is None else sleep
     text = f'{title}\n{message}'
     data = urllib.parse.urlencode({
         'chat_id': chat,
         'text': text,
         'disable_web_page_preview': 'true',
     }).encode('utf-8')
-    req = urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', data=data)
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            if resp.status != 200:
-                return False, f'HTTP {resp.status}'
-    except urllib.error.HTTPError as e:
-        body = e.read(300).decode('utf-8', 'replace')
-        return False, f'HTTP {e.code}: {body}'
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        return False, str(e)
-    return True, None
+    last_err = 'not sent'
+    for attempt in range(1, attempts + 1):
+        req = urllib.request.Request(f'https://api.telegram.org/bot{token}/sendMessage', data=data)
+        retryable = True
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                if resp.status == 200:
+                    return True, None
+                last_err = f'HTTP {resp.status}'
+                retryable = resp.status == 429 or resp.status >= 500
+        except urllib.error.HTTPError as e:
+            body = e.read(300).decode('utf-8', 'replace')
+            last_err = f'HTTP {e.code}: {body}'
+            retryable = e.code == 429 or e.code >= 500
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            last_err = str(e)
+            retryable = True
+        if not retryable or attempt >= attempts:
+            return False, last_err
+        sleep(backoff * (2 ** (attempt - 1)))
+    return False, last_err
 
 
 def send(title, message, source='notify', toast=True, telegram=True, log=True):

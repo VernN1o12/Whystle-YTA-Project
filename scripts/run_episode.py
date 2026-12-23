@@ -11,7 +11,8 @@ too few distinct pictures marks the run needs_human before the thumbnail and the
 The runner is idempotent for derived files: voice/plan/stills/sound rewrite their own outputs, the
 render stage replaces out/<slug>/chunks/ and the raw cut, and master replaces the final. It never
 deletes source episode data or public stems. The only files it removes are stale chunks when
---resume is not used and its own lock file.
+--resume is not used, out/<slug>/chunks/ after verify.py prints "verify OK" (disk hygiene), and its
+own lock file. Preflight warns when free disk is below 15 GB and stops below 10 GB.
 
 Writes out/<slug>/status.json after every stage and appends to out/<slug>/run.log. A non-zero exit
 stops the run, marks the status needs_human and leaves the partial work in place. Secrets are never
@@ -41,6 +42,7 @@ STAGES = ['preflight', 'gates', 'voice', 'plan', 'stills', 'sound', 'render', 'm
           'look-variety', 'thumbnail', 'publish-kit']
 CHUNK = 288
 MIN_FREE_GB = 10
+WARN_FREE_GB = 15
 KOKORO = os.environ.get('KOKORO_CONTAINER', 'kokoro')
 KOKORO_URL = os.environ.get('KOKORO_URL', 'http://localhost:7860/tts/voices')
 DOCKER_DESKTOP = [
@@ -115,6 +117,7 @@ class Run:
         self.log_path = self.od / 'run.log'
         self.status_path = self.od / 'status.json'
         self.stages = []
+        self.warnings = []
         self.state = 'running'
         self.error = None
         self.stage = None
@@ -142,6 +145,7 @@ class Run:
             'stage': self.stage,
             'stage_started': self.stage_started,
             'error': self.error,
+            'warnings': self.warnings,
             'stages': self.stages,
         })
 
@@ -281,6 +285,11 @@ def preflight(run, slug, allow_paid, deadline):
             raise StageError(f'{tool} is not on PATH')
     free = shutil.disk_usage(STUDIO).free / 2 ** 30
     run.log(f'free disk: {free:.1f} GB')
+    if free < WARN_FREE_GB:
+        msg = (f'low disk: {free:.1f} GB free (warn below {WARN_FREE_GB} GB, '
+               f'hard stop below {MIN_FREE_GB} GB)')
+        run.log('warning: ' + msg)
+        run.warnings.append(msg)
     if free < MIN_FREE_GB:
         raise StageError(f'only {free:.1f} GB free; need at least {MIN_FREE_GB} GB')
 
@@ -473,10 +482,47 @@ def stage_master(run, slug, deadline):
             deadline - time.monotonic(), 'qa_frames')
 
 
+def chunks_size(path):
+    total = 0
+    for p in pathlib.Path(path).rglob('*'):
+        if p.is_file():
+            try:
+                total += p.stat().st_size
+            except OSError:
+                pass
+    return total
+
+
+def cleanup_chunks(slug, out_root=None):
+    """Delete only out/<slug>/chunks/ after verify OK; returns bytes freed.
+
+    Refuses anything that is not exactly <out>/<slug>/chunks (no symlinks, no other paths).
+    """
+    root = pathlib.Path(out_root) if out_root is not None else OUT
+    od = root / slug
+    chunks = od / 'chunks'
+    if not chunks.exists():
+        return 0
+    try:
+        chunks.resolve().relative_to(od.resolve())
+    except ValueError:
+        raise StageError(f'refusing to delete outside out/{slug}: {chunks}')
+    if chunks.name != 'chunks' or chunks.is_symlink() or not chunks.is_dir():
+        raise StageError(f'refusing to delete unexpected path: {chunks}')
+    size = chunks_size(chunks)
+    shutil.rmtree(chunks)
+    return size
+
+
 def stage_verify(run, slug, deadline):
     out = run_cmd(run, [PY, str(SCRIPTS / 'verify.py'), slug], deadline - time.monotonic(), 'verify')
     if 'verify OK' not in out:
         raise StageError('verify.py exited 0 but did not print "verify OK"')
+    existed = (OUT / slug / 'chunks').exists()
+    freed = cleanup_chunks(slug)
+    if existed:
+        run.log(f'disk hygiene: removed out/{slug}/chunks/ after verify OK '
+                f'({freed / 2 ** 20:.1f} MB freed)')
 
 
 def stage_look_variety(run, slug, deadline):

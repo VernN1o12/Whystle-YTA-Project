@@ -1,6 +1,7 @@
-"""Phase 6: the nightly job. Next brief -> author -> render -> verify -> private upload -> notify.
+"""Phase 6/7: the nightly job. Next brief -> author -> render -> verify -> private upload -> notify.
 
-python <skill>/scripts/nightly.py [--dry-run | --status | --self-test | --register-task | --unregister-task]
+python <skill>/scripts/nightly.py [--dry-run | --status | --weekly-summary | --self-test
+                                  | --register-task | --unregister-task]
                                   [--max-minutes 240] [--author-timeout 7200]
 
 One episode per run, never parallel with another episode run or the resume agent:
@@ -32,6 +33,14 @@ Exit codes: 0 uploaded/success or clean skip (cap, no brief), 1 failure, 2 lock 
 4 upload needs re-login (owner action). Log: out/automation/nightly.log (lifecycle + output tails,
 never secrets). Ledger: out/automation/nightly_runs.json.
 
+Phase 7 hardening:
+- Network steps retry with exponential backoff (5 s, 10 s; 3 tries): the free private upload and
+  upload --check (never a reauth exit 4/11) and the optional Telegram send inside notify.py (HTTP
+  429/5xx and network errors only). Paid actions are never retried; the pipeline has no paid path.
+- Disk hygiene: run_episode.py removes only out/<slug>/chunks/ after verify.py prints "verify OK"
+  and warns when free disk is below 15 GB (hard stop below 10 GB). Every run refreshes
+  out/automation/weekly_summary.md with episodes made, failures by stage and average run time.
+
 --register-task creates Windows Task Scheduler task WhystleNightly: daily 02:00, WakeToRun,
 StartWhenAvailable, AllowStartIfOnBatteries, DontStopIfGoingOnBatteries, IgnoreNew, 6 h limit,
 running pythonw.exe scripts/nightly.py from the skill root. It refuses while OWNER_APPROVED_V2 is
@@ -45,6 +54,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -60,16 +70,20 @@ AUTOMATION = STUDIO / 'out' / 'automation'
 QUEUE = ROOT / 'queue.json'
 MARKER = AUTOMATION / 'OWNER_APPROVED_V2'
 LEDGER = AUTOMATION / 'nightly_runs.json'
+WEEKLY_SUMMARY = AUTOMATION / 'weekly_summary.md'
 LOCK = AUTOMATION / 'nightly.lock'
 LOG = AUTOMATION / 'nightly.log'
 RESUME_LOCK = AUTOMATION / 'resume.lock'
 RUN_LOCK = AUTOMATION / 'run.lock'
 PY = sys.executable
+SLEEP = time.sleep  # indirection so the self-test never waits on a real backoff
 
 TASK_NAME = 'WhystleNightly'
 TASK_AT = '02:00'
 WEEK = timedelta(days=7)
 CAP_WITHOUT_APPROVAL = 3
+RETRY_ATTEMPTS = 3       # total tries for transient network failures on free steps
+RETRY_BACKOFF = 5.0      # seconds before retry 2; doubled before retry 3 (5 s, 10 s)
 PENDING_STATUSES = ('rendering', 'rendered', 'needs_reauth')
 REQUIRED_STAGES = ('gates', 'plan', 'render', 'master', 'verify', 'look-variety', 'publish-kit')
 SECRET_RES = [
@@ -131,6 +145,27 @@ def tail_text(out, lines=8, limit=700):
     return redact(text)[-limit:]
 
 
+def with_backoff(fn, what, retry_if, attempts=None, backoff=None):
+    """Call fn() -> (rc, out); retry transient failures with exponential backoff.
+
+    Used only for free network steps (private upload, upload --check, notify). Paid actions are
+    never retried: the nightly pipeline has no paid path, and reauth exits are not retried here.
+    """
+    attempts = RETRY_ATTEMPTS if attempts is None else max(1, int(attempts))
+    backoff = RETRY_BACKOFF if backoff is None else max(0.0, float(backoff))
+    rc, out = fn()
+    for attempt in range(1, attempts):
+        if not retry_if(rc, out):
+            return rc, out
+        delay = backoff * (2 ** (attempt - 1))
+        log(f'{what}: transient failure (exit {rc}); retry {attempt + 1}/{attempts} in {delay:g}s')
+        SLEEP(delay)
+        rc, out = fn()
+    if retry_if(rc, out):
+        log(f'{what}: giving up after {attempts} attempt(s) (exit {rc})')
+    return rc, out
+
+
 # ---------------------------------------------------------------- state
 def approval_present():
     return MARKER.exists()
@@ -176,6 +211,99 @@ def weekly_state(ledger, now_dt=None, approval=None):
         'remaining': None if cap is None else max(0, cap - count),
         'blocked': cap is not None and count >= cap,
     }
+
+
+MADE_RESULTS = ('uploaded', 'needs_reauth', 'upload_failed')
+
+
+def build_weekly_summary(ledger, now_dt=None, approval=None):
+    """Rolling 7-day summary: episodes made, failures by stage, average run time."""
+    now_dt = now_dt or aware_now()
+    if approval is None:
+        approval = approval_present()
+    runs = []
+    for rec in (ledger or {}).get('runs') or []:
+        dt = parse_dt(rec.get('started') or rec.get('id'))
+        if dt is None or not (timedelta(0) <= now_dt - dt < WEEK):
+            continue
+        runs.append(rec)
+    started, made, uploaded = [], [], []
+    failures, results, durations = {}, {}, []
+    for rec in runs:
+        result = str(rec.get('result') or 'unknown')
+        results[result] = results.get(result, 0) + 1
+        slug = rec.get('slug')
+        if rec.get('weekly_counted') and slug and slug not in started:
+            started.append(str(slug))
+        if result in MADE_RESULTS and slug and slug not in made:
+            made.append(str(slug))
+        if result == 'uploaded' and slug and slug not in uploaded:
+            uploaded.append(str(slug))
+        if result.endswith('_failed') or result == 'needs_reauth':
+            stage = str(rec.get('stage') or 'unknown')
+            failures[stage] = failures.get(stage, 0) + 1
+        seconds = rec.get('seconds')
+        if isinstance(seconds, (int, float)) and result not in ('no_brief', 'cap_reached'):
+            durations.append(float(seconds))
+    ws = weekly_state(ledger, now_dt, approval)
+    try:
+        free_gb = round(shutil.disk_usage(STUDIO).free / 2 ** 30, 1) if STUDIO.exists() else None
+    except OSError:
+        free_gb = None
+    return {
+        'generated': now_dt.isoformat(timespec='seconds'),
+        'window_days': 7,
+        'approval': ws['approval'],
+        'weekly_counted': ws['count'],
+        'cap': ws['cap'],
+        'runs': len(runs),
+        'episodes_started': started,
+        'episodes_made': made,
+        'episodes_uploaded': uploaded,
+        'failures_by_stage': failures,
+        'results': results,
+        'average_run_seconds': round(sum(durations) / len(durations), 1) if durations else None,
+        'disk_free_gb': free_gb,
+    }
+
+
+def weekly_summary_markdown(summary):
+    cap = 'no cap' if summary.get('cap') is None else f'{summary["cap"]}/week'
+    avg = summary.get('average_run_seconds')
+    lines = [
+        '# Weekly summary (rolling 7 days)',
+        '',
+        f'Generated: {summary.get("generated")}',
+        f'Approval: {"OWNER_APPROVED_V2 present" if summary.get("approval") else "not approved"} '
+        f'(weekly count {summary.get("weekly_counted")}, cap {cap})',
+        '',
+        f'- Episodes made: {len(summary.get("episodes_made") or [])}'
+        + (f' ({", ".join(summary["episodes_made"])})' if summary.get('episodes_made') else ''),
+        f'- Episodes uploaded (private): {len(summary.get("episodes_uploaded") or [])}'
+        + (f' ({", ".join(summary["episodes_uploaded"])})' if summary.get('episodes_uploaded') else ''),
+        f'- Episodes started: {len(summary.get("episodes_started") or [])}',
+        f'- Runs recorded: {summary.get("runs", 0)}',
+        f'- Average run time: {str(avg) + " s" if avg is not None else "n/a"}',
+        f'- Free disk: {str(summary.get("disk_free_gb")) + " GB" if summary.get("disk_free_gb") is not None else "n/a"}',
+    ]
+    failures = summary.get('failures_by_stage') or {}
+    if failures:
+        lines.append('- Failures by stage: ' + ', '.join(f'{k} {v}' for k, v in sorted(failures.items())))
+    else:
+        lines.append('- Failures by stage: none')
+    results = summary.get('results') or {}
+    if results:
+        lines.append('- Results: ' + ', '.join(f'{k} {v}' for k, v in sorted(results.items())))
+    return '\n'.join(lines) + '\n'
+
+
+def write_weekly_summary(ledger, now_dt=None, approval=None):
+    summary = build_weekly_summary(ledger, now_dt, approval)
+    WEEKLY_SUMMARY.parent.mkdir(parents=True, exist_ok=True)
+    tmp = WEEKLY_SUMMARY.with_name(WEEKLY_SUMMARY.name + '.tmp')
+    tmp.write_text(weekly_summary_markdown(summary), encoding='utf-8')
+    os.replace(tmp, WEEKLY_SUMMARY)
+    return summary
 
 
 def load_queue():
@@ -345,10 +473,13 @@ def run_step(cmd, timeout, cwd=None, log_cmd=True):
 
 
 def notify_owner(title, message):
+    """Alert the owner. notify.py retries its own Telegram HTTP call; this retries a crashed notifier."""
     message = redact(message)
     log(f'notify: {title}')
-    rc, out = run_step([PY, str(SCRIPTS / 'notify.py'), '--title', title, '--message', message,
-                        '--source', 'nightly'], 90, STUDIO, log_cmd=False)
+    cmd = [PY, str(SCRIPTS / 'notify.py'), '--title', title, '--message', message,
+           '--source', 'nightly']
+    rc, out = with_backoff(lambda: run_step(cmd, 90, STUDIO, log_cmd=False),
+                           'notify', lambda code, _o: code != 0)
     if rc != 0:
         log(f'notify.py failed exit {rc}: {tail_text(out, 3, 300)}')
     return rc
@@ -488,7 +619,11 @@ def confirm_gates(slug):
 # ---------------------------------------------------------------- upload
 def do_upload(slug, rec, weekly):
     t0 = time.monotonic()
-    rc, out = run_step([PY, str(SCRIPTS / 'upload_youtube.py'), slug], 1200, STUDIO)
+    cmd = [PY, str(SCRIPTS / 'upload_youtube.py'), slug]
+    # Free private upload: retry transient failures with backoff; never retry reauth exits.
+    # upload_youtube.py skips a duplicate when upload.json already records the video id.
+    rc, out = with_backoff(lambda: run_step(cmd, 1200, STUDIO), f'upload {slug}',
+                           lambda code, _o: code not in (0, 4, 11))
     rec['upload_seconds'] = round(time.monotonic() - t0, 1)
     upload = load_json(STUDIO / 'out' / slug / 'upload.json', {}) or {}
     if rc == 0:
@@ -509,9 +644,9 @@ def do_upload(slug, rec, weekly):
                    title=info.get('title'))
         log(f'uploaded {slug} as private {vid}')
         return 0
-    if rc == 4:
+    if rc in (4, 11):
         rec.update(result='needs_reauth', stage='upload', error=tail_text(out, 4, 400))
-        log(f'upload {slug}: needs_reauth (alert + queue handled by upload_youtube.py)')
+        log(f'upload {slug}: needs_reauth (exit {rc}; alert + queue handled by upload_youtube.py)')
         return 4
     err = tail_text(out, 8, 700)
     rec.update(result='upload_failed', stage='upload', error=err)
@@ -540,6 +675,10 @@ def run_nightly(opts):
         rec['finished'] = now()
         rec['seconds'] = round(time.monotonic() - t_start, 1)
         save_ledger(ledger)
+        try:
+            write_weekly_summary(ledger, aware_now(), approval)
+        except OSError as e:
+            log(f'weekly summary not written: {type(e).__name__}: {e}')
         log(f'--- nightly end: {result} (exit {code}, {rec["seconds"]} s) ---')
         return code
 
@@ -555,8 +694,10 @@ def run_nightly(opts):
         log('no ready briefs and no pending uploads; nothing to do')
         return finish(0, 'no_brief', stage='queue')
 
-    # One upload token check before any slow/expensive work.
-    rc, out = run_step([PY, str(SCRIPTS / 'upload_youtube.py'), '--check'], 180, STUDIO)
+    # One upload token check before any slow/expensive work; retry only transient failures.
+    check_cmd = [PY, str(SCRIPTS / 'upload_youtube.py'), '--check']
+    rc, out = with_backoff(lambda: run_step(check_cmd, 180, STUDIO), 'upload check',
+                           lambda code, _o: code not in (0, 4, 10, 11))
     if rc in (4, 11):
         reason = next((line for line in reversed(out.splitlines()) if line.strip()),
                       f'upload check exit {rc}')
@@ -793,8 +934,8 @@ def status_report():
 # ---------------------------------------------------------------- self-test
 @contextlib.contextmanager
 def _patched(**values):
-    names = ['ROOT', 'STUDIO', 'SCRIPTS', 'AUTOMATION', 'QUEUE', 'MARKER', 'LEDGER', 'LOCK', 'LOG',
-             'RESUME_LOCK', 'RUN_LOCK', 'run_step', 'notify_owner']
+    names = ['ROOT', 'STUDIO', 'SCRIPTS', 'AUTOMATION', 'QUEUE', 'MARKER', 'LEDGER', 'WEEKLY_SUMMARY',
+             'LOCK', 'LOG', 'RESUME_LOCK', 'RUN_LOCK', 'run_step', 'notify_owner', 'SLEEP']
     old = {n: globals()[n] for n in names}
     try:
         for k, v in values.items():
@@ -815,9 +956,9 @@ def _point_at(tmp):
     return {
         'ROOT': root, 'STUDIO': studio, 'SCRIPTS': scripts, 'AUTOMATION': automation,
         'QUEUE': root / 'queue.json', 'MARKER': automation / 'OWNER_APPROVED_V2',
-        'LEDGER': automation / 'nightly_runs.json', 'LOCK': automation / 'nightly.lock',
-        'LOG': automation / 'nightly.log', 'RESUME_LOCK': automation / 'resume.lock',
-        'RUN_LOCK': automation / 'run.lock',
+        'LEDGER': automation / 'nightly_runs.json', 'WEEKLY_SUMMARY': automation / 'weekly_summary.md',
+        'LOCK': automation / 'nightly.lock', 'LOG': automation / 'nightly.log',
+        'RESUME_LOCK': automation / 'resume.lock', 'RUN_LOCK': automation / 'run.lock',
     }
 
 
@@ -829,7 +970,7 @@ def _flow(tmp, items, **over):
         p['MARKER'].write_text('approved for test\n', encoding='utf-8')
     if over.get('ledger_runs'):
         save_json(p['LEDGER'], {'runs': over['ledger_runs']})
-    notes, calls = [], []
+    notes, calls, sleeps = [], [], []
 
     def author_ok(args, ctx):
         data = load_queue()
@@ -873,7 +1014,8 @@ def _flow(tmp, items, **over):
         args = cmd[2:]
         calls.append((name, args))
         if name == 'upload_youtube.py' and '--check' in args:
-            return over.get('check', (0, 'token refresh OK'))
+            c = over.get('check', (0, 'token refresh OK'))
+            return c(args, p) if callable(c) else c
         if name == 'author_episode.py':
             return over.get('author', author_ok)(args, p)
         if name == 'run_episode.py':
@@ -890,9 +1032,9 @@ def _flow(tmp, items, **over):
         notes.append((title, message))
         return 0
 
-    with _patched(**p, run_step=fake_step, notify_owner=fake_notify):
+    with _patched(**p, run_step=fake_step, notify_owner=fake_notify, SLEEP=sleeps.append):
         code = run_nightly(argparse.Namespace(max_minutes=240, author_timeout=60))
-        return {'code': code, 'notes': notes, 'calls': calls, 'paths': p,
+        return {'code': code, 'notes': notes, 'calls': calls, 'paths': p, 'sleeps': sleeps,
                 'ledger': load_ledger(), 'queue': load_queue()}
 
 
@@ -1127,11 +1269,122 @@ def self_test():
 
     with tempfile.TemporaryDirectory() as td:
         res = _flow(td, [ready('fresh-reauth')], upload=upload_reauth)
+    j_uploads = [a for n, a in res['calls'] if n == 'upload_youtube.py' and '--check' not in a]
     check('upload reauth: exit 4, queue needs_reauth, no duplicate toast',
           res['code'] == 4 and len(res['notes']) == 0
           and res['queue']['items'][0]['status'] == 'needs_reauth'
           and res['ledger']['runs'][-1]['result'] == 'needs_reauth',
           f'{res["code"]} {res["notes"]} {res["queue"]["items"][0]}')
+    check('upload reauth: not retried', len(j_uploads) == 1 and res['sleeps'] == [],
+          f'{len(j_uploads)} {res["sleeps"]}')
+
+    # K: transient upload and upload-check failures retry with backoff; permanent failures give up.
+    attempts = {'n': 0}
+
+    def upload_flaky(args, p):
+        attempts['n'] += 1
+        if attempts['n'] < 3:
+            return 1, f'transient network error {attempts["n"]}'
+        slug = args[0]
+        od = p['STUDIO'] / 'out' / slug
+        save_json(od / 'upload.json', {'slug': slug, 'state': 'uploaded', 'video_id': 'VIDF',
+                                       'privacy': 'private',
+                                       'url': 'https://youtube.com/shorts/VIDF'})
+        data = load_queue()
+        data['items'][0]['status'] = 'uploaded'
+        save_json(p['QUEUE'], data)
+        return 0, 'uploaded'
+
+    with tempfile.TemporaryDirectory() as td:
+        res = _flow(td, [ready('fresh-flaky')], upload=upload_flaky)
+    ucalls = [a for n, a in res['calls'] if n == 'upload_youtube.py' and '--check' not in a]
+    check('retry: upload succeeds on 3rd try', res['code'] == 0 and len(ucalls) == 3
+          and res['queue']['items'][0]['status'] == 'uploaded', f'{res["code"]} {len(ucalls)}')
+    check('retry: upload backoff 5s then 10s', res['sleeps'] == [5.0, 10.0], str(res['sleeps']))
+
+    def upload_dead(args, p):
+        return 1, 'network unreachable'
+
+    with tempfile.TemporaryDirectory() as td:
+        res = _flow(td, [ready('fresh-dead')], upload=upload_dead)
+    ucalls = [a for n, a in res['calls'] if n == 'upload_youtube.py' and '--check' not in a]
+    check('retry: permanent upload failure gives up after 3 tries',
+          res['code'] == 1 and len(ucalls) == 3 and res['sleeps'] == [5.0, 10.0]
+          and res['ledger']['runs'][-1]['result'] == 'upload_failed'
+          and len(res['notes']) == 1,
+          f'{res["code"]} {len(ucalls)} {res["sleeps"]} {res["notes"]}')
+
+    seen = {'n': 0}
+
+    def check_flaky(args, p):
+        seen['n'] += 1
+        return (1, 'temporary DNS failure') if seen['n'] == 1 else (0, 'token refresh OK')
+
+    with tempfile.TemporaryDirectory() as td:
+        res = _flow(td, [ready('fresh-checkflaky')], check=check_flaky)
+    ccalls = [a for n, a in res['calls'] if n == 'upload_youtube.py' and '--check' in a]
+    check('retry: upload check retried once then succeeds',
+          res['code'] == 0 and len(ccalls) == 2 and res['sleeps'] == [5.0],
+          f'{res["code"]} {len(ccalls)} {res["sleeps"]}')
+
+    # L: notify retries when the notifier process itself fails.
+    with tempfile.TemporaryDirectory() as td:
+        p = _point_at(td)
+        nsleeps, ncalls = [], []
+        seq = [(1, 'notify crashed'), (0, 'notify: log=ok toast=ok telegram=skipped')]
+
+        def flaky_step(cmd, timeout, cwd=None, log_cmd=True):
+            ncalls.append(list(cmd))
+            return seq[min(len(ncalls) - 1, len(seq) - 1)]
+
+        with _patched(**p, run_step=flaky_step, SLEEP=nsleeps.append):
+            check('retry: notify_owner retries a failed notifier', notify_owner('T', 'M') == 0
+                  and len(ncalls) == 2 and nsleeps == [5.0], f'{len(ncalls)} {nsleeps}')
+
+    # M: weekly summary (episodes made, failures by stage, average run time) + written markdown.
+    with tempfile.TemporaryDirectory() as td:
+        p = _point_at(td)
+        led = {'runs': [
+            {'started': iso(base - timedelta(days=1)), 'slug': 'a', 'result': 'uploaded', 'stage': 'upload',
+             'weekly_counted': True, 'seconds': 100.0},
+            {'started': iso(base - timedelta(days=2)), 'slug': 'b', 'result': 'render_failed', 'stage': 'render',
+             'weekly_counted': True, 'seconds': 50.0},
+            {'started': iso(base - timedelta(days=3)), 'slug': 'c', 'result': 'author_failed', 'stage': 'author',
+             'weekly_counted': True, 'seconds': 200.0},
+            {'started': iso(base - timedelta(days=4)), 'slug': 'd', 'result': 'needs_reauth', 'stage': 'upload',
+             'weekly_counted': True},
+            {'started': iso(base - timedelta(days=5)), 'slug': 'e', 'result': 'gate_failed', 'stage': 'gates',
+             'weekly_counted': True, 'seconds': 30.0},
+            {'started': iso(base - timedelta(days=6)), 'slug': None, 'result': 'no_brief', 'stage': 'queue',
+             'weekly_counted': False, 'seconds': 1.0},
+            {'started': iso(base - timedelta(days=8)), 'slug': 'old', 'result': 'uploaded', 'stage': 'upload',
+             'weekly_counted': True, 'seconds': 999.0},
+        ]}
+        with _patched(**p):
+            summ = build_weekly_summary(led, base, False)
+            md = weekly_summary_markdown(summ)
+            write_weekly_summary(led, base, False)
+            md_file = p['WEEKLY_SUMMARY'].read_text(encoding='utf-8')
+        check('summary: made/uploaded/started', summ['episodes_made'] == ['a', 'd']
+              and summ['episodes_uploaded'] == ['a'] and summ['episodes_started'] == ['a', 'b', 'c', 'd', 'e'],
+              str(summ))
+        check('summary: failures by stage', summ['failures_by_stage'] ==
+              {'upload': 1, 'render': 1, 'author': 1, 'gates': 1}, str(summ['failures_by_stage']))
+        check('summary: average run time', summ['average_run_seconds'] == 95.0
+              and summ['runs'] == 6, str(summ))
+        check('summary: markdown written', 'Episodes made: 2 (a, d)' in md
+              and 'Failures by stage: author 1, gates 1, render 1, upload 1' in md
+              and 'Average run time: 95.0 s' in md and md_file == md, md)
+
+    # N: the flow refreshes weekly_summary.md after every run.
+    with tempfile.TemporaryDirectory() as td:
+        res = _flow(td, [ready('fresh-summary')])
+        summ_path = res['paths']['WEEKLY_SUMMARY']
+        summ_text = summ_path.read_text(encoding='utf-8') if summ_path.exists() else ''
+    check('summary: flow writes weekly_summary.md',
+          'Episodes made: 1 (fresh-summary)' in summ_text
+          and 'Episodes uploaded (private): 1 (fresh-summary)' in summ_text
+          and 'Failures by stage: none' in summ_text, summ_text)
 
     if failures:
         print(f'SELF-TEST FAIL ({len(failures)}/{checks}):')
@@ -1147,6 +1400,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='Whystle nightly job: brief, author, render, verify, private upload, notify.')
     ap.add_argument('--dry-run', action='store_true', help='show the plan without side effects')
     ap.add_argument('--status', action='store_true', help='show approval, weekly count, queue and task state')
+    ap.add_argument('--weekly-summary', action='store_true',
+                    help='print the rolling 7-day summary and refresh out/automation/weekly_summary.md')
     ap.add_argument('--self-test', action='store_true', help='run isolated self-tests in temp folders and exit')
     ap.add_argument('--register-task', action='store_true',
                     help=f'register Task Scheduler task {TASK_NAME} (requires OWNER_APPROVED_V2)')
@@ -1161,6 +1416,10 @@ def main(argv=None):
         return dry_run()
     if args.status:
         return status_report()
+    if args.weekly_summary:
+        summary = write_weekly_summary(load_ledger())
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return 0
     if args.register_task:
         return register_task()
     if args.unregister_task:
