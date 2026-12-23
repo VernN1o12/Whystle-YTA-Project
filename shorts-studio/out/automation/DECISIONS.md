@@ -194,3 +194,22 @@ Format: date — options — choice — why — how to undo.
   nightly run and via `--weekly-summary`. Undo: delete the generated md / revert commit.
 - Phase 7 plan items "weekly backup" and "owner production review" were not in the AUTONOMY task 9
   list, so they were left out rather than invented as extra work.
+
+## 2026-12-23 ? Cloud spike swangle vs angle (task 8)
+- Options: (a) trust the historical `out/stop-time/chunks/chunk0.mp4` as the angle baseline;
+  (b) use a temporary same-code angle re-render as the baseline while leaving old chunks untouched.
+  Choice: (b). The historical chunk (mtime 2026-11-17) predates V4 engine motion polish and caption
+  updates; both current angle and current swangle sit ~SSIM 0.840 / PSNR 18.6 dB from it, so it
+  cannot isolate the GL backend. Fresh same-code angle vs swangle gives SSIM 0.9952 / PSNR 47.35 dB
+  (0/288 frames below SSIM 0.99 or PSNR 30 dB) -> visually equivalent. Old chunk left in place.
+- Spy entry: instead of editing `src/episodes/index.ts` or `Root.tsx`, registered a temporary
+  standalone `StopTimeCloudSpike` composition under `src/cloudspike/` and rendered it with the same
+  flags as `run_episode.py` (`--concurrency=2`, `--log=error`, `--timeout=180000`, `--gl=angle|swangle`).
+  Removed `src/cloudspike/` and `out/cloud-spike/` after measuring; raw harness/results stay in the
+  temp dir. No pipeline file changed. Undo: none needed (temp files deleted).
+- Result/choice: `swangle` (CPU SwiftShader) is ~15.5x slower (1129.5 s vs 72.8 s for 288 frames;
+  ~1.8 h vs ~7 min projected for the 1,634-frame episode) and ~100x CPU (~12.2 vs ~0.12 CPU-h),
+  with ~1.8-2.0 GB peak RSS. Recommendation: keep local GPU `--gl=angle`; use `swangle` only as a
+  headless no-GPU fallback; a free CPU-only cloud VM is not viable (~12 CPU-h/Short). Concise report
+  in `out/automation/cloud_feasibility.md`; raw `measure.json`/`compare.json` in
+  `%TEMP%/opencode/cloudspike/`. Undo: delete the report/entry if the spike is rerun.
