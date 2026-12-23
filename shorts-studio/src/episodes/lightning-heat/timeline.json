@@ -188,7 +188,12 @@
  ],
  "fx": [],
  "audio": {
-  "voice": "lightning-heat/voice.wav"
+  "voice": "lightning-heat/voice.wav",
+  "sfx": "lightning-heat/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.2307,
+  "music": "lightning-heat/music.wav",
+  "musicVol": 0.0445
  },
  "captions": [
   {

@@ -165,3 +165,12 @@ Format: date — options — choice — why — how to undo.
   (1/4 actor shots = 25%); S9 stays on the stillroom mug; S10 back at the tall window. Stills
   re-rendered (`stills.mjs` + `board.py`), numeric 10/10 OK, all pre-render gates PASS.
   Undo: `git checkout <prev> -- shorts-studio/src/episodes/lightning-heat/shots.json`.
+- Studio storm look: the protected `studio` set has only a bright daytime garden window backdrop, so
+  the storm/flash beats are carried by narration and the cut rhythm instead of a night VFX variant.
+  Options were editing the protected engine set or accepting the daylight window; choice: accept and
+  flag for owner review in `v6.md` (`out/lightning-heat/storyboard.jpg`, `thumbnail.png`). Undo:
+  none needed; a future engine change can add a storm phase.
+- Render + upload attempt: `run_episode.py lightning-heat --max-minutes 240` wall 20:30:38-20:37:08,
+  all stages exit 0; independent gates + `nightly.confirm_gates` clean; `upload_youtube.py` exit 4
+  `needs_reauth` (expected owner block, no login attempted). Undo: none (queue item stays
+  `needs_reauth` until owner re-login; delete nothing).
