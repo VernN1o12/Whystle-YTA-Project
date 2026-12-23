@@ -183,7 +183,7 @@
     },
     {
       "slug": "lightning-heat",
-      "status": "ready",
+      "status": "rendering",
       "preset": "snap",
       "niche": "weather physics",
       "brief": {
@@ -215,7 +215,7 @@
           }
         ]
       },
-      "attempts": 0,
+      "attempts": 2,
       "last_error": "",
       "video": "",
       "youtube_id": ""

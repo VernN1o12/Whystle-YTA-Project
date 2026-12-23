@@ -138,3 +138,30 @@ Format: date — options — choice — why — how to undo.
   "one point eight milliseconds" was not folded into one atomic caption unit. Choice: add
   `millisecond(s): ms` to `UNIT_ABBR` (caption becomes `1.8 ms`; 47 chunks; check untouched).
   Undo: `git revert 6bc162a`.
+
+## 2026-12-23 — lightning-heat authoring recovery, storyboard repair and sit-pose workaround (task 7)
+- Attempt 1 pass A (`opencode/deepseek-v4.1-flash-free`, 18:35:44-18:40:34): exit 0 but `check_beats`
+  failed with 6 framing/set mismatches (`check_beats --shots`); recorded, not patched by hand because
+  the beat sheet and shots disagreed structurally. Attempt 2 pass A (same free model, 18:40:35-18:44:15)
+  passed `beats`, `voice` (55.4 s Kokoro cached) and `plan`; pass B started 18:45:14. At ~18:46 the
+  OpenCode server restarted and cancelled the wrapper; pid dead, no orphan output. Recovery choice:
+  temp script `resume_author_b.py` (in the temp dir, not committed) re-acquired `run.lock`, ran pass B
+  attempt 2 with the free-only model chain, then `normalize_shots`, `fix_shot_count`, gates,
+  storyboard, publish kit and `write_record(state=ok, attempts=2, comp_id=LightningHeat)`. Deepseek
+  pass B hit HTTP 429 `provider.free-limit`; the chain fell back to free
+  `opencode/nemotron-3.5-lightning-free`, which wrote `shots.json`; authoring finished 19:18:01.
+  Undo: `git revert` the lightning-heat data commit / set queue item back to ready attempts 0.
+- Vision storyboard review: free VL endpoint returned HTTP 429 `provider.free-limit` (`retryAfterMs`
+  3871000) in `out/lightning-heat/storyboard-review.log`; recorded `vision=unavailable`,
+  `owner_review=true` (same non-strict rule as `longer-days`). No paid vision model tried; numeric
+  `score_frame` gate still enforced.
+- Storyboard cameras/actors: hand-edited `src/episodes/lightning-heat/shots.json` only (no engine or
+  check edits): S1/S2 framed on the left-wall studio window (`pane` at x=-4.14, y=1.85, z=0.7);
+  S3 tight on the yellow void orb; S4 wide showing yellow + blue orbs with the deep-blue backdrop;
+  S5/S6 keep the stillroom phase-2 photon streak/light card; S7 changed `mode: "sit"` -> `"stand"`
+  because the engine `outfits.ts frameOf()` does not apply the sit torso offset, leaving Mara's hair
+  and hoops detached above her head (engine is protected for `author_episode.py`, so the episode
+  data was changed instead); S8 `stroll` with an x step keeps the snap body-action rule satisfied
+  (1/4 actor shots = 25%); S9 stays on the stillroom mug; S10 back at the tall window. Stills
+  re-rendered (`stills.mjs` + `board.py`), numeric 10/10 OK, all pre-render gates PASS.
+  Undo: `git checkout <prev> -- shorts-studio/src/episodes/lightning-heat/shots.json`.

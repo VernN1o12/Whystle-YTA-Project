@@ -7,6 +7,7 @@ import { ColdSun, ColdSunBoard, TOTAL as COLD_SUN_TOTAL } from './cold-sun';
 import { VenusYear, VenusYearBoard, TOTAL as VENUS_YEAR_TOTAL } from './venus-year';
 import { MoonFingernailsV2, MoonFingernailsV2Board, TOTAL as MOON_FINGERNAILS_V2_TOTAL } from './moon-fingernails-v2';
 import { LongerDays, LongerDaysBoard, TOTAL as LONGER_DAYS_TOTAL } from './longer-days';
+import { LightningHeat, LightningHeatBoard, TOTAL as LIGHTNING_HEAT_TOTAL } from './lightning-heat';
 import type React from 'react';
 
 // The live catalogue. Each entry is created by scripts/new_episode.py --register.
@@ -110,4 +111,14 @@ export const LongerDaysEpisode = {
   Board: LongerDaysBoard,
 };
 
-export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode, MoonFingernailsV2Episode, LongerDaysEpisode];
+
+export const LightningHeatEpisode = {
+  id: 'LightningHeat',
+  format: 'shorts' as const,
+  total: LIGHTNING_HEAT_TOTAL,
+  shotCount: 10,
+  Main: LightningHeat,
+  Board: LightningHeatBoard,
+};
+
+export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode, MoonFingernailsV2Episode, LongerDaysEpisode, LightningHeatEpisode];

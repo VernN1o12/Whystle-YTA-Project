@@ -1,0 +1,466 @@
+{
+ "slug": "lightning-heat",
+ "title": "FIVE TIMES HOTTER THAN THE SUN",
+ "format": "shorts",
+ "fps": 30,
+ "total": 845,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 60,
+   "t0": 0,
+   "t1": 60,
+   "line": "A lightning bolt is five times hotter"
+  },
+  {
+   "shot": "S2",
+   "a": 60,
+   "b": 108,
+   "t0": 0,
+   "t1": 48,
+   "line": "than the Sun's surface. One"
+  },
+  {
+   "shot": "S3",
+   "a": 108,
+   "b": 198,
+   "t0": 0,
+   "t1": 90,
+   "line": "stroke heats a channel of air to thirty thousand degrees Celsius."
+  },
+  {
+   "shot": "S4",
+   "a": 198,
+   "b": 309,
+   "t0": 0,
+   "t1": 111,
+   "line": "The Sun's visible surface sits near fifty-five hundred degrees."
+  },
+  {
+   "shot": "S5",
+   "a": 309,
+   "b": 423,
+   "t0": 0,
+   "t1": 114,
+   "line": "But the bolt is not a solid line of fire. Imagine that channel,"
+  },
+  {
+   "shot": "S6",
+   "a": 423,
+   "b": 555,
+   "t0": 0,
+   "t1": 132,
+   "line": "white-hot for a few millionths of a second. It is only air, glowing. Then it blasts"
+  },
+  {
+   "shot": "S7",
+   "a": 555,
+   "b": 633,
+   "t0": 0,
+   "t1": 78,
+   "line": "outward. That shock wave is the thunder."
+  },
+  {
+   "shot": "S8",
+   "a": 633,
+   "b": 708,
+   "t0": 0,
+   "t1": 75,
+   "line": "You see the flash first. The thunder reaches"
+  },
+  {
+   "shot": "S9",
+   "a": 708,
+   "b": 780,
+   "t0": 0,
+   "t1": 72,
+   "line": "you a moment later. Five times the Sun,"
+  },
+  {
+   "shot": "S10",
+   "a": 780,
+   "b": 810,
+   "t0": 0,
+   "t1": 30,
+   "line": "flashing past the window."
+  },
+  {
+   "shot": "S1",
+   "a": 810,
+   "b": 845,
+   "t0": 0,
+   "t1": 35,
+   "line": ""
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 30,
+   "len": 60,
+   "first": 0,
+   "line": "A lightning bolt is five times hotter",
+   "note": "hook and loop insert: the tall studio window at night, rain streaking the glass, a white lightning fork landing outside and blowing the room white; number card 5× over the window"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 30,
+   "len": 48,
+   "first": 60,
+   "line": "than the Sun's surface. One",
+   "note": "insert: closer on the wet pane, rain sliding down the glass, the lightning afterimage still glowing outside"
+  },
+  {
+   "id": "S3",
+   "size": "close",
+   "key": 30,
+   "len": 90,
+   "first": 108,
+   "line": "stroke heats a channel of air to thirty thousand degrees Celsius.",
+   "note": "insert: the yellow Sun orb alone in the black void, its bright surface turning; versus card 30,000 °C against 5,500 °C"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 45,
+   "len": 111,
+   "first": 198,
+   "line": "The Sun's visible surface sits near fifty-five hundred degrees.",
+   "note": "insert: the yellow Sun orb small and wide in the dark void, the blue orb far beside it"
+  },
+  {
+   "id": "S5",
+   "size": "close",
+   "key": 30,
+   "len": 114,
+   "first": 309,
+   "line": "But the bolt is not a solid line of fire. Imagine that channel,",
+   "note": "insert, phase 2: a white-hot streak of glowing air hangs across the dark stillroom, close and thin, dust lit around it like sparks"
+  },
+  {
+   "id": "S6",
+   "size": "wide",
+   "key": 45,
+   "len": 132,
+   "first": 423,
+   "line": "white-hot for a few millionths of a second. It is only air, glowing. Then it blasts",
+   "note": "insert, phase 2: the bright photon streak crossing the whole dark study, the hard window shaft cutting past it"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 30,
+   "len": 78,
+   "first": 555,
+   "line": "outward. That shock wave is the thunder.",
+   "note": "Mara drops hard into the desk chair, clipboard on her knee, as expanding ring FX roll off the window"
+  },
+  {
+   "id": "S8",
+   "size": "medium",
+   "key": 30,
+   "len": 75,
+   "first": 633,
+   "line": "You see the flash first. The thunder reaches",
+   "note": "Mara braces on the desk and turns toward the glass, clipboard in hand, as the shock wave arrives"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 30,
+   "len": 72,
+   "first": 708,
+   "line": "you a moment later. Five times the Sun,",
+   "note": "Mara stares at the mug and loose papers shivering on the desk as the late thunder rumbles through"
+  },
+  {
+   "id": "S10",
+   "size": "wide",
+   "key": 45,
+   "len": 30,
+   "first": 780,
+   "line": "flashing past the window.",
+   "note": "loop: Mara stands at the tall window again, the storm flashing white across the wet glass"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "lightning-heat/voice.wav"
+ },
+ "captions": [
+  {
+   "a": 7,
+   "b": 20,
+   "text": "A lightning"
+  },
+  {
+   "a": 20,
+   "b": 32,
+   "text": "bolt is"
+  },
+  {
+   "a": 32,
+   "b": 50,
+   "text": "five times"
+  },
+  {
+   "a": 50,
+   "b": 64,
+   "text": "hotter than"
+  },
+  {
+   "a": 64,
+   "b": 76,
+   "text": "the Sun's"
+  },
+  {
+   "a": 76,
+   "b": 104,
+   "text": "surface"
+  },
+  {
+   "a": 104,
+   "b": 121,
+   "text": "One stroke"
+  },
+  {
+   "a": 121,
+   "b": 130,
+   "text": "heats a"
+  },
+  {
+   "a": 130,
+   "b": 144,
+   "text": "channel of"
+  },
+  {
+   "a": 144,
+   "b": 156,
+   "text": "air to"
+  },
+  {
+   "a": 156,
+   "b": 178,
+   "text": "thirty thousand"
+  },
+  {
+   "a": 178,
+   "b": 218,
+   "text": "degrees Celsius"
+  },
+  {
+   "a": 218,
+   "b": 232,
+   "text": "The Sun's"
+  },
+  {
+   "a": 232,
+   "b": 256,
+   "text": "visible surface"
+  },
+  {
+   "a": 256,
+   "b": 272,
+   "text": "sits near"
+  },
+  {
+   "a": 272,
+   "b": 296,
+   "text": "fifty-five hundred"
+  },
+  {
+   "a": 296,
+   "b": 316,
+   "text": "degrees"
+  },
+  {
+   "a": 316,
+   "b": 322,
+   "text": "But the"
+  },
+  {
+   "a": 322,
+   "b": 335,
+   "text": "bolt is"
+  },
+  {
+   "a": 335,
+   "b": 345,
+   "text": "not a"
+  },
+  {
+   "a": 345,
+   "b": 363,
+   "text": "solid line"
+  },
+  {
+   "a": 363,
+   "b": 390,
+   "text": "of fire"
+  },
+  {
+   "a": 390,
+   "b": 410,
+   "text": "Imagine that"
+  },
+  {
+   "a": 410,
+   "b": 423,
+   "text": "channel"
+  },
+  {
+   "a": 423,
+   "b": 439,
+   "text": "white-hot for"
+  },
+  {
+   "a": 439,
+   "b": 448,
+   "text": "a few"
+  },
+  {
+   "a": 448,
+   "b": 461,
+   "text": "millionths of"
+  },
+  {
+   "a": 461,
+   "b": 482,
+   "text": "a second"
+  },
+  {
+   "a": 482,
+   "b": 488,
+   "text": "It is"
+  },
+  {
+   "a": 488,
+   "b": 508,
+   "text": "only air"
+  },
+  {
+   "a": 508,
+   "b": 531,
+   "text": "glowing"
+  },
+  {
+   "a": 531,
+   "b": 539,
+   "text": "Then it"
+  },
+  {
+   "a": 539,
+   "b": 569,
+   "text": "blasts outward"
+  },
+  {
+   "a": 569,
+   "b": 586,
+   "text": "That shock"
+  },
+  {
+   "a": 586,
+   "b": 599,
+   "text": "wave is"
+  },
+  {
+   "a": 599,
+   "b": 636,
+   "text": "the thunder"
+  },
+  {
+   "a": 636,
+   "b": 645,
+   "text": "You see"
+  },
+  {
+   "a": 645,
+   "b": 660,
+   "text": "the flash"
+  },
+  {
+   "a": 660,
+   "b": 681,
+   "text": "first"
+  },
+  {
+   "a": 681,
+   "b": 698,
+   "text": "The thunder"
+  },
+  {
+   "a": 698,
+   "b": 712,
+   "text": "reaches you"
+  },
+  {
+   "a": 712,
+   "b": 724,
+   "text": "a moment"
+  },
+  {
+   "a": 724,
+   "b": 744,
+   "text": "later"
+  },
+  {
+   "a": 744,
+   "b": 766,
+   "text": "Five times"
+  },
+  {
+   "a": 766,
+   "b": 780,
+   "text": "the Sun"
+  },
+  {
+   "a": 780,
+   "b": 804,
+   "text": "flashing past"
+  },
+  {
+   "a": 804,
+   "b": 839,
+   "text": "the window"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "hotter",
+   "thousand",
+   "millionths",
+   "thunder"
+  ]
+ },
+ "cards": [
+  {
+   "a": 0,
+   "b": 60,
+   "kind": "number",
+   "title": "FIVE TIMES HOTTER",
+   "value": "5",
+   "unit": "×",
+   "note": "30,000 °C air vs 5,500 °C Sun"
+  },
+  {
+   "a": 108,
+   "b": 186,
+   "kind": "versus",
+   "title": "BOLT VS SUN",
+   "left": {
+    "label": "BOLT AIR",
+    "value": "30,000 °C"
+   },
+   "right": {
+    "label": "SUN SURFACE",
+    "value": "5,500 °C"
+   },
+   "note": "one stroke heats air in a fraction of a second"
+  }
+ ]
+}

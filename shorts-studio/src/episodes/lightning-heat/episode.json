@@ -1,0 +1,335 @@
+{
+  "id": "LightningHeat",
+  "slug": "lightning-heat",
+  "topic": "A lightning bolt is five times hotter than the Sun.",
+  "format": "shorts",
+  "fps": 30,
+  "lead": 2,
+  "tail": 0.5,
+  "voice": {
+    "engine": "kokoro",
+    "id": "am_liam",
+    "speed": 0.9
+  },
+  "short": {
+    "preset": "snap",
+    "pattern": "twist",
+    "route": "code",
+    "title": "A lightning bolt is five times hotter than the Sun's surface.",
+    "search_phrase": "how hot is lightning",
+    "wardrobe": "Mara's lock wardrobe, unchanged: midnight field jacket, cream knit, olive trousers, brass hoops, brass spyglass; see references/character.md",
+    "hook": "the promise of a bolt five times hotter than the Sun right in the first three seconds, over the storm flash at the studio window",
+    "loop": "the last shot is the first shot again: the same storm flash through the studio window, cut back to S1 on the last line so the Short replays"
+  },
+  "title": [
+    "FIVE TIMES HOTTER",
+    "THAN THE SUN"
+  ],
+  "captions": {
+    "on": true,
+    "maxWords": 2,
+    "accent": [
+      "hotter",
+      "thousand",
+      "millionths",
+      "thunder"
+    ],
+    "size": 104,
+    "y": 0.7
+  },
+  "script": [
+    {
+      "beat": "1 HOOK",
+      "text": "A lightning bolt is five times hotter than the Sun's surface."
+    },
+    {
+      "beat": "2 THE BOLT",
+      "text": "One stroke heats a channel of air to thirty thousand degrees Celsius. The Sun's visible surface sits near fifty-five hundred degrees."
+    },
+    {
+      "beat": "3 THE TWIST",
+      "text": "But the bolt is not a solid line of fire. Imagine that channel, white-hot for a few millionths of a second. It is only air, glowing."
+    },
+    {
+      "beat": "4 THE THUNDER",
+      "text": "Then it blasts outward. That shock wave is the thunder. You see the flash first. The thunder reaches you a moment later."
+    },
+    {
+      "beat": "5 LOOP",
+      "text": "Five times the Sun, flashing past the window."
+    }
+  ],
+  "science": [
+    {
+      "claim": "A lightning stroke heats the air in its channel to about 30,000 degrees Celsius (54,000 degrees Fahrenheit).",
+      "working": "NOAA's lightning guide gives the channel air at about 30,000 C, reached in a fraction of a second; 54,000 F is the same temperature in Fahrenheit.",
+      "source": "NOAA National Weather Service, JetStream: The Sound of Thunder",
+      "status": "verified"
+    },
+    {
+      "claim": "30,000 degrees Celsius is about five times hotter than the Sun's visible surface, about 5,500 degrees Celsius (about 5,800 kelvin).",
+      "working": "30,000 divided by 5,500 is 5.45, so 'about five times'. NASA gives the Sun's photosphere near 5,800 kelvin, which is about 5,500 C. The script says the Sun's visible surface, not the corona.",
+      "source": "NOAA National Weather Service JetStream; NASA Science, Sun Facts",
+      "status": "verified"
+    },
+    {
+      "claim": "Lightning heats air in a fraction of a second, and the rapid expansion of that superheated air produces a shock wave heard as thunder.",
+      "working": "NOAA describes the channel heating in a fraction of a second; the air then expands explosively, sending a shock wave outward that reaches us as thunder. The brief white-hot glow of the channel is described in the brief as lasting a few millionths of a second; the narration keeps that as 'a few millionths' rather than a measured exact duration.",
+      "source": "NOAA National Weather Service, Understanding Lightning: Thunder",
+      "status": "verified"
+    },
+    {
+      "claim": "Light travels about 300,000 km/s while sound travels about 343 m/s in air at 20 degrees Celsius, so the flash is seen before its thunder is heard.",
+      "working": "At 300,000 km/s the light from a flash arrives almost instantly; sound at 343 m/s covers only about 343 metres in a second, so thunder arrives a moment later. Spoken in the script as 'You see the flash first. The thunder reaches you a moment later.'",
+      "source": "NASA Science; NOAA National Weather Service",
+      "status": "verified"
+    }
+  ],
+  "cast": [
+    "mara"
+  ],
+  "shots": [
+    {
+      "id": "S1",
+      "size": "wide",
+      "set": "studio",
+      "key": 30,
+      "note": "hook and loop insert: the tall studio window at night, rain streaking the glass, a white lightning fork landing outside and blowing the room white; number card 5× over the window"
+    },
+    {
+      "id": "S2",
+      "size": "close",
+      "set": "studio",
+      "key": 30,
+      "note": "insert: closer on the wet pane, rain sliding down the glass, the lightning afterimage still glowing outside"
+    },
+    {
+      "id": "S3",
+      "size": "close",
+      "set": "void",
+      "key": 30,
+      "note": "insert: the yellow Sun orb alone in the black void, its bright surface turning; versus card 30,000 °C against 5,500 °C"
+    },
+    {
+      "id": "S4",
+      "size": "wide",
+      "set": "void",
+      "key": 45,
+      "note": "insert: the yellow Sun orb small and wide in the dark void, the blue orb far beside it"
+    },
+    {
+      "id": "S5",
+      "size": "close",
+      "set": "stillroom",
+      "key": 30,
+      "note": "insert, phase 2: a white-hot streak of glowing air hangs across the dark stillroom, close and thin, dust lit around it like sparks"
+    },
+    {
+      "id": "S6",
+      "size": "wide",
+      "set": "stillroom",
+      "key": 45,
+      "note": "insert, phase 2: the bright photon streak crossing the whole dark study, the hard window shaft cutting past it"
+    },
+    {
+      "id": "S7",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "Mara drops hard into the desk chair, clipboard on her knee, as expanding ring FX roll off the window"
+    },
+    {
+      "id": "S8",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "Mara braces on the desk and turns toward the glass, clipboard in hand, as the shock wave arrives"
+    },
+    {
+      "id": "S9",
+      "size": "medium",
+      "set": "studio",
+      "key": 30,
+      "note": "Mara stares at the mug and loose papers shivering on the desk as the late thunder rumbles through"
+    },
+    {
+      "id": "S10",
+      "size": "wide",
+      "set": "studio",
+      "key": 45,
+      "note": "loop: Mara stands at the tall window again, the storm flashing white across the wet glass"
+    }
+  ],
+  "edit": [
+    {
+      "shot": "S1",
+      "at": "f:0"
+    },
+    {
+      "shot": "S2",
+      "at": "s:2.0"
+    },
+    {
+      "shot": "S3",
+      "at": "s:3.6"
+    },
+    {
+      "shot": "S4",
+      "at": "s:6.6"
+    },
+    {
+      "shot": "S5",
+      "at": "s:10.3"
+    },
+    {
+      "shot": "S6",
+      "at": "s:14.1"
+    },
+    {
+      "shot": "S7",
+      "at": "s:18.5"
+    },
+    {
+      "shot": "S8",
+      "at": "s:21.1"
+    },
+    {
+      "shot": "S9",
+      "at": "s:23.6"
+    },
+    {
+      "shot": "S10",
+      "at": "s:26.0"
+    },
+    {
+      "shot": "S1",
+      "at": "s:27.0"
+    }
+  ],
+  "fx": [],
+  "cards": [
+    {
+      "at": "S1",
+      "dur": 2.0,
+      "kind": "number",
+      "title": "FIVE TIMES HOTTER",
+      "value": "5",
+      "unit": "×",
+      "note": "30,000 °C air vs 5,500 °C Sun"
+    },
+    {
+      "at": "S3",
+      "dur": 2.6,
+      "kind": "versus",
+      "title": "BOLT VS SUN",
+      "left": {
+        "label": "BOLT AIR",
+        "value": "30,000 °C"
+      },
+      "right": {
+        "label": "SUN SURFACE",
+        "value": "5,500 °C"
+      },
+      "note": "one stroke heats air in a fraction of a second"
+    }
+  ],
+  "sound": {
+    "clips": {
+      "night": {
+        "engine": "freesound",
+        "id": 877973,
+        "search": "low wind ambience empty quiet",
+        "seconds": 30
+      },
+      "whoosh": {
+        "engine": "freesound",
+        "id": 60007,
+        "search": "single soft whoosh air",
+        "seconds": 1.0
+      },
+      "glint": {
+        "engine": "freesound",
+        "id": 879786,
+        "search": "glass ping notification",
+        "seconds": 1.5
+      },
+      "drone": {
+        "engine": "freesound",
+        "id": 541029,
+        "search": "very low frequency impact",
+        "seconds": 2.5
+      },
+      "music": {
+        "engine": "freesound",
+        "id": 834036,
+        "search": "synth ambient pad",
+        "seconds": 30
+      }
+    },
+    "events": [
+      [
+        "f:0",
+        "night",
+        0.35
+      ],
+      [
+        "s:2.0",
+        "whoosh",
+        0.28
+      ],
+      [
+        "s:3.6",
+        "drone",
+        0.45
+      ],
+      [
+        "s:6.6",
+        "glint",
+        0.35
+      ],
+      [
+        "s:10.3",
+        "whoosh",
+        0.32
+      ],
+      [
+        "s:14.1",
+        "glint",
+        0.35
+      ],
+      [
+        "s:18.5",
+        "drone",
+        0.75
+      ],
+      [
+        "s:21.1",
+        "whoosh",
+        0.3
+      ],
+      [
+        "s:23.6",
+        "glint",
+        0.3
+      ],
+      [
+        "s:26.0",
+        "drone",
+        0.5
+      ],
+      [
+        "s:27.0",
+        "glint",
+        0.3
+      ]
+    ],
+    "repeats": [],
+    "music": {
+      "clip": "music"
+    },
+    "levels": {
+      "sfx_lu": -5.0,
+      "music_lu": -10.5
+    }
+  }
+}

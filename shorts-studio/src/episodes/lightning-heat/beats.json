@@ -1,0 +1,75 @@
+{
+  "beats": [
+    {
+      "beat": "1 HOOK",
+      "caption": "A lightning bolt is five times hotter than the Sun's surface.",
+      "see": "Insert: the tall studio window at night, rain streaking the glass, a white lightning fork landing outside and blowing the room white; then closer on the wet pane holding the afterimage.",
+      "shots": [
+        "S1",
+        "S2"
+      ],
+      "set": "studio",
+      "framing": "insert",
+      "action": "The lightning fork flares outside, the wet glass flashes white, and rain keeps sliding down the pane as the 5× card settles over the window.",
+      "device": "studio window inserts S1 and S2, lightning flash, number card 5× on S1.",
+      "proof": "Number card on insert S1 shows 5× with 30,000 °C air against 5,500 °C Sun; inserts S1 and S2 stage the storm flash."
+    },
+    {
+      "beat": "2 THE BOLT",
+      "caption": "One stroke heats a channel of air to thirty thousand degrees Celsius. The Sun's visible surface sits near fifty-five hundred degrees.",
+      "see": "Insert: the yellow Sun orb alone in the black void, its bright surface turning slowly; then the orb small and wide in the dark beside the blue orb.",
+      "shots": [
+        "S3",
+        "S4"
+      ],
+      "set": "void",
+      "framing": "insert",
+      "action": "The Sun orb swells in the void as the versus card lands, then the camera pulls wide to show how small it sits in the dark.",
+      "device": "void orb inserts S3 and S4, versus card 30,000 °C against 5,500 °C on S3.",
+      "proof": "Versus card on insert S3 gives 30,000 °C for the bolt's air against 5,500 °C for the Sun's surface; inserts S3 and S4 show the Sun orb."
+    },
+    {
+      "beat": "3 THE TWIST",
+      "caption": "But the bolt is not a solid line of fire. Imagine that channel, white-hot for a few millionths of a second. It is only air, glowing.",
+      "see": "Insert: a white-hot streak of glowing air hangs across the dark stillroom, close and thin with dust lit like sparks; then the same streak wide across the whole study, the hard window shaft cutting past it.",
+      "shots": [
+        "S5",
+        "S6"
+      ],
+      "set": "stillroom",
+      "phase": 2,
+      "framing": "insert",
+      "action": "The white channel brightens and thins to a glowing thread, dust sparking along its edge, while the camera pulls back to show it is only air across the room.",
+      "device": "stillroom phase 2 streak inserts S5 and S6, collapsing light, dust sparks.",
+      "proof": "Inserts S5 and S6 (stillroom phase 2) show the channel as a thin glowing line of air, not solid fire; the brief white-hot glow is staged by the collapsing streak."
+    },
+    {
+      "beat": "4 THE THUNDER",
+      "caption": "Then it blasts outward. That shock wave is the thunder. You see the flash first. The thunder reaches you a moment later.",
+      "see": "Mara drops hard into the studio desk chair, clipboard on her knee, as rings of sound spread from the window; then she braces on the desk and turns toward the glass; then she stares at the rattling mug and loose papers as the shock arrives.",
+      "shots": [
+        "S7",
+        "S8",
+        "S9"
+      ],
+      "set": "studio",
+      "framing": "medium",
+      "action": "Mara sits down hard, braces against the desk as expanding ring FX roll off the window, then looks down at the mug and papers shivering on the wood.",
+      "device": "studio medium actor shots S7-S9, sit body action, ring FX at the window, clipboard prop.",
+      "proof": "Actor shots S7-S9 stage the expanding shock wave and the late rumble after the flash; ring FX at the window and the shivering desk props show the sound arriving after the light."
+    },
+    {
+      "beat": "5 LOOP",
+      "caption": "Five times the Sun, flashing past the window.",
+      "see": "Mara stands at the tall studio window again, lit from outside, the same storm flashing white across the wet glass; then the edit cuts back to the opening window insert S1.",
+      "shots": [
+        "S10"
+      ],
+      "set": "studio",
+      "framing": "wide",
+      "action": "Mara watches the storm from the window as the lightning flashes again, and the edit cuts back to insert S1 for the last words so the first image returns.",
+      "device": "studio wide actor shot S10 at the window, storm flash, loop cut to insert S1.",
+      "proof": "Loop cut returns to insert S1 and its 5× card, proving five times the Sun; actor shot S10 stages the storm flashing past the window."
+    }
+  ]
+}
