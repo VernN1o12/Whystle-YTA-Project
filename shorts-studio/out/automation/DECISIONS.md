@@ -247,3 +247,23 @@ Format: date — options — choice — why — how to undo.
   visual_check PASS (6 looks, 78% inserts, 33% max bucket, 2 cards, 6 devices, 1 body-action, caption
   rule intact), score_frame OK on all 9 board stills. Undo: revert the episode data commit and rerun
   `stills.mjs` / `board.py`.
+
+## 2026-12-24 - closest-to-space completion: attempt count, upload block, render evidence
+- Attempt count: attempt 1 = pass A (deepseek free, exit 0) + pass B (exit 0, failed only the
+  caption edge). Attempt 2 pass B was launched by the harness, stalled, and was killed locally at
+  21:13:51; its server-side session finished unattended at 21:20:26 (error) after writing
+  `shots.json` + key frames. Choice: record attempts=2 (attempt 1 pass A + attempt 2 pass B output,
+  repaired by hand in `de686a6` and validated by the recovery tail), no third model call, because
+  the repaired data passed every gate and `run_storyboard` numeric 9/9. Undo: bump attempts and
+  rerun `author_episode.py closest-to-space` if a fresh authoring pass is ever wanted.
+- Render/cleanup: clean pipeline run 08:40:40-08:47:13 (393 s), 4 chunks rendered 255.2 s (angle,
+  concurrency 2), 21 QA frames 0 failed, 31.3 s / 1080x1920 / -14.0 LUFS / -1.5 dBTP / 17.9 MB.
+  Task 9 `cleanup_chunks` removed `out/closest-to-space/chunks/` after `verify OK` (26.1 MB freed);
+  old episodes' chunks untouched. `nightly.confirm_gates` [] problems.
+- Upload: `upload_youtube.py closest-to-space` exit 4 `needs_reauth`
+  (`invalid_grant: Token has been expired or revoked`), queue `needs_reauth`, alert appended
+  08:47:29. Same owner-only block as longer-days/lightning-heat; no login, API key, or paid path
+  attempted.
+- Vision review: free VL endpoint HTTP 503 after 11 retries (~135 s); recorded
+  `vision=unavailable`, `owner_review=true` (same as the other two episodes); never tried paid
+  vision. Storyboard/thumbnail inspected by hand.
