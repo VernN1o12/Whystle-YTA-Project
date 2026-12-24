@@ -1,6 +1,6 @@
 # Agent state
 
-Updated: 2026-12-24 08:52 (+08:00)
+Updated: 2026-12-24 08:56 (+08:00) - FINAL
 Branch: `automation-v1`
 
 ## Current task
@@ -17,20 +17,17 @@ All nine tasks are done or blocked: owner. Task 7 (V6) is complete:
 - Tasks 8 (`64c8114`, `cloud_feasibility.md`) and 9 (`6b5ecd1`, `phase7.md`) done.
 
 ## Last finished step
-Step 13: `closest-to-space` rendered clean, all gates + `nightly.confirm_gates` pass, upload
-blocked `needs_reauth`, `v6.md` finalized (3/3 authored, 3/3 rendered, 0/3 uploaded), DECISIONS
-appended, committed `ffc49c1`; docs/state commit follows.
+Step 15 (final closeout): `HANDOFF.md` overwritten (74 lines, `1436d6d`); `DONE.md` written;
+`WhystleAgentResume` disabled (schtasks exit 0, status Disabled, next run N/A);
+`WhystleNightly` confirmed not registered; state + heartbeat refreshed; final commit follows.
 
 ## Next step
-1. Task 7 closeout: overwrite `HANDOFF.md` (<=80 lines) with final status; commit.
-2. Final closeout: disable `WhystleAgentResume` (`schtasks /Change /TN WhystleAgentResume /DISABLE`
-   or PowerShell `Disable-ScheduledTask`), write `out/automation/DONE.md` (nine tasks done or
-   blocked: owner, evidence files, owner actions, resume task disabled), commit, refresh heartbeat.
-   (`WhystleNightly` stays unregistered until `OWNER_APPROVED_V2`.)
+None. All nine tasks are done or blocked: owner; `DONE.md` written; resume task disabled.
+Owner actions are listed in `DONE.md` / `NEEDS_OWNER.md` (YouTube re-login for uploads,
+`OWNER_APPROVED_V2` before registering `WhystleNightly`, storyboard/thumbnail review).
 
 ## Half-done files
-- None in code/data; working tree clean after the docs commit except `HANDOFF.md` (stale Task 6
-  version, to be overwritten now) and `out/automation/agent_active.lock` (ignored).
+- None. Working tree clean after the final commit; `out/automation/agent_active.lock` is ignored.
 
 ## Resume command
 ```

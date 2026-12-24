@@ -70,5 +70,5 @@ Branch: `automation-v1`
    cap until then?
 
 ## Next step
-Task work is complete: all nine tasks are done or blocked: owner. Final closeout writes `DONE.md`,
-disables `WhystleAgentResume`, refreshes heartbeat and closes the session (see `DONE.md`).
+None. All nine tasks are done or blocked: owner; `DONE.md` written; `WhystleAgentResume` disabled;
+`WhystleNightly` not registered (waits on `OWNER_APPROVED_V2`). Owner actions are in `DONE.md`.
