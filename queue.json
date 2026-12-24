@@ -224,7 +224,7 @@
     },
     {
       "slug": "closest-to-space",
-      "status": "rendering",
+      "status": "needs_reauth",
       "preset": "snap",
       "niche": "geography",
       "brief": {
@@ -257,9 +257,11 @@
         ]
       },
       "attempts": 2,
-      "last_error": "",
+      "last_error": "YouTube refresh token expired or revoked: invalid_grant: Token has been expired or revoked. Run upload_youtube.py --login.",
       "video": "",
-      "youtube_id": ""
+      "youtube_id": "",
+      "reauth_required": true,
+      "status_before_reauth": "rendering"
     }
   ]
 }

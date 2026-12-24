@@ -103,7 +103,7 @@
    "len": 75,
    "first": 81,
    "line": "Everest is the highest mountain above sea level:",
-   "note": "insert: the studio wall poster above the desk with Everest's inked profile; number card 8,849 m over the top third"
+   "note": "insert: the studio wall swatch board above the desk, framed colour swatches catching the window light; number card 8,849 m over the top third"
   },
   {
    "id": "S3",
@@ -112,7 +112,7 @@
    "len": 66,
    "first": 156,
    "line": "eight thousand eight hundred forty-nine metres.",
-   "note": "insert: close on the sea-level chart on the desk under Everest's peak, the mug and pencil beside the paper"
+   "note": "insert: close on the desk top, the blank sheet of paper with the red mug and pencil beside it"
   },
   {
    "id": "S4",
@@ -121,7 +121,7 @@
    "len": 90,
    "first": 222,
    "line": "But Earth is not a perfect sphere. It bulges",
-   "note": "insert: the blue Earth orb in the dark void, flattened at the poles and swollen at the equator with a pale glowing band, the yellow orb small and distant"
+   "note": "insert: the blue Earth orb in the dark void with the small yellow orb behind it, camera craning up across the blue orb"
   },
   {
    "id": "S5",
@@ -130,7 +130,7 @@
    "len": 96,
    "first": 312,
    "line": "at the equator and flattens at the poles, about twenty-one kilometres.",
-   "note": "insert: close on the blue Earth orb's glowing equatorial bulge; number card 21 km wider than pole to pole"
+   "note": "insert: close on the glowing blue Earth orb in the dark void; number card 21 km wider at the equator than pole to pole"
   },
   {
    "id": "S6",
@@ -139,7 +139,7 @@
    "len": 114,
    "first": 408,
    "line": "Chimborazo in Ecuador is only six thousand two hundred sixty-three",
-   "note": "insert, phase 0: the stillroom wall light card in the hard warm window shaft reading CHIMBORAZO 6,263 m, dust hanging, stopped clock edge in the foreground"
+   "note": "insert, phase 0: the stillroom wall light card (LIGHT IN A ROOM, 300,000 km/s, one nanosecond = 30 cm) in the hard warm window shaft, dust hanging in the beam"
   },
   {
    "id": "S7",
@@ -148,7 +148,7 @@
    "len": 108,
    "first": 522,
    "line": "metres high. Yet its summit sits about two kilometres",
-   "note": "insert, phase 0: close on the hand-drawn Earth diagram pinned in the window shaft, two radius lines from the centre and a bracket reading 2 km farther, frozen mug caught mid-fall"
+   "note": "insert, phase 0: close on the frozen mug caught mid-fall above the desk, droplets hanging in the air, the sheet of paper and pencil in the warm shaft"
   },
   {
    "id": "S8",
@@ -157,7 +157,7 @@
    "len": 126,
    "first": 630,
    "line": "farther from Earth's centre than Everest's. That makes it the farthest point on",
-   "note": "insert, phase 0: the whole frozen study, hard warm shaft on the wall cards, stopped clock and desk, camera craning up to show the bulge diagram as the farthest point"
+   "note": "insert, phase 0: the whole frozen study, warm shaft glow on the plaster wall, stopped clock over the desk, chair and lamp, camera craning up"
   },
   {
    "id": "S9",
@@ -171,7 +171,12 @@
  ],
  "fx": [],
  "audio": {
-  "voice": "closest-to-space/voice.wav"
+  "voice": "closest-to-space/voice.wav",
+  "sfx": "closest-to-space/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.173,
+  "music": "closest-to-space/music.wav",
+  "musicVol": 0.0445
  },
  "captions": [
   {
