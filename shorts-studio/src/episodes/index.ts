@@ -8,6 +8,7 @@ import { VenusYear, VenusYearBoard, TOTAL as VENUS_YEAR_TOTAL } from './venus-ye
 import { MoonFingernailsV2, MoonFingernailsV2Board, TOTAL as MOON_FINGERNAILS_V2_TOTAL } from './moon-fingernails-v2';
 import { LongerDays, LongerDaysBoard, TOTAL as LONGER_DAYS_TOTAL } from './longer-days';
 import { LightningHeat, LightningHeatBoard, TOTAL as LIGHTNING_HEAT_TOTAL } from './lightning-heat';
+import { ClosestToSpace, ClosestToSpaceBoard, TOTAL as CLOSEST_TO_SPACE_TOTAL } from './closest-to-space';
 import type React from 'react';
 
 // The live catalogue. Each entry is created by scripts/new_episode.py --register.
@@ -121,4 +122,14 @@ export const LightningHeatEpisode = {
   Board: LightningHeatBoard,
 };
 
-export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode, MoonFingernailsV2Episode, LongerDaysEpisode, LightningHeatEpisode];
+
+export const ClosestToSpaceEpisode = {
+  id: 'ClosestToSpace',
+  format: 'shorts' as const,
+  total: CLOSEST_TO_SPACE_TOTAL,
+  shotCount: 9,
+  Main: ClosestToSpace,
+  Board: ClosestToSpaceBoard,
+};
+
+export const EPISODES: EpisodeEntry[] = [CastAuditionEpisode, MoonFingernailsEpisode, StopTimeEpisode, PaperMoonEpisode, GlassRainEpisode, ColdSunEpisode, VenusYearEpisode, MoonFingernailsV2Episode, LongerDaysEpisode, LightningHeatEpisode, ClosestToSpaceEpisode];

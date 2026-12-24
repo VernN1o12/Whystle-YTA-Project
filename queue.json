@@ -224,7 +224,7 @@
     },
     {
       "slug": "closest-to-space",
-      "status": "ready",
+      "status": "authoring",
       "preset": "snap",
       "niche": "geography",
       "brief": {
@@ -256,7 +256,7 @@
           }
         ]
       },
-      "attempts": 0,
+      "attempts": 2,
       "last_error": "",
       "video": "",
       "youtube_id": ""

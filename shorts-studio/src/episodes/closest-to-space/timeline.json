@@ -1,0 +1,373 @@
+{
+ "slug": "closest-to-space",
+ "title": "EVEREST IS NOT CLOSEST TO SPACE",
+ "format": "shorts",
+ "fps": 30,
+ "total": 925,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 81,
+   "t0": 0,
+   "t1": 81,
+   "line": "Mount Everest is not the closest place to space."
+  },
+  {
+   "shot": "S2",
+   "a": 81,
+   "b": 156,
+   "t0": 0,
+   "t1": 75,
+   "line": "Everest is the highest mountain above sea level:"
+  },
+  {
+   "shot": "S3",
+   "a": 156,
+   "b": 222,
+   "t0": 0,
+   "t1": 66,
+   "line": "eight thousand eight hundred forty-nine metres."
+  },
+  {
+   "shot": "S4",
+   "a": 222,
+   "b": 312,
+   "t0": 0,
+   "t1": 90,
+   "line": "But Earth is not a perfect sphere. It bulges"
+  },
+  {
+   "shot": "S5",
+   "a": 312,
+   "b": 408,
+   "t0": 0,
+   "t1": 96,
+   "line": "at the equator and flattens at the poles, about twenty-one kilometres."
+  },
+  {
+   "shot": "S6",
+   "a": 408,
+   "b": 522,
+   "t0": 0,
+   "t1": 114,
+   "line": "Chimborazo in Ecuador is only six thousand two hundred sixty-three"
+  },
+  {
+   "shot": "S7",
+   "a": 522,
+   "b": 630,
+   "t0": 0,
+   "t1": 108,
+   "line": "metres high. Yet its summit sits about two kilometres"
+  },
+  {
+   "shot": "S8",
+   "a": 630,
+   "b": 756,
+   "t0": 0,
+   "t1": 126,
+   "line": "farther from Earth's centre than Everest's. That makes it the farthest point on"
+  },
+  {
+   "shot": "S9",
+   "a": 756,
+   "b": 846,
+   "t0": 0,
+   "t1": 90,
+   "line": "land from Earth's centre. Chimborazo in Ecuador"
+  },
+  {
+   "shot": "S1",
+   "a": 846,
+   "b": 925,
+   "t0": 0,
+   "t1": 79,
+   "line": "is the closest place to space."
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "medium",
+   "key": 30,
+   "len": 81,
+   "first": 0,
+   "line": "Mount Everest is not the closest place to space.",
+   "note": "hook and loop: Mara at the tall studio window, looking up at the same patch of deep-blue sky, brass spyglass at her side"
+  },
+  {
+   "id": "S2",
+   "size": "close",
+   "key": 30,
+   "len": 75,
+   "first": 81,
+   "line": "Everest is the highest mountain above sea level:",
+   "note": "insert: the studio wall poster above the desk with Everest's inked profile; number card 8,849 m over the top third"
+  },
+  {
+   "id": "S3",
+   "size": "close",
+   "key": 45,
+   "len": 66,
+   "first": 156,
+   "line": "eight thousand eight hundred forty-nine metres.",
+   "note": "insert: close on the sea-level chart on the desk under Everest's peak, the mug and pencil beside the paper"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 45,
+   "len": 90,
+   "first": 222,
+   "line": "But Earth is not a perfect sphere. It bulges",
+   "note": "insert: the blue Earth orb in the dark void, flattened at the poles and swollen at the equator with a pale glowing band, the yellow orb small and distant"
+  },
+  {
+   "id": "S5",
+   "size": "close",
+   "key": 30,
+   "len": 96,
+   "first": 312,
+   "line": "at the equator and flattens at the poles, about twenty-one kilometres.",
+   "note": "insert: close on the blue Earth orb's glowing equatorial bulge; number card 21 km wider than pole to pole"
+  },
+  {
+   "id": "S6",
+   "size": "medium",
+   "key": 30,
+   "len": 114,
+   "first": 408,
+   "line": "Chimborazo in Ecuador is only six thousand two hundred sixty-three",
+   "note": "insert, phase 0: the stillroom wall light card in the hard warm window shaft reading CHIMBORAZO 6,263 m, dust hanging, stopped clock edge in the foreground"
+  },
+  {
+   "id": "S7",
+   "size": "close",
+   "key": 30,
+   "len": 108,
+   "first": 522,
+   "line": "metres high. Yet its summit sits about two kilometres",
+   "note": "insert, phase 0: close on the hand-drawn Earth diagram pinned in the window shaft, two radius lines from the centre and a bracket reading 2 km farther, frozen mug caught mid-fall"
+  },
+  {
+   "id": "S8",
+   "size": "wide",
+   "key": 45,
+   "len": 126,
+   "first": 630,
+   "line": "farther from Earth's centre than Everest's. That makes it the farthest point on",
+   "note": "insert, phase 0: the whole frozen study, hard warm shaft on the wall cards, stopped clock and desk, camera craning up to show the bulge diagram as the farthest point"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 30,
+   "len": 90,
+   "first": 756,
+   "line": "land from Earth's centre. Chimborazo in Ecuador",
+   "note": "loop: Mara strolls across the plank studio floor from the desk to the tall window, spyglass at her side, looking up at the same patch of sky; edit cuts back to S1 on the last line"
+  }
+ ],
+ "fx": [],
+ "audio": {
+  "voice": "closest-to-space/voice.wav"
+ },
+ "captions": [
+  {
+   "a": 7,
+   "b": 30,
+   "text": "Mount Everest is"
+  },
+  {
+   "a": 30,
+   "b": 52,
+   "text": "not the closest"
+  },
+  {
+   "a": 52,
+   "b": 93,
+   "text": "place to space"
+  },
+  {
+   "a": 93,
+   "b": 114,
+   "text": "Everest is the"
+  },
+  {
+   "a": 114,
+   "b": 146,
+   "text": "highest mountain above"
+  },
+  {
+   "a": 146,
+   "b": 168,
+   "text": "sea level"
+  },
+  {
+   "a": 168,
+   "b": 190,
+   "text": "eight thousand eight"
+  },
+  {
+   "a": 190,
+   "b": 238,
+   "text": "hundred forty-nine metres"
+  },
+  {
+   "a": 238,
+   "b": 254,
+   "text": "But Earth is"
+  },
+  {
+   "a": 254,
+   "b": 262,
+   "text": "not a"
+  },
+  {
+   "a": 262,
+   "b": 298,
+   "text": "perfect sphere"
+  },
+  {
+   "a": 298,
+   "b": 319,
+   "text": "It bulges at"
+  },
+  {
+   "a": 319,
+   "b": 342,
+   "text": "the equator and"
+  },
+  {
+   "a": 342,
+   "b": 356,
+   "text": "flattens at"
+  },
+  {
+   "a": 356,
+   "b": 372,
+   "text": "the poles"
+  },
+  {
+   "a": 372,
+   "b": 430,
+   "text": "about twenty-one kilometres"
+  },
+  {
+   "a": 430,
+   "b": 470,
+   "text": "Chimborazo in Ecuador"
+  },
+  {
+   "a": 470,
+   "b": 492,
+   "text": "is only six"
+  },
+  {
+   "a": 492,
+   "b": 516,
+   "text": "thousand two hundred"
+  },
+  {
+   "a": 516,
+   "b": 574,
+   "text": "sixty-three metres high"
+  },
+  {
+   "a": 574,
+   "b": 595,
+   "text": "Yet its summit"
+  },
+  {
+   "a": 595,
+   "b": 611,
+   "text": "sits about"
+  },
+  {
+   "a": 611,
+   "b": 646,
+   "text": "two kilometres farther"
+  },
+  {
+   "a": 646,
+   "b": 672,
+   "text": "from Earth's centre"
+  },
+  {
+   "a": 672,
+   "b": 708,
+   "text": "than Everest's"
+  },
+  {
+   "a": 708,
+   "b": 723,
+   "text": "That makes"
+  },
+  {
+   "a": 723,
+   "b": 730,
+   "text": "it the"
+  },
+  {
+   "a": 730,
+   "b": 755,
+   "text": "farthest point on"
+  },
+  {
+   "a": 755,
+   "b": 771,
+   "text": "land from"
+  },
+  {
+   "a": 771,
+   "b": 806,
+   "text": "Earth's centre"
+  },
+  {
+   "a": 806,
+   "b": 849,
+   "text": "Chimborazo in Ecuador"
+  },
+  {
+   "a": 849,
+   "b": 874,
+   "text": "is the closest"
+  },
+  {
+   "a": 874,
+   "b": 919,
+   "text": "place to space"
+  }
+ ],
+ "captionStyle": {
+  "size": 104,
+  "y": 0.7,
+  "accent": [
+   "closest",
+   "equator",
+   "kilometres",
+   "farthest"
+  ]
+ },
+ "cards": [
+  {
+   "a": 81,
+   "b": 147,
+   "kind": "number",
+   "title": "EVEREST",
+   "value": "8,849",
+   "unit": "m",
+   "note": "highest summit above sea level"
+  },
+  {
+   "a": 312,
+   "b": 378,
+   "kind": "number",
+   "title": "EQUATORIAL BULGE",
+   "value": "21",
+   "unit": "km",
+   "note": "wider at the equator than pole to pole"
+  }
+ ]
+}

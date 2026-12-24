@@ -17,12 +17,14 @@ Shorts (the default format, `"format": "shorts"` in episode.json: 1080 x 1920):
   - word-by-word captions are written to timeline.json (`"captions": {"on": true, "maxWords": 3, "accent": ["42"],
     "skipShots": ["S9"], "size": 112, "y": 0.68}`, all optional); landscape episodes get none unless "on": true.
     A number and its unit are one caption unit: "three point eight centimeters" displays as "3.8 cm", and a
-    chunk can never end on "point" or leave the unit behind. words.json and the spoken take stay unchanged.
+    chunk can never end on "point" or leave the unit behind. A plain word "point" (farthest point on land) is
+    rebalanced inside a chunk so neither side of a caption boundary is the bare word "point". words.json and
+    the spoken take stay unchanged.
   - `"short": {"preset": "snap" | "twist" | "choice" | "choice-long"}` checks the length against the preset
     (snap 24-35 s, twist 46-57 s, choice 46-59 s, choice-long 75-150 s; 180 s absolute max)
   - a Short should loop: end `tail` about 0.5 and finish on an image that echoes the first shot
 """
-import statistics, sys
+import re, statistics, sys
 
 from wi import ep_dir, load_episode, load_json, out_dir, resolve, save_json, find_word, stem
 
@@ -239,10 +241,61 @@ def merge_measures(units, maxw):
     return out
 
 
+def _is_point(word):
+    """Same normalisation as visual_check.bare: compare the bare word, not punctuation/case."""
+    return re.sub(r'[^a-z0-9]', '', str(word).lower()) == 'point'
+
+
+def _edge_point(chunk):
+    """True when a chunk starts or ends on the bare word 'point' (visual_check's hard caption break)."""
+    tokens = [tok for u in chunk for tok in str(u.get('w', '')).split()]
+    return bool(tokens) and (_is_point(tokens[0]) or _is_point(tokens[-1]))
+
+
+def avoid_point_edges(run, maxw, chunks):
+    """Keep a plain word 'point' away from caption chunk edges (e.g. 'farthest point on').
+
+    Runs without a plain 'point' keep the caller's split unchanged. A run that has one is
+    re-partitioned with a small DP: every chunk stays 1..maxw display words when possible, no chunk
+    starts or ends on 'point', and otherwise the split with the fewest overflow words, fewest
+    one-word chunks and fewest chunks wins. Runs where 'point' is the first or last spoken word
+    cannot be fixed inside the punctuation run and fall back to the caller's split.
+    """
+    if not any(_is_point(tok) for u in run for tok in str(u.get('w', '')).split()):
+        return chunks
+    limit = max(3, maxw + 2)  # a plain 'point' needs a word on each side; maxw=2 must allow one 3-word chunk
+    weights = [len(str(u.get('w', '')).split()) or 1 for u in run]
+    n = len(run)
+    dp = [None] * (n + 1)  # dp[j] = (cost, cut_before) for run[:j]
+    dp[0] = ((0, 0, 0), -1)
+    for j in range(1, n + 1):
+        best, weight = None, 0
+        for i in range(j - 1, -1, -1):
+            weight += weights[i]
+            if weight > limit:
+                break
+            if dp[i] is None or _edge_point(run[i:j]):
+                continue
+            prev = dp[i][0]
+            cost = (prev[0] + max(0, weight - maxw), prev[1] + (1 if weight == 1 else 0), prev[2] + 1)
+            if best is None or cost < best[0]:
+                best = (cost, i)
+        dp[j] = best
+    if dp[n] is None:
+        return chunks
+    out, j = [], n
+    while j > 0:
+        i = dp[j][1]
+        out.append(run[i:j])
+        j = i
+    out.reverse()
+    return out
+
+
 def split_run(run, maxw):
     """Split one punctuation run. Plain runs keep the even 2+1/3+2 split (no one-word orphans); a run with a
     measurement splits greedily by display words so '3.8 cm' can stand on its own instead of dragging a
-    neighbour into a 3-word chunk."""
+    neighbour into a 3-word chunk. A run with a plain 'point' is rebalanced so no chunk edge is 'point'."""
     if not any(u.get('atomic') for u in run):
         n = len(run)
         parts = -(-n // maxw)
@@ -251,7 +304,7 @@ def split_run(run, maxw):
         for sz in sizes:
             out.append(run[i:i + sz])
             i += sz
-        return out
+        return avoid_point_edges(run, maxw, out)
     chunks, cur, weight = [], [], 0
     for u in run:
         w = len(str(u.get('w', '')).split()) or 1
@@ -267,7 +320,7 @@ def split_run(run, maxw):
         prev = chunks[-2]
         if len(str(prev[-1].get('w', '')).split()) == 1 and len(prev) > 1:
             chunks[-1].insert(0, prev.pop())
-    return chunks
+    return avoid_point_edges(run, maxw, chunks)
 
 
 def caption_chunks(words, maxw):

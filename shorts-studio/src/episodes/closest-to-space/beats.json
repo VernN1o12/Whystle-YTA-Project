@@ -1,0 +1,74 @@
+{
+  "beats": [
+    {
+      "beat": "1 HOOK",
+      "caption": "Mount Everest is not the closest place to space.",
+      "see": "Mara at the tall studio window in warm studio light, one hand on the sill, brass spyglass at her side, looking up at a patch of deep-blue sky above the far ridge.",
+      "shots": [
+        "S1"
+      ],
+      "set": "studio",
+      "framing": "medium",
+      "action": "Mara lifts her eyes from the glass to the patch of sky above the ridge and the camera settles on her as the hook lands.",
+      "device": "studio medium actor shot S1 at the tall window, brass spyglass hand prop, deep-blue sky patch beyond the glass.",
+      "proof": "Opening hook picture: Mara at the studio window looks up at the same sky patch that returns in the loop; no number is spoken on this beat, the 8,849 m card on insert S2 proves the setup next."
+    },
+    {
+      "beat": "2 SETUP",
+      "caption": "Everest is the highest mountain above sea level: eight thousand eight hundred forty-nine metres.",
+      "see": "Insert: the studio wall swatch board above the desk, framed colour swatches in the window light, then closer on the desk top with its blank sheet of paper, the red mug and pencil beside it.",
+      "shots": [
+        "S2",
+        "S3"
+      ],
+      "set": "studio",
+      "framing": "insert",
+      "action": "The camera drops from the wall swatch board to the desk top as the number card 8,849 m slides over the top third of S2 and window light crosses the wall.",
+      "device": "studio wall-poster and desk inserts S2 and S3, number card 8,849 m on S2, red mug and pencil set dressing, camera tilt down.",
+      "proof": "Number card on insert S2 shows 8,849 m for Everest's summit above sea level; insert S3 stages the desk paper where the sea-level measurement is set."
+    },
+    {
+      "beat": "3 BULGE",
+      "caption": "But Earth is not a perfect sphere. It bulges at the equator and flattens at the poles, about twenty-one kilometres.",
+      "see": "Insert: the blue Earth orb hanging in the dark void with the yellow orb small and far behind; then closer on the glowing blue orb.",
+      "shots": [
+        "S4",
+        "S5"
+      ],
+      "set": "void",
+      "framing": "insert",
+      "action": "The blue Earth orb turns slowly in the void as the camera cranes up and pushes close while the number card 21 km lands over S5.",
+      "device": "void orb inserts S4 and S5, number card 21 km on S5, camera crane and push-in, glowing equatorial band.",
+      "proof": "Number card on insert S5 shows 21 km wider at the equator than pole to pole; inserts S4 and S5 stage the blue Earth orb flattened at the poles and bulging at the equator."
+    },
+    {
+      "beat": "4 TWIST",
+      "caption": "Chimborazo in Ecuador is only six thousand two hundred sixty-three metres high. Yet its summit sits about two kilometres farther from Earth's centre than Everest's. That makes it the farthest point on land from Earth's centre.",
+      "see": "Insert: the stillroom wall light card in the hard warm window shaft, dust hanging in the beam; then close on the frozen mug caught mid-fall above the desk with droplets hanging in the air; then the whole frozen study with the stopped clock, desk and lamp as the camera cranes up.",
+      "shots": [
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "set": "stillroom",
+      "phase": 0,
+      "framing": "insert",
+      "action": "The hard warm shaft holds the stillroom wall light card and hanging dust, then the camera drops to the frozen mug and desk papers, then cranes up across the whole frozen study as the twist lands.",
+      "device": "stillroom phase 0 inserts S6-S8: wall light card, hard warm window shaft, suspended dust, frozen mug and droplets, stopped clock and lamp, camera truck and crane.",
+      "proof": "Stillroom phase 0 inserts S6-S8 stage the twist in a frozen room: light card insert S6, frozen mug and desk paper insert S7, stopped-clock study insert S8; the 6,263 m and 2 km figures are carried by the caption while the 21 km bulge was shown by the number card on void insert S5."
+    },
+    {
+      "beat": "5 LOOP",
+      "caption": "Chimborazo in Ecuador is the closest place to space.",
+      "see": "Mara strolls across the plank studio floor from the desk to the tall window, brass spyglass at her side, and looks up at the same patch of deep-blue sky above the far ridge.",
+      "shots": [
+        "S9"
+      ],
+      "set": "studio",
+      "framing": "medium",
+      "action": "Mara walks left across the studio floor past the desk to the tall window, tilts her face up to the sky patch with a small star FX glinting beyond the glass, and the edit cuts back to S1 on the last line.",
+      "device": "studio medium actor shot S9, stroll body action with x and z travel, brass spyglass hand prop, star FX in the window sky, loop cut to S1.",
+      "proof": "Loop cut returns to opening studio window shot S1; the equatorial bulge was shown by the void orb inserts S4-S5 and the 21 km number card on S5, the twist was staged by the stillroom inserts S6-S8, and the final line names Chimborazo as the closest place to space."
+    }
+  ]
+}

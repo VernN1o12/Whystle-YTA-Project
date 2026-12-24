@@ -213,3 +213,37 @@ Format: date — options — choice — why — how to undo.
   headless no-GPU fallback; a free CPU-only cloud VM is not viable (~12 CPU-h/Short). Concise report
   in `out/automation/cloud_feasibility.md`; raw `measure.json`/`compare.json` in
   `%TEMP%/opencode/cloudspike/`. Undo: delete the report/entry if the spike is rerun.
+
+## 2026-12-24 - Caption edge rule for the plain word "point" (plan.py)
+- Options: (a) loosen `visual_check.caption_breaks`; (b) reword the script to avoid "point";
+  (c) fix the chunker in `plan.py` so a display chunk never starts or ends on a bare `point`.
+  Choice: (c); protected gates untouched, script keeps its natural wording ("farthest point on land").
+- How: `_is_point`/`_edge_point` match the bare word like `visual_check.bare`. `avoid_point_edges(run, maxw, chunks)`
+  only runs on punctuation runs that contain a plain `point`; it re-partitions the run with a small DP
+  (chunks 1..maxw display words when possible, `limit = max(3, maxw + 2)` so maxWords=2 can hold one
+  3-word chunk around `point`, no chunk starts/ends on `point`, cost = overflow words, 1-word chunks,
+  chunk count; fallback to the old split if `point` sits at the run edge). `split_run` calls it on both
+  branches; runs without a plain `point` are unchanged (verified: longer-days 47 chunks, lightning-heat 47,
+  moon-fingernails-v2 37, stop-time 84 identical).
+- `closest-to-space` `captions.maxWords` 2 -> 3 in `episode.json`, `timeline.json` regenerated via
+  `python -X utf8 ..\scripts\plan.py closest-to-space` (925 frames / 30.8 s, 33 chunks, no overflow;
+  with maxWords 2 the same DP also passes but leaves one over-limit chunk: `farthest point on`).
+  Undo: `git revert <this commit>` (or restore maxWords 2 and rerun `plan.py closest-to-space`).
+
+## 2026-12-24 - closest-to-space storyboard repair (stillroom S6-S8, notes/beats honesty)
+- Context: attempt 1 pass B passed every gate except the caption edge; attempt 2 pass B was killed
+  locally after stalling but its server-side session kept running until 21:20:26 (error) and wrote
+  `shots.json` + key frames; session is idle, no further writes. S1-S5/S9 frames kept.
+- Options: (a) move beat 4 off stillroom to studio/void (breaks max-bucket 55% / look variety);
+  (b) keep pass A wording that the stillroom set cannot draw (CHIMBORAZO 6,263 m card, pinned Earth
+  diagram, Everest inked poster, flattened pale band); (c) reframe S6-S8 on real stillroom props and
+  correct notes/beats to match. Choice: (c).
+- Cameras: S6 on the `LIGHT IN A ROOM` wall card in the warm shaft (dust in beam); S7 close on the
+  frozen mug mid-fall above the desk with droplets and papers; S8 the whole frozen study craning up
+  (clock, desk, chair, lamp, warm wall). `episode.json` notes S2-S8 and `beats.json` descriptions for
+  beats 2-5 now name only what the sets actually show; every number stays carried by captions/cards.
+- Gates after repair: check_beats --shots 0 (5 beats, 9/9 shots), typecheck 0, shortscheck 0 errors /
+  4 warnings, check_episode --require-timeline 0 errors / 3 warnings (18 cuts/min, sfx/music not run),
+  visual_check PASS (6 looks, 78% inserts, 33% max bucket, 2 cards, 6 devices, 1 body-action, caption
+  rule intact), score_frame OK on all 9 board stills. Undo: revert the episode data commit and rerun
+  `stills.mjs` / `board.py`.
