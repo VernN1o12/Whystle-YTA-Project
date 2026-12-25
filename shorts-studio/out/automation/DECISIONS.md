@@ -267,3 +267,23 @@ Format: date — options — choice — why — how to undo.
 - Vision review: free VL endpoint HTTP 503 after 11 retries (~135 s); recorded
   `vision=unavailable`, `owner_review=true` (same as the other two episodes); never tried paid
   vision. Storyboard/thumbnail inspected by hand.
+
+## 2026-12-25 - private uploads under the new owner login, reminder fix, push
+- Owner completed `upload_youtube.py --login`; token obtained 2026-12-25T09:29:19+08:00. No
+  token, secret or client JSON was read, printed or committed.
+- Uploads: `upload_youtube.py longer-days` -> `-AVmku65uqo` (09:32:01), `lightning-heat` ->
+  `6YwFZg6uZIg` (09:32:18), `closest-to-space` -> `deoVmzK-rNw` (09:32:35); all exit 0, thumbnails
+  set, queue `uploaded`, `channel.json` + `out/<slug>/upload.json` + `alerts.jsonl` updated.
+- Privacy verification: read-only `youtube.videos().list(part='status,snippet', id=...)` returned
+  all three with `privacyStatus=private` and `uploadStatus=processed` (channel `Whystle Animation`).
+  Nothing was made public and no comment was posted. Undo: owner-only in YouTube Studio (delete
+  the private uploads or leave them private); no public state was ever set.
+- Reminder bug + fix: `reminder_at` rounded down to 09:00 on day 6; because login was 09:29:19,
+  the scheduled `--remind` at 09:00 would have seen `age < 6` days and silently returned 0 with no
+  toast/alert. Choice: keep 09:00 when login happened before 09:00, otherwise clamp to the first
+  minute at/after the 6-day mark (here 2026-12-31T09:30:00+08:00); re-ran `--schedule-reminder`.
+  `--check` now reports reminder 2026-12-31 09:30 and expiry 2027-01-01 09:29 (refresh OK, exit 0);
+  `reminder_at`/`do_remind` test 8/8 PASS. Undo: revert the `scripts/upload_youtube.py` +
+  `SKILL.md` change and rerun `--schedule-reminder`.
+- Push: normal push of `automation-v1` to `origin` (no force, no history rewrite); result recorded
+  in `HANDOFF.md` / `AGENT_STATE.md` after the push.

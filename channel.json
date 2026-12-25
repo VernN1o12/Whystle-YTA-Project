@@ -88,7 +88,55 @@
       "youtube_id": "M42nT-qXMUc",
       "url": "https://youtube.com/shorts/M42nT-qXMUc",
       "uploaded_at": "2026-12-10T21:03:01+08:00"
+    },
+    {
+      "slug": "longer-days",
+      "date_prepared": "2026-12-25",
+      "views_24h": null,
+      "views_7d": null,
+      "published": null,
+      "title": "Earth once kept a nineteen-hour day for a billion ✨",
+      "preset": "snap",
+      "seconds": 29.4,
+      "status": "private on YouTube, awaiting owner review",
+      "privacy": "private",
+      "youtube_id": "-AVmku65uqo",
+      "url": "https://youtube.com/shorts/-AVmku65uqo",
+      "uploaded_at": "2026-12-25T09:32:01+08:00",
+      "next_action": "Watch the private upload; set it public and pin the comment when approved."
+    },
+    {
+      "slug": "lightning-heat",
+      "date_prepared": "2026-12-25",
+      "views_24h": null,
+      "views_7d": null,
+      "published": null,
+      "title": "A lightning bolt is five times hotter than the ☀️",
+      "preset": "snap",
+      "seconds": 28.6,
+      "status": "private on YouTube, awaiting owner review",
+      "privacy": "private",
+      "youtube_id": "6YwFZg6uZIg",
+      "url": "https://youtube.com/shorts/6YwFZg6uZIg",
+      "uploaded_at": "2026-12-25T09:32:18+08:00",
+      "next_action": "Watch the private upload; set it public and pin the comment when approved."
+    },
+    {
+      "slug": "closest-to-space",
+      "date_prepared": "2026-12-25",
+      "views_24h": null,
+      "views_7d": null,
+      "published": null,
+      "title": "Mount Everest Is Not the Closest Place to Space 🌌",
+      "preset": "snap",
+      "seconds": 31.3,
+      "status": "private on YouTube, awaiting owner review",
+      "privacy": "private",
+      "youtube_id": "deoVmzK-rNw",
+      "url": "https://youtube.com/shorts/deoVmzK-rNw",
+      "uploaded_at": "2026-12-25T09:32:35+08:00",
+      "next_action": "Watch the private upload; set it public and pin the comment when approved."
     }
   ],
-  "next_action": "Review moon-fingernails in YouTube Studio (private). Set it public and pin the comment when happy."
+  "next_action": "Review closest-to-space in YouTube Studio (private). Set it public and pin the comment when happy."
 }
