@@ -1,6 +1,6 @@
 # Agent state
 
-Updated: 2026-12-25 09:45 (+08:00) - POST-UPLOAD
+Updated: 2026-12-25 09:52 (+08:00) - POST-UPLOAD + PUSHED
 Branch: `automation-v1`
 
 ## Current task
@@ -19,7 +19,8 @@ verified via the YouTube API:
   (`pythonw.exe scripts/upload_youtube.py --remind`). Fixed `reminder_at` so a login after 09:00
   schedules at/after the 6-day mark (old 09:00 trigger was 29 min early and no-op'd); `--check`
   exit 0 (refresh OK; reminder 2026-12-31 09:30; expiry 2027-01-01 09:29); reminder test 8/8 PASS.
-- Push: pending normal push of `automation-v1` to `origin` (no force); update after push.
+- Push: normal push of `automation-v1` to `origin` succeeded (new branch `origin/automation-v1`,
+  tracking set, no force, no history rewrite; commits `989e78b`, `ccc0745` + push-status docs).
 
 ## Last finished step
 Uploaded all three V6 finals privately, API read-back privacy check, reminder timing fix +

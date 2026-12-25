@@ -17,7 +17,7 @@ Branch: `automation-v1` (`main` preserved at `6dc439a`; `master` baseline `0a3fc
 - Day-6 reminder: `WhystleYouTubeReauth` Ready, runs `2026-12-31T09:30:00+08:00` (`--remind`).
   Fixed `reminder_at` (old 09:00 trigger no-op'd since login 09:29:19 < 6 days); clamps to 6-day
   mark. `--check` exit 0 (refresh OK; expiry 2027-01-01 09:29); reminder unit test 8/8 PASS.
-- Push: pending normal push of `automation-v1` to `origin` (no force); result in `AGENT_STATE.md`.
+- Push: normal push of `automation-v1` to `origin` succeeded (new branch, tracking set, no force).
 
 ## Done
 - Task 1 `8753ed7`: `visual_check.py` handles dict-shaped `episode.json.shots`; `--calibrate` exit 0.
@@ -75,5 +75,5 @@ Branch: `automation-v1` (`main` preserved at `6dc439a`; `master` baseline `0a3fc
 
 ## Next step
 None for the agent. All nine tasks done; three V6 uploads private + API-verified; day-6 reminder
-scheduled 2026-12-31 09:30; normal push of `automation-v1` pending (result in `AGENT_STATE.md`).
+scheduled 2026-12-31 09:30; `automation-v1` pushed to `origin` (no force).
 Owner actions: review uploads/storyboards, add `OWNER_APPROVED_V2` when ready, lid-closed test.

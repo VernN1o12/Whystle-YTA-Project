@@ -63,7 +63,9 @@ Closeout commits: `1436d6d` (HANDOFF), `DONE.md` + state commit (`484fefe`). Pos
 - `WhystleAgentResume`: Disabled on 2026-12-24 (exit 0; status Disabled, next run N/A).
 - `WhystleNightly`: not registered (requires `OWNER_APPROVED_V2`).
 - `WhystleYouTubeReauth`: Ready, next run 2026-12-31 09:30 +08:00 (`upload_youtube.py --remind`).
-- `HANDOFF.md` current (79 lines); `AGENT_STATE.md` final; `DECISIONS.md` current.
+- Git: `automation-v1` pushed to `origin/automation-v1` (normal push, tracking set, no force);
+  commits `989e78b` + `ccc0745` + push-status docs.
+- `HANDOFF.md` current (<= 80 lines); `AGENT_STATE.md` final; `DECISIONS.md` current.
 - Evidence index: `phase1.md`..`phase7.md`, `v1.md`..`v6.md`, `cloud_feasibility.md`,
   `weekly_summary.md`, `baseline.md`, `visual_diagnosis.md`, `visual_fix_plan.md`,
   `NEEDS_OWNER.md`, `HANDOFF.md`, `DECISIONS.md`, `AGENT_STATE.md`.

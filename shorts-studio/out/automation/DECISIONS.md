@@ -285,5 +285,6 @@ Format: date — options — choice — why — how to undo.
   `--check` now reports reminder 2026-12-31 09:30 and expiry 2027-01-01 09:29 (refresh OK, exit 0);
   `reminder_at`/`do_remind` test 8/8 PASS. Undo: revert the `scripts/upload_youtube.py` +
   `SKILL.md` change and rerun `--schedule-reminder`.
-- Push: normal push of `automation-v1` to `origin` (no force, no history rewrite); result recorded
-  in `HANDOFF.md` / `AGENT_STATE.md` after the push.
+- Push: normal push of `automation-v1` to `origin` succeeded (new branch `origin/automation-v1`,
+  tracking set, no force, no history rewrite; commits `989e78b` reminder fix, `ccc0745` uploads +
+  docs, plus this push-status docs commit). Undo: none needed; branch push only.
