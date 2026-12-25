@@ -296,7 +296,8 @@ posts a comment; the owner pins the comment manually. Re-running is a no-op when
 id; `--force` is the only way to make a duplicate.
 
 The app stays in Testing mode, where refresh tokens expire after about 7 days. `--login` records `obtained_at` and
-registers the Windows Task Scheduler task `WhystleYouTubeReauth` at 09:00 on day 6. The task runs `--remind`, which
+registers the Windows Task Scheduler task `WhystleYouTubeReauth` at 09:00 on day 6 (or the first minute at/after the
+6-day mark if login was after 09:00). The task runs `--remind`, which
 logs and shows a toast. `--check` forces a refresh and exits 10 from day 6, so a daily job can surface it. If a
 refresh raises `RefreshError` (`invalid_grant`, revoked token, and similar), the uploader marks the queue item
 `needs_reauth`, writes the reason to `out/<slug>/upload.json`, and alerts the owner. The fix is always

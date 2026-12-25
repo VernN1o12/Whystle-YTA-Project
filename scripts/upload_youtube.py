@@ -519,8 +519,15 @@ def reminder_at(meta):
         return None
     if obtained.tzinfo is None:
         obtained = obtained.astimezone()
-    reminder = (obtained + timedelta(days=6)).astimezone()
-    return reminder.replace(hour=9, minute=0, second=0, microsecond=0)
+    due = (obtained + timedelta(days=6)).astimezone()
+    reminder = due.replace(hour=9, minute=0, second=0, microsecond=0)
+    if reminder < due:
+        # 09:00 on day 6 is before the 6-day mark when login happened after 09:00;
+        # do_remind would then see age < 6 and silently skip the alert.
+        reminder = due.replace(second=0, microsecond=0)
+        if reminder < due:
+            reminder += timedelta(minutes=1)
+    return reminder
 
 
 def expiry_at(meta):
